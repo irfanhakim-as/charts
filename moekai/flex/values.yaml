@@ -294,6 +294,7 @@ bazarr:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -394,6 +395,7 @@ ersatztv:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -537,6 +539,7 @@ jackett:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -636,6 +639,7 @@ jellyfin:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -858,6 +862,7 @@ jellyseerr:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -962,6 +967,7 @@ lidarr:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -1061,6 +1067,7 @@ overseerr:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -1165,6 +1172,7 @@ plex:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -1264,6 +1272,7 @@ qbt:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -1363,6 +1372,7 @@ radarr:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -1462,6 +1472,7 @@ sonarr:
   #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
@@ -1550,6 +1561,7 @@ httpRoute:
   # Additional BackendTrafficPolicy spec applied to all HTTPRoute resources.
   # Example:
   # backendTrafficPolicy:
+  #   mergeType: StrategicMerge
   #   timeout:
   #     http:
   #       requestTimeout: "1800s"

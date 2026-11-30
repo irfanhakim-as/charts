@@ -123,6 +123,7 @@ httpRoute:
   # Additional BackendTrafficPolicy spec to be applied to the HTTPRoute of each external service.
   # Example:
   # backendTrafficPolicy:
+  #   mergeType: StrategicMerge
   #   timeout:
   #     http:
   #       requestTimeout: "1800s"
@@ -164,6 +165,7 @@ httpRoute:
   #   # Additional BackendTrafficPolicy spec to be applied to the HTTPRoute.
   #   # Example:
   #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
   #   #   timeout:
   #   #     http:
   #   #       requestTimeout: "3600s"
