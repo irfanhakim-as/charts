@@ -827,6 +827,13 @@ annotations:
 {{- end }}
 {{- end }}
 
+{{- define "gotosocial.httpRouteAccountDomain" -}}
+{{- $domain := include "gotosocial.domain" . }}
+{{- $accountDomain := include "gotosocial.accountDomain" . }}
+{{- $redirect := ne (.Values.httpRoute.accountDomainRedirect | toString) "false" }}
+{{- ternary $accountDomain "" (and $redirect (ne (include "gotosocial.httpRouteDomain" .) "") (ne $accountDomain "") (ne $accountDomain $domain)) }}
+{{- end }}
+
 {{/*
 Service configurations.
 */}}
