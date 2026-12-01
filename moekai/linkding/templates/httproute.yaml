@@ -1,9 +1,8 @@
 {{- $domain := include "linkding.httpRouteDomain" . }}
 {{- $gatewayName := include "linkding.httpRouteGatewayName" . }}
 {{- $gatewayNamespace := include "linkding.httpRouteGatewayNamespace" . }}
+{{- $sectionName := include "linkding.httpRouteSectionName" . }}
 {{- $port := include "linkding.servicePort" . }}
-{{- $www := eq (include "linkding.httpRouteWww" .) "true" }}
-{{- $wwwDomain := printf "www.%s" $domain | quote }}
 {{- if $domain }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -12,17 +11,50 @@ metadata:
   name: {{ .Release.Name }}-linkding-httproute
   labels:
     {{- include "linkding.labels" . | nindent 4 }}
+  {{- with include "linkding.httpRouteAnnotations" . }}
+  {{- . | nindent 2 }}
+  {{- end }}
 spec:
   parentRefs:
     - name: {{ $gatewayName | quote }}
       namespace: {{ $gatewayNamespace | quote }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
   hostnames:
-    - {{ $domain | quote }}
-  {{- if $www }}
-    - {{ $wwwDomain }}
-  {{- end }}
+    {{- include "linkding.httpRouteHostnames" . | nindent 4 }}
   rules:
     - backendRefs:
         - name: {{ .Release.Name }}-linkding-svc
           port: {{ int $port }}
+    {{- range .Values.httpRoute.extraRules }}
+    {{- include "linkding.httpRouteRule" (dict "rule" . "context" $) | nindent 4 }}
+    {{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- $name := required "Every item of httpRoute.extraRoutes requires a name" .name }}
+{{- if not .matches }}
+{{- fail "Every item of httpRoute.extraRoutes requires matches" }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $.Release.Name }}-linkding-{{ $name }}-httproute
+  labels:
+    {{- include "linkding.labels" $ | nindent 4 }}
+  {{- with include "linkding.httpRouteAnnotations" $ }}
+  {{- . | nindent 2 }}
+  {{- end }}
+spec:
+  parentRefs:
+    - name: {{ $gatewayName | quote }}
+      namespace: {{ $gatewayNamespace | quote }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
+  hostnames:
+    {{- include "linkding.httpRouteHostnames" $ | nindent 4 }}
+  rules:
+    {{- include "linkding.httpRouteRule" (dict "rule" (pick . "matches" "filters") "context" $) | nindent 4 }}
+{{- end }}
 {{- end }}
