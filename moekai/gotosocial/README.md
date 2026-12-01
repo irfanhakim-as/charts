@@ -192,7 +192,7 @@ httpRoute:
                   - "192.168.0.0/16"
 ```
 
-The `securityPolicy` and `backendTrafficPolicy` settings require [Envoy Gateway](https://gateway.envoyproxy.io). Policies set on `httpRoute` do not apply to extra routes, so repeat any that they also need. Use `httpRoute.extraRules` to add matches and filters to the main HTTPRoute.
+The `securityPolicy` and `backendTrafficPolicy` settings require [Envoy Gateway](https://gateway.envoyproxy.io). Every extra route requires a `name` and `matches`. Policies set on `httpRoute` do not apply to extra routes, so repeat any that they also need. Use `httpRoute.extraRules` to add matches and filters to the main HTTPRoute.
 
 ### Managing secrets separately
 
