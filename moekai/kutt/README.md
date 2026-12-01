@@ -41,7 +41,30 @@ A unique, secure secret key is required for each Kutt installation.
 > [!NOTE]  
 > The following configuration recommendations might not be the default settings for this chart but are **highly recommended**. Please carefully consider them before configuring your installation.
 
-**This section does not apply to this chart.**
+### Applying rules and policies to specific paths
+
+With `httpRoute.enabled`, use `httpRoute.extraRoutes` to give specific paths their own rules and policies (e.g. to allow the admin page from a local network only):
+
+```yaml
+httpRoute:
+  enabled: true
+  extraRoutes:
+    - name: "admin"
+      matches:
+        - path:
+            type: "PathPrefix"
+            value: "/admin"
+      securityPolicy:
+        authorization:
+          defaultAction: "Deny"
+          rules:
+            - action: "Allow"
+              principal:
+                clientCIDRs:
+                  - "192.168.0.0/16"
+```
+
+The `securityPolicy` and `backendTrafficPolicy` settings require [Envoy Gateway](https://gateway.envoyproxy.io). Every extra route requires a `name` and `matches`. Policies set on `httpRoute` do not apply to extra routes, so repeat any that they also need. Use `httpRoute.extraRules` to add matches and filters to the main HTTPRoute.
 
 ---
 
@@ -151,10 +174,15 @@ A unique, secure secret key is required for each Kutt installation.
 | google.recaptchaSecretKey | string | `""` | The Google reCAPTCHA secret key used for preventing spam. Refer to https://developers.google.com/recaptcha/intro. |
 | google.recaptchaSiteKey | string | `""` | The Google reCAPTCHA site key used for preventing spam. Refer to https://developers.google.com/recaptcha/intro. |
 | google.safeBrowsingKey | string | `""` | The Google API key used for Google Safe Browsing to prevent malicious links. Refer to https://developers.google.com/safe-browsing/v4/get-started. |
+| httpRoute.annotations | object | `{}` | Annotations to be applied to every HTTPRoute. |
 | httpRoute.backendTrafficPolicy | object | `{}` | Additional BackendTrafficPolicy spec to be applied to the HTTPRoute. |
 | httpRoute.enabled | bool | `false` | Specifies whether HTTPRoute should be enabled for hosting Kutt services. |
+| httpRoute.extraHostnames | list | `[]` | Additional hostnames served by every HTTPRoute. |
+| httpRoute.extraRoutes | list | `[]` | Additional HTTPRoutes with their own rules and policies. |
+| httpRoute.extraRules | list | `[]` | Additional rules to be added to the main HTTPRoute. |
 | httpRoute.gatewayName | string | `""` | The name of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway"`. |
 | httpRoute.gatewayNamespace | string | `""` | The namespace of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway-system"`. |
+| httpRoute.sectionName | string | `""` | The name of the Gateway listener that the HTTPRoute is attached to. |
 | httpRoute.securityPolicy | object | `{}` | Additional SecurityPolicy spec to be applied to the HTTPRoute. |
 | httpRoute.www | bool | `false` | Specifies whether the WWW subdomain should be enabled. |
 | image.kutt.pullPolicy | string | `""` | The policy that determines when Kubernetes should pull the Kutt container image. Default: `"IfNotPresent"`. |
