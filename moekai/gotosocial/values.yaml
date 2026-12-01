@@ -937,6 +937,12 @@ httpRoute:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
   extraRoutes: []
+  # Specifies whether to redirect account discovery requests from the account domain to the domain.
+  # Note: Only applies when gotosocial.accountDomain differs from gotosocial.domain.
+  # Default: "true"
+  # Example:
+  # accountDomainRedirect: "false"
+  accountDomainRedirect: ""
 
 # Service configurations.
 service:
