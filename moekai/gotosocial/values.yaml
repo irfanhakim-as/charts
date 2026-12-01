@@ -906,7 +906,7 @@ httpRoute:
   #             - "192.168.0.0/16"
   securityPolicy: {}
   # Additional HTTPRoutes with their own rules and policies.
-  # Note: The policies of the main HTTPRoute do not apply to these.
+  # Note: Items require a name and matches and do not inherit the main HTTPRoute policies.
   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
   # Example:
   # extraRoutes:

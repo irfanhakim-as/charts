@@ -32,6 +32,9 @@ spec:
     {{- end }}
 {{- range .Values.httpRoute.extraRoutes }}
 {{- $name := required "Every item of httpRoute.extraRoutes requires a name" .name }}
+{{- if not .matches }}
+{{- fail "Every item of httpRoute.extraRoutes requires matches" }}
+{{- end }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute

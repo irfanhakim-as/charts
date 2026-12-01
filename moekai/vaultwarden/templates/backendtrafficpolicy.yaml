@@ -1,6 +1,7 @@
 {{- $domain := include "vaultwarden.httpRouteDomain" . }}
 {{- $spec := include "vaultwarden.httpRouteBackendTrafficPolicy" . }}
-{{- if and $domain $spec }}
+{{- if $domain }}
+{{- if $spec }}
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
@@ -14,4 +15,22 @@ spec:
       kind: HTTPRoute
       name: {{ .Release.Name }}-vaultwarden-httproute
   {{- $spec | nindent 2 }}
+{{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- if .backendTrafficPolicy }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: {{ $.Release.Name }}-vaultwarden-{{ .name }}-backendtrafficpolicy
+  labels:
+    {{- include "vaultwarden.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $.Release.Name }}-vaultwarden-{{ .name }}-httproute
+  {{- toYaml .backendTrafficPolicy | nindent 2 }}
+{{- end }}
+{{- end }}
 {{- end }}

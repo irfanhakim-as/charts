@@ -3,6 +3,7 @@
 {{- $services := .Values.services }}
 {{- $gatewayName := .Values.httpRoute.gatewayName | default "envoy-gateway" | toString | quote }}
 {{- $gatewayNamespace := .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString | quote }}
+{{- $sectionName := .Values.httpRoute.sectionName | default "" | toString }}
 {{- $defaultBackendTrafficPolicy := .Values.httpRoute.backendTrafficPolicy | default dict }}
 {{- $defaultSecurityPolicy := .Values.httpRoute.securityPolicy | default dict }}
 {{- $releaseName := .Release.Name | toString }}
@@ -22,8 +23,12 @@
 {{- if not $servicePort }}
 {{- fail (printf "domain %s routes to service %s, which is not defined in services" $name $port) }}
 {{- end }}
-{{- $wwwDomain := printf "www.%s" $name | toString | quote }}
 {{- $routeName := printf "%s-%s-extsvc-httproute" $releaseName ($name | replace "." "-") }}
+{{- $hostnames := list $name }}
+{{- if $www }}
+{{- $hostnames = append $hostnames (printf "www.%s" $name) }}
+{{- end }}
+{{- $hostnames = concat $hostnames (.extraHostnames | default list) | uniq }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -31,19 +36,28 @@ metadata:
   name: {{ $routeName }}
   labels:
     {{- include "external-svc.labels" $ | nindent 4 }}
+  {{- with $.Values.httpRoute.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   parentRefs:
     - name: {{ $gatewayName }}
       namespace: {{ $gatewayNamespace }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
   hostnames:
-    - {{ $name | quote }}
-  {{- if $www }}
-    - {{ $wwwDomain }}
+  {{- range $hostnames }}
+    - {{ . | quote }}
   {{- end }}
   rules:
     - backendRefs:
         - name: {{ $releaseName }}-{{ $port }}-extsvc-svc
           port: {{ $servicePort }}
+    {{- range .extraRules }}
+    {{- include "external-svc.httpRouteRule" (dict "rule" . "service" (printf "%s-%s-extsvc-svc" $releaseName $port) "port" $servicePort "context" $) | nindent 4 }}
+    {{- end }}
 {{- if $backendTrafficPolicy }}
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
@@ -73,6 +87,67 @@ spec:
       kind: HTTPRoute
       name: {{ $routeName }}
   {{- toYaml $securityPolicy | nindent 2 }}
+{{- end }}
+{{- $domainName := $name | replace "." "-" }}
+{{- range .extraRoutes }}
+{{- $extraName := required "Every item of extraRoutes requires a name" .name }}
+{{- if not .matches }}
+{{- fail "Every item of extraRoutes requires matches" }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $releaseName }}-{{ $domainName }}-{{ $extraName }}-extsvc-httproute
+  labels:
+    {{- include "external-svc.labels" $ | nindent 4 }}
+  {{- with $.Values.httpRoute.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    - name: {{ $gatewayName }}
+      namespace: {{ $gatewayNamespace }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
+  hostnames:
+  {{- range $hostnames }}
+    - {{ . | quote }}
+  {{- end }}
+  rules:
+    {{- include "external-svc.httpRouteRule" (dict "rule" (pick . "matches" "filters") "service" (printf "%s-%s-extsvc-svc" $releaseName $port) "port" $servicePort "context" $) | nindent 4 }}
+{{- if .backendTrafficPolicy }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: {{ $releaseName }}-{{ $domainName }}-{{ .name }}-extsvc-backendtrafficpolicy
+  labels:
+    {{- include "external-svc.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $releaseName }}-{{ $domainName }}-{{ .name }}-extsvc-httproute
+  {{- toYaml .backendTrafficPolicy | nindent 2 }}
+{{- end }}
+{{- if .securityPolicy }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: {{ $releaseName }}-{{ $domainName }}-{{ .name }}-extsvc-securitypolicy
+  labels:
+    {{- include "external-svc.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $releaseName }}-{{ $domainName }}-{{ .name }}-extsvc-httproute
+  {{- toYaml .securityPolicy | nindent 2 }}
+{{- end }}
 {{- end }}
 {{- end }}
 {{- end }}

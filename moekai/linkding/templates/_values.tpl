@@ -464,6 +464,28 @@ HTTPRoute configurations.
 {{- .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString }}
 {{- end }}
 
+{{- define "linkding.httpRouteSectionName" -}}
+{{- .Values.httpRoute.sectionName | toString }}
+{{- end }}
+
+{{- define "linkding.httpRouteAnnotations" -}}
+{{- with .Values.httpRoute.annotations -}}
+annotations:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{- define "linkding.httpRouteHostnames" -}}
+{{- $domain := include "linkding.domain" . }}
+{{- $hostnames := list $domain }}
+{{- if eq (include "linkding.httpRouteWww" .) "true" }}
+{{- $hostnames = append $hostnames (printf "www.%s" $domain) }}
+{{- end }}
+{{- range $index, $_ := concat $hostnames (.Values.httpRoute.extraHostnames | default list) | uniq }}
+{{- if gt $index 0 }}{{ "\n" }}{{ end }}- {{ . | quote }}
+{{- end }}
+{{- end }}
+
 {{- define "linkding.httpRouteBackendTrafficPolicy" -}}
 {{- with .Values.httpRoute.backendTrafficPolicy -}}
 {{- toYaml . }}

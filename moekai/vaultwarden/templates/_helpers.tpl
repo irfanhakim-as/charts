@@ -194,3 +194,26 @@ Path of the health endpoint
 {{- define "vaultwarden.probePath" -}}
 /alive
 {{- end }}
+
+{{/*
+HTTPRoute rule routed to Vaultwarden unless it has its own backend or redirects the request
+*/}}
+{{- define "vaultwarden.httpRouteRule" -}}
+{{- $rule := deepCopy .rule }}
+{{- $redirect := false }}
+{{- range $key := list "matches" "filters" }}
+{{- if not (get $rule $key) }}
+{{- $_ := unset $rule $key }}
+{{- end }}
+{{- end }}
+{{- range $rule.filters }}
+{{- if eq .type "RequestRedirect" }}
+{{- $redirect = true }}
+{{- end }}
+{{- end }}
+{{- if not (or $rule.backendRefs $redirect) }}
+{{- $backendRef := dict "name" (printf "%s-vaultwarden-svc" .context.Release.Name) "port" (int (include "vaultwarden.servicePort" .context)) }}
+{{- $_ := set $rule "backendRefs" (list $backendRef) }}
+{{- end }}
+{{- toYaml (list $rule) }}
+{{- end }}

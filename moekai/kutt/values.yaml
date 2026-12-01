@@ -276,10 +276,38 @@ httpRoute:
   # Example:
   # gatewayNamespace: "my-namespace"
   gatewayNamespace: ""
+  # The name of the Gateway listener that the HTTPRoute is attached to.
+  # Example:
+  # sectionName: "https"
+  sectionName: ""
+  # Annotations to be applied to every HTTPRoute.
+  # Example:
+  # annotations:
+  #   external-dns.alpha.kubernetes.io/ttl: "300"
+  annotations: {}
   # Specifies whether the WWW subdomain should be enabled.
   # Example:
   # www: true
   www: false
+  # Additional hostnames served by every HTTPRoute.
+  # Example:
+  # extraHostnames:
+  #   - "links.example.net"
+  extraHostnames: []
+  # Additional rules to be added to the main HTTPRoute.
+  # Note: Rules without "backendRefs" are routed to Kutt unless they redirect the request.
+  # Example:
+  # extraRules:
+  #   - matches:
+  #       - path:
+  #           type: "PathPrefix"
+  #           value: "/api"
+  #     filters:
+  #       - type: "RequestHeaderModifier"
+  #         requestHeaderModifier:
+  #           remove:
+  #             - "X-Debug"
+  extraRules: []
   # Additional BackendTrafficPolicy spec to be applied to the HTTPRoute.
   # Example:
   # backendTrafficPolicy:
@@ -299,6 +327,38 @@ httpRoute:
   #           clientCIDRs:
   #             - "192.168.0.0/16"
   securityPolicy: {}
+  # Additional HTTPRoutes with their own rules and policies.
+  # Note: Items require a name and matches and do not inherit the main HTTPRoute policies.
+  # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Example:
+  # extraRoutes:
+  #   # The unique name of the HTTPRoute.
+  #   # Example:
+  #   # name: "admin"
+  #   - name: ""
+  #   # The conditions a request must meet to use the HTTPRoute.
+  #   # Example:
+  #   # matches:
+  #   #   - path:
+  #   #       type: "PathPrefix"
+  #   #       value: "/admin"
+  #     matches: []
+  #   # The filters applied to requests on the HTTPRoute.
+  #     filters: []
+  #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #     backendTrafficPolicy: {}
+  #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   # Example:
+  #   # securityPolicy:
+  #   #   authorization:
+  #   #     defaultAction: Deny
+  #   #     rules:
+  #   #       - action: Allow
+  #   #         principal:
+  #   #           clientCIDRs:
+  #   #             - "192.168.0.0/16"
+  #     securityPolicy: {}
+  extraRoutes: []
 
 # Service configurations.
 service:

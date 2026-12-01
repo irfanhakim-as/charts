@@ -96,6 +96,33 @@ A host name that starts with a dot allows the domain and all of its subdomains. 
 
 Linkding must start as root, so `runAsUser` and `runAsNonRoot` must not be set in `containerSecurityContext`.
 
+### Applying rules and policies to specific paths
+
+With `httpRoute.enabled`, use `httpRoute.extraRoutes` to give specific paths their own rules and policies (e.g. to allow the Django admin page from a local network only):
+
+```yaml
+httpRoute:
+  enabled: true
+  extraRoutes:
+    - name: "admin"
+      matches:
+        - path:
+            type: "PathPrefix"
+            value: "/admin"
+      securityPolicy:
+        authorization:
+          defaultAction: "Deny"
+          rules:
+            - action: "Allow"
+              principal:
+                clientCIDRs:
+                  - "192.168.0.0/16"
+```
+
+With `network.contextPath` set, include it in the path (e.g. `/linkding/admin`).
+
+The `securityPolicy` and `backendTrafficPolicy` settings require [Envoy Gateway](https://gateway.envoyproxy.io). Every extra route requires a `name` and `matches`. Policies set on `httpRoute` do not apply to extra routes, so repeat any that they also need. Use `httpRoute.extraRules` to add matches and filters to the main HTTPRoute.
+
 ### Managing secrets separately
 
 To keep sensitive values out of the values file, set `linkding.existingSecret` to the name of a Secret you manage yourself. Its keys must be the environment variable names listed here, and any key it sets takes precedence over the same setting in the values file:
@@ -247,10 +274,15 @@ Set `linkding.disableLoginForm` to `"true"` only after confirming that signing i
 | extraVolumes | list | `[]` | Additional volumes to be added to Linkding pods. |
 | favicon.provider | string | `""` | The URL used to download website favicons. |
 | favicon.refreshEnabled | string | `""` | Specifies whether favicons are refreshed daily by a background task. |
+| httpRoute.annotations | object | `{}` | Annotations to be applied to every HTTPRoute. |
 | httpRoute.backendTrafficPolicy | object | `{}` | Additional BackendTrafficPolicy spec to be applied to the HTTPRoute. |
 | httpRoute.enabled | bool | `false` | Specifies whether HTTPRoute should be enabled for hosting Linkding services. |
+| httpRoute.extraHostnames | list | `[]` | Additional hostnames served by every HTTPRoute. |
+| httpRoute.extraRoutes | list | `[]` | Additional HTTPRoutes with their own rules and policies. |
+| httpRoute.extraRules | list | `[]` | Additional rules to be added to the main HTTPRoute. |
 | httpRoute.gatewayName | string | `""` | The name of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway"`. |
 | httpRoute.gatewayNamespace | string | `""` | The namespace of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway-system"`. |
+| httpRoute.sectionName | string | `""` | The name of the Gateway listener that the HTTPRoute is attached to. |
 | httpRoute.securityPolicy | object | `{}` | Additional SecurityPolicy spec to be applied to the HTTPRoute. |
 | httpRoute.www | bool | `false` | Specifies whether the WWW subdomain should be enabled. |
 | image.init.pullPolicy | string | `""` | The policy that determines when Kubernetes should pull the Init container image. Default: `"IfNotPresent"`. |

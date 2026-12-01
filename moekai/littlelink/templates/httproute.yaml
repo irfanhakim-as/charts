@@ -1,13 +1,18 @@
 {{- $httpRoute := .Values.httpRoute.enabled }}
 {{- $gatewayName := .Values.httpRoute.gatewayName | default "envoy-gateway" | toString | quote }}
 {{- $gatewayNamespace := .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString | quote }}
+{{- $sectionName := .Values.httpRoute.sectionName | default "" | toString }}
 {{- $backendTrafficPolicy := .Values.httpRoute.backendTrafficPolicy }}
 {{- $securityPolicy := .Values.httpRoute.securityPolicy }}
 {{- $domain := .Values.littlelink.domain | toString }}
-{{- $wwwDomain := printf "www.%s" $domain | toString | quote }}
 {{- $www := .Values.httpRoute.www }}
 {{- $port := .Values.service.port | default "8080" | toString }}
 {{- if and $httpRoute $domain }}
+{{- $hostnames := list $domain }}
+{{- if $www }}
+{{- $hostnames = append $hostnames (printf "www.%s" $domain) }}
+{{- end }}
+{{- $hostnames = concat $hostnames (.Values.httpRoute.extraHostnames | default list) | uniq }}
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -15,19 +20,58 @@ metadata:
   name: {{ .Release.Name }}-littlelink-httproute
   labels:
     {{- include "littlelink.labels" . | nindent 4 }}
+  {{- with .Values.httpRoute.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   parentRefs:
     - name: {{ $gatewayName }}
       namespace: {{ $gatewayNamespace }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
   hostnames:
-    - {{ $domain | quote }}
-  {{- if $www }}
-    - {{ $wwwDomain }}
+  {{- range $hostnames }}
+    - {{ . | quote }}
   {{- end }}
   rules:
     - backendRefs:
         - name: {{ .Release.Name }}-littlelink-svc
           port: {{ int $port }}
+    {{- range .Values.httpRoute.extraRules }}
+    {{- include "littlelink.httpRouteRule" (dict "rule" . "port" (int $port) "context" $) | nindent 4 }}
+    {{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- $name := required "Every item of httpRoute.extraRoutes requires a name" .name }}
+{{- if not .matches }}
+{{- fail "Every item of httpRoute.extraRoutes requires matches" }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $.Release.Name }}-littlelink-{{ $name }}-httproute
+  labels:
+    {{- include "littlelink.labels" $ | nindent 4 }}
+  {{- with $.Values.httpRoute.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  parentRefs:
+    - name: {{ $gatewayName }}
+      namespace: {{ $gatewayNamespace }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
+  hostnames:
+  {{- range $hostnames }}
+    - {{ . | quote }}
+  {{- end }}
+  rules:
+    {{- include "littlelink.httpRouteRule" (dict "rule" (pick . "matches" "filters") "port" (int $port) "context" $) | nindent 4 }}
+{{- end }}
 {{- if $backendTrafficPolicy }}
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
@@ -43,6 +87,23 @@ spec:
       name: {{ .Release.Name }}-littlelink-httproute
   {{- toYaml $backendTrafficPolicy | nindent 2 }}
 {{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- if .backendTrafficPolicy }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: {{ $.Release.Name }}-littlelink-{{ .name }}-backendtrafficpolicy
+  labels:
+    {{- include "littlelink.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $.Release.Name }}-littlelink-{{ .name }}-httproute
+  {{- toYaml .backendTrafficPolicy | nindent 2 }}
+{{- end }}
+{{- end }}
 {{- if $securityPolicy }}
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
@@ -57,5 +118,22 @@ spec:
       kind: HTTPRoute
       name: {{ .Release.Name }}-littlelink-httproute
   {{- toYaml $securityPolicy | nindent 2 }}
+{{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- if .securityPolicy }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: {{ $.Release.Name }}-littlelink-{{ .name }}-securitypolicy
+  labels:
+    {{- include "littlelink.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $.Release.Name }}-littlelink-{{ .name }}-httproute
+  {{- toYaml .securityPolicy | nindent 2 }}
+{{- end }}
 {{- end }}
 {{- end }}

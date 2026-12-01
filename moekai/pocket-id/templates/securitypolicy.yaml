@@ -1,6 +1,7 @@
 {{- $domain := include "pocket-id.httpRouteDomain" . }}
 {{- $spec := include "pocket-id.httpRouteSecurityPolicy" . }}
-{{- if and $domain $spec }}
+{{- if $domain }}
+{{- if $spec }}
 ---
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
@@ -14,4 +15,22 @@ spec:
       kind: HTTPRoute
       name: {{ .Release.Name }}-pocket-id-httproute
   {{- $spec | nindent 2 }}
+{{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- if .securityPolicy }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: {{ $.Release.Name }}-pocket-id-{{ .name }}-securitypolicy
+  labels:
+    {{- include "pocket-id.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $.Release.Name }}-pocket-id-{{ .name }}-httproute
+  {{- toYaml .securityPolicy | nindent 2 }}
+{{- end }}
+{{- end }}
 {{- end }}

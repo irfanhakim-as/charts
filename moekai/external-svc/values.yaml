@@ -120,6 +120,15 @@ httpRoute:
   # Example:
   # gatewayNamespace: "my-namespace"
   gatewayNamespace: ""
+  # The name of the Gateway listener that the HTTPRoute resources are attached to.
+  # Example:
+  # sectionName: "https"
+  sectionName: ""
+  # Annotations to be applied to every HTTPRoute.
+  # Example:
+  # annotations:
+  #   external-dns.alpha.kubernetes.io/ttl: "300"
+  annotations: {}
   # Additional BackendTrafficPolicy spec to be applied to the HTTPRoute of each external service.
   # Example:
   # backendTrafficPolicy:
@@ -146,7 +155,7 @@ httpRoute:
   #             - country: "MY"
   securityPolicy: {}
   # Domain configurations.
-  # Items: `.name`, `.port`, `.www`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.port`, `.www`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The domain name that hosts the external service.
@@ -181,6 +190,56 @@ httpRoute:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # TLS configurations for services serving HTTPS that are verified using a CA certificate.
   # Items: `.service`, `.hostname`, `.caCertificate`, `.validation`
