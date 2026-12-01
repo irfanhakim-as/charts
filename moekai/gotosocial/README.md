@@ -37,7 +37,7 @@ gotosocial:
 
 The account domain must then redirect the `/.well-known/webfinger`, `/.well-known/host-meta`, and `/.well-known/nodeinfo` paths to the same paths on `gotosocial.domain`. This chart does not create these redirects.
 
-Set `ingress.enabled` to expose GoToSocial through an Ingress with a certificate from cert-manager. Alternatively, expose the `<release name>-gotosocial-svc` Service by other means (e.g. a tunnel) and keep `gotosocial.domain` set to the public domain.
+Set `ingress.enabled` to expose GoToSocial through an Ingress with a certificate from cert-manager, or `httpRoute.enabled` to expose it through an HTTPRoute attached to a Gateway. Alternatively, expose the `<release name>-gotosocial-svc` Service by other means (e.g. a tunnel) and keep `gotosocial.domain` set to the public domain.
 
 ### Decide on the database
 
@@ -166,6 +166,31 @@ oidc:
   clientSecret: "<client secret>"
 ```
 
+### Applying rules and policies to specific paths
+
+With `httpRoute.enabled`, use `httpRoute.extraRoutes` to give specific paths their own rules and policies (e.g. to allow the admin API from a local network only):
+
+```yaml
+httpRoute:
+  enabled: true
+  extraRoutes:
+    - name: "admin"
+      matches:
+        - path:
+            type: "PathPrefix"
+            value: "/api/v1/admin"
+      securityPolicy:
+        authorization:
+          defaultAction: "Deny"
+          rules:
+            - action: "Allow"
+              principal:
+                clientCIDRs:
+                  - "192.168.0.0/16"
+```
+
+The `securityPolicy` and `backendTrafficPolicy` settings require [Envoy Gateway](https://gateway.envoyproxy.io). Policies set on `httpRoute` do not apply to extra routes, so repeat any that they also need. Use `httpRoute.extraRules` to add matches and filters to the main HTTPRoute.
+
 ### Managing secrets separately
 
 To keep sensitive values out of the values file, set `gotosocial.existingSecret` to the name of a Secret you manage yourself. Its keys must be environment variable names (e.g. the ones listed here), and any key it sets takes precedence over the same setting in the values file:
@@ -190,7 +215,7 @@ extraEnv:
 
 ### Collecting metrics
 
-Set `observability.prometheus.enabled` to expose Prometheus metrics on a dedicated port of the Service. The metrics port is never exposed through the Ingress. With the Prometheus Operator installed, also set `observability.prometheus.serviceMonitor.enabled` to create a ServiceMonitor for it.
+Set `observability.prometheus.enabled` to expose Prometheus metrics on a dedicated port of the Service. The metrics port is never exposed through the Ingress or HTTPRoute. With the Prometheus Operator installed, also set `observability.prometheus.serviceMonitor.enabled` to create a ServiceMonitor for it.
 
 ---
 
@@ -351,6 +376,16 @@ Set `observability.prometheus.enabled` to expose Prometheus metrics on a dedicat
 | gotosocial.landingPageUser | string | `""` | The username of the account shown on the landing page of the instance. |
 | gotosocial.protocol | string | `""` | The protocol of the public URL of GoToSocial. |
 | gotosocial.timezone | string | `""` | The timezone used by GoToSocial for time-based operations. |
+| httpRoute.annotations | object | `{}` | Annotations to be applied to every HTTPRoute. |
+| httpRoute.backendTrafficPolicy | object | `{}` | Additional BackendTrafficPolicy spec to be applied to the HTTPRoute. |
+| httpRoute.enabled | bool | `false` | Specifies whether HTTPRoute should be enabled for hosting GoToSocial services. |
+| httpRoute.extraHostnames | list | `[]` | Additional hostnames served by every HTTPRoute. |
+| httpRoute.extraRoutes | list | `[]` | Additional HTTPRoutes with their own rules and policies. |
+| httpRoute.extraRules | list | `[]` | Additional rules to be added to the main HTTPRoute. |
+| httpRoute.gatewayName | string | `""` | The name of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway"`. |
+| httpRoute.gatewayNamespace | string | `""` | The namespace of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway-system"`. |
+| httpRoute.sectionName | string | `""` | The name of the Gateway listener that the HTTPRoute is attached to. |
+| httpRoute.securityPolicy | object | `{}` | Additional SecurityPolicy spec to be applied to the HTTPRoute. |
 | image.gotosocial.pullPolicy | string | `""` | The policy that determines when Kubernetes should pull the GoToSocial container image. Default: `"IfNotPresent"`. |
 | image.gotosocial.registry | string | `""` | The registry where the GoToSocial container image is hosted. Default: `"docker.io"`. |
 | image.gotosocial.repository | string | `""` | The name of the repository that contains the GoToSocial container image used. Default: `"superseriousbusiness/gotosocial"`. |
