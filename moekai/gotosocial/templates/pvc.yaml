@@ -1,0 +1,40 @@
+{{- $dataPersistence := eq (include "gotosocial.dataPersistence" .) "true" }}
+{{- $dataAccessMode := include "gotosocial.dataAccessMode" . | quote }}
+{{- $dataStorage := include "gotosocial.dataStorage" . | quote }}
+{{- $dataStorageClassName := include "gotosocial.dataStorageClassName" . | quote }}
+{{- $cachePersistence := eq (include "gotosocial.cachePersistence" .) "true" }}
+{{- $cacheAccessMode := include "gotosocial.cacheAccessMode" . | quote }}
+{{- $cacheStorage := include "gotosocial.cacheStorage" . | quote }}
+{{- $cacheStorageClassName := include "gotosocial.cacheStorageClassName" . | quote }}
+{{- if $dataPersistence }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-gotosocial-data-pvc
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - {{ $dataAccessMode }}
+  resources:
+    requests:
+      storage: {{ $dataStorage }}
+  storageClassName: {{ $dataStorageClassName }}
+{{- end }}
+{{- if $cachePersistence }}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-gotosocial-cache-pvc
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - {{ $cacheAccessMode }}
+  resources:
+    requests:
+      storage: {{ $cacheStorage }}
+  storageClassName: {{ $cacheStorageClassName }}
+{{- end }}
