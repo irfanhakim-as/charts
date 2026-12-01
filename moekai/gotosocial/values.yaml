@@ -457,7 +457,7 @@ network:
   port: ""
   # The address GoToSocial listens on.
   # Example:
-  # host: "[::]"
+  # host: "::"
   host: ""
   # The reverse proxies to take the client IP from, as comma-separated IP addresses or CIDR ranges.
   # Note: Set to the pod CIDR of the ingress controller or Gateway when behind one.
