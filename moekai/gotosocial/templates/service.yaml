@@ -1,0 +1,38 @@
+{{- $type := include "gotosocial.serviceType" . }}
+{{- $port := include "gotosocial.servicePort" . }}
+{{- $nodePort := include "gotosocial.serviceNodePort" . }}
+{{- $letsencryptEnabled := eq (include "gotosocial.letsencryptEnabled" .) "true" }}
+{{- $letsencryptPort := include "gotosocial.letsencryptPort" . }}
+{{- $prometheusEnabled := eq (include "gotosocial.prometheusEnabled" .) "true" }}
+{{- $prometheusPort := include "gotosocial.prometheusPort" . }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-gotosocial-svc
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+spec:
+  type: {{ $type }}
+  ports:
+    - port: {{ int $port }}
+      targetPort: http
+    {{- if $nodePort }}
+      nodePort: {{ int $nodePort }}
+    {{- end }}
+      protocol: TCP
+      name: http
+    {{- if $letsencryptEnabled }}
+    - port: {{ int $letsencryptPort }}
+      targetPort: acme
+      protocol: TCP
+      name: acme
+    {{- end }}
+    {{- if $prometheusEnabled }}
+    - port: {{ int $prometheusPort }}
+      targetPort: metrics
+      protocol: TCP
+      name: metrics
+    {{- end }}
+  selector:
+    {{- include "gotosocial.selectorLabels" . | nindent 4 }}

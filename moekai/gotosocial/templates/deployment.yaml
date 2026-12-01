@@ -1,0 +1,122 @@
+{{- $gotosocialRegistry := include "gotosocial.imageRegistry" . }}
+{{- $gotosocialRepository := include "gotosocial.imageRepository" . }}
+{{- $gotosocialTag := include "gotosocial.imageTag" . }}
+{{- $gotosocialPullPolicy := include "gotosocial.imagePullPolicy" . | quote }}
+{{- $initRegistry := include "gotosocial.initImageRegistry" . }}
+{{- $initRepository := include "gotosocial.initImageRepository" . }}
+{{- $initTag := include "gotosocial.initImageTag" . }}
+{{- $initPullPolicy := include "gotosocial.initImagePullPolicy" . | quote }}
+{{- $replicaCount := include "gotosocial.replicaCount" . }}
+{{- $serviceAccountName := include "gotosocial.serviceAccountName" . }}
+{{- $initScript := include "gotosocial.initScript" . }}
+{{- $existingSecret := include "gotosocial.existingSecret" . }}
+{{- $networkPort := include "gotosocial.networkPort" . }}
+{{- $letsencryptEnabled := eq (include "gotosocial.letsencryptEnabled" .) "true" }}
+{{- $letsencryptPort := include "gotosocial.letsencryptPort" . }}
+{{- $prometheusEnabled := eq (include "gotosocial.prometheusEnabled" .) "true" }}
+{{- $prometheusPort := include "gotosocial.prometheusPort" . }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-gotosocial
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+spec:
+  replicas: {{ int $replicaCount }}
+  {{- with .Values.updateStrategy }}
+  strategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+  selector:
+    matchLabels:
+      {{- include "gotosocial.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with include "gotosocial.podAnnotations" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      labels:
+        {{- include "gotosocial.selectorLabels" . | nindent 8 }}
+    spec:
+      serviceAccountName: {{ $serviceAccountName }}
+      {{- with include "gotosocial.imagePullSecrets" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "gotosocial.podSecurityContext" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "gotosocial.nodeSelector" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "gotosocial.tolerations" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "gotosocial.affinity" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- if $initScript }}
+      initContainers:
+        - name: init
+          image: {{ printf "%s/%s:%s" $initRegistry $initRepository $initTag | quote }}
+          imagePullPolicy: {{ $initPullPolicy }}
+          command: ["/bin/sh"]
+          args:
+            - -c
+            - |
+              {{- $initScript | nindent 14 }}
+          {{- with include "gotosocial.volumeMounts" . }}
+          {{- . | nindent 10 }}
+          {{- end }}
+      {{- end }}
+      containers:
+        - name: gotosocial
+          image: {{ printf "%s/%s:%s" $gotosocialRegistry $gotosocialRepository $gotosocialTag | quote }}
+          imagePullPolicy: {{ $gotosocialPullPolicy }}
+          {{- with include "gotosocial.containerSecurityContext" . }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          ports:
+            - name: http
+              containerPort: {{ int $networkPort }}
+              protocol: TCP
+            {{- if $letsencryptEnabled }}
+            - name: acme
+              containerPort: {{ int $letsencryptPort }}
+              protocol: TCP
+            {{- end }}
+            {{- if $prometheusEnabled }}
+            - name: metrics
+              containerPort: {{ int $prometheusPort }}
+              protocol: TCP
+            {{- end }}
+          {{- include "gotosocial.resources" . | nindent 10 }}
+          {{- with include "gotosocial.startupProbe" . }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "gotosocial.livenessProbe" . }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "gotosocial.readinessProbe" . }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          envFrom:
+            - configMapRef:
+                name: {{ .Release.Name }}-gotosocial-cm
+            {{- if eq (include "gotosocial.secretEnabled" .) "true" }}
+            - secretRef:
+                name: {{ .Release.Name }}-gotosocial-secret
+            {{- end }}
+            {{- if $existingSecret }}
+            - secretRef:
+                name: {{ $existingSecret | quote }}
+            {{- end }}
+          {{- with include "gotosocial.extraEnv" . }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "gotosocial.volumeMounts" . }}
+          {{- . | nindent 10 }}
+          {{- end }}
+      {{- with include "gotosocial.volumes" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
