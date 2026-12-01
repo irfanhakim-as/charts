@@ -251,6 +251,24 @@ HTTPRoute configurations.
 {{- .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString }}
 {{- end }}
 
+{{- define "mattermost.httpRouteSectionName" -}}
+{{- .Values.httpRoute.sectionName | toString }}
+{{- end }}
+
+{{- define "mattermost.httpRouteAnnotations" -}}
+{{- with .Values.httpRoute.annotations -}}
+annotations:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{- define "mattermost.httpRouteHostnames" -}}
+{{- $hostnames := compact (list (include "mattermost.httpRouteDomain" .) (include "mattermost.httpRouteWwwDomain" .)) }}
+{{- range $index, $_ := concat $hostnames (.Values.httpRoute.extraHostnames | default list) | uniq }}
+{{- if gt $index 0 }}{{ "\n" }}{{ end }}- {{ . | quote }}
+{{- end }}
+{{- end }}
+
 {{- define "mattermost.httpRouteBackendTrafficPolicy" -}}
 {{- with .Values.httpRoute.backendTrafficPolicy -}}
 {{- toYaml . }}
