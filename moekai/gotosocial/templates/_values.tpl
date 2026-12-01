@@ -785,6 +785,49 @@ Ingress configurations.
 {{- end }}
 
 {{/*
+HTTPRoute configurations.
+*/}}
+{{- define "gotosocial.httpRouteDomain" -}}
+{{- $domain := include "gotosocial.domain" . }}
+{{- ternary $domain "" (and .Values.httpRoute.enabled (ne $domain "") (ne $domain "localhost")) }}
+{{- end }}
+
+{{- define "gotosocial.httpRouteGatewayName" -}}
+{{- .Values.httpRoute.gatewayName | default "envoy-gateway" | toString }}
+{{- end }}
+
+{{- define "gotosocial.httpRouteGatewayNamespace" -}}
+{{- .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString }}
+{{- end }}
+
+{{- define "gotosocial.httpRouteSectionName" -}}
+{{- .Values.httpRoute.sectionName | toString }}
+{{- end }}
+
+{{- define "gotosocial.httpRouteAnnotations" -}}
+{{- with .Values.httpRoute.annotations -}}
+annotations:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{- define "gotosocial.httpRouteHostnames" -}}
+{{- concat (list (include "gotosocial.domain" .)) (.Values.httpRoute.extraHostnames | default list) | uniq | toYaml }}
+{{- end }}
+
+{{- define "gotosocial.httpRouteBackendTrafficPolicy" -}}
+{{- with .Values.httpRoute.backendTrafficPolicy -}}
+{{- toYaml . }}
+{{- end }}
+{{- end }}
+
+{{- define "gotosocial.httpRouteSecurityPolicy" -}}
+{{- with .Values.httpRoute.securityPolicy -}}
+{{- toYaml . }}
+{{- end }}
+{{- end }}
+
+{{/*
 Service configurations.
 */}}
 {{- define "gotosocial.serviceNodePort" -}}
