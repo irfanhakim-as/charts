@@ -1,0 +1,1015 @@
+# Default values for gotosocial.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# The desired number of running replicas for GoToSocial.
+# Note: GoToSocial supports only one running instance per database and media storage.
+# Default: "1"
+replicaCount: ""
+
+# The update strategy used to replace existing pods with new ones.
+# Note: Set "type" to "Recreate" if data storage is enabled and mounted as "ReadWriteOnce".
+# Example:
+# updateStrategy:
+#   type: "Recreate"
+updateStrategy: {}
+
+# Annotations to be applied to GoToSocial pods.
+# Example:
+# podAnnotations:
+#   reloader.stakater.com/auto: "true"
+podAnnotations: {}
+
+# Security context applied at the pod level for GoToSocial.
+# Note: Defaults fsGroup to GoToSocial's container UID/GID (1000) for storage volumes to be writable.
+# Default: {"fsGroup": 1000}
+# Example:
+# podSecurityContext:
+#   fsGroup: 1000
+podSecurityContext: {}
+
+# Security context applied at the GoToSocial container level.
+# Example:
+# containerSecurityContext:
+#   runAsUser: 1000
+#   runAsGroup: 1000
+#   runAsNonRoot: true
+containerSecurityContext: {}
+
+# Container images used for GoToSocial.
+image:
+  # GoToSocial container image configurations.
+  # Source: https://hub.docker.com/r/superseriousbusiness/gotosocial
+  gotosocial:
+    # The registry where the GoToSocial container image is hosted.
+    # Default: "docker.io"
+    registry: ""
+    # The name of the repository that contains the GoToSocial container image used.
+    # Default: "superseriousbusiness/gotosocial"
+    repository: ""
+    # The tag that specifies the version of the GoToSocial container image used.
+    # Default: Chart appVersion
+    # Example:
+    # tag: "0.22.3"
+    tag: ""
+    # The policy that determines when Kubernetes should pull the GoToSocial container image.
+    # Default: "IfNotPresent"
+    pullPolicy: ""
+  # Init container image configurations.
+  # Source: https://hub.docker.com/_/busybox
+  init:
+    # The registry where the Init container image is hosted.
+    # Default: "docker.io"
+    registry: ""
+    # The name of the repository that contains the Init container image used.
+    # Default: "busybox"
+    repository: ""
+    # The tag that specifies the version of the Init container image used.
+    # Default: "1.36.1"
+    tag: ""
+    # The policy that determines when Kubernetes should pull the Init container image.
+    # Default: "IfNotPresent"
+    pullPolicy: ""
+
+# Credentials used to securely authenticate and authorise the pulling of container images from private registries.
+# Example:
+# imagePullSecrets:
+#   - name: "ghcr-token-secret"
+imagePullSecrets: []
+
+# Service account configurations for GoToSocial pods.
+serviceAccount:
+  # Specifies whether a service account should be created for GoToSocial.
+  # Example:
+  # create: true
+  create: false
+  # The name of the service account used by GoToSocial pods.
+  # Note: Required to use an existing service account when "create" is false.
+  # Default: "${.Release.Name}-gotosocial"
+  # Example:
+  # name: "gotosocial"
+  name: ""
+  # Annotations to be applied to the created service account.
+  # Example:
+  # annotations:
+  #   eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/gotosocial"
+  annotations: {}
+
+# The node labels a node must have for GoToSocial pods to be scheduled onto it.
+# Example:
+# nodeSelector:
+#   kubernetes.io/arch: "amd64"
+nodeSelector: {}
+
+# The tolerations that allow GoToSocial pods to be scheduled onto tainted nodes.
+# Example:
+# tolerations:
+#   - key: "dedicated"
+#     operator: "Equal"
+#     value: "social"
+#     effect: "NoSchedule"
+tolerations: []
+
+# The scheduling constraints applied to GoToSocial pods.
+# Example:
+# affinity:
+#   nodeAffinity:
+#     requiredDuringSchedulingIgnoredDuringExecution:
+#       nodeSelectorTerms:
+#         - matchExpressions:
+#             - key: "kubernetes.io/arch"
+#               operator: "In"
+#               values:
+#                 - "amd64"
+affinity: {}
+
+# Additional environment variables to be set on the GoToSocial container.
+# Note: Takes precedence over variables set through the ConfigMap and Secret.
+# Example:
+# extraEnv:
+#   - name: "GTS_CACHE_MEMORY_TARGET"
+#     value: "200MiB"
+#   - name: "GTS_SMTP_PASSWORD"
+#     valueFrom:
+#       secretKeyRef:
+#         name: "smtp-secret"
+#         key: "password"
+extraEnv: []
+
+# Additional volumes to be added to GoToSocial pods.
+# Example:
+# extraVolumes:
+#   - name: "themes"
+#     configMap:
+#       name: "gotosocial-themes"
+extraVolumes: []
+
+# Additional volume mounts to be added to the GoToSocial container.
+# Example:
+# extraVolumeMounts:
+#   - name: "themes"
+#     mountPath: "/gotosocial/web/assets/themes/custom.css"
+#     subPath: "custom.css"
+#     readOnly: true
+extraVolumeMounts: []
+
+# GoToSocial configurations.
+gotosocial:
+  # The domain name that GoToSocial is served from.
+  # Note: Required and must never change once the instance has run.
+  # Example:
+  # domain: "social.example.com"
+  domain: ""
+  # The domain used in account names.
+  # Note: Must contain gotosocial.domain and never change once the instance has run.
+  # Default: "${.domain}"
+  # Example:
+  # accountDomain: "example.com"
+  accountDomain: ""
+  # The protocol of the public URL of GoToSocial.
+  # Note: Accepts "https" or "http" with "http" only meant for testing.
+  # Example:
+  # protocol: "http"
+  protocol: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "gotosocial-secret"
+  existingSecret: ""
+  # The timezone used by GoToSocial for time-based operations.
+  # Example:
+  # timezone: "Asia/Kuala_Lumpur"
+  timezone: ""
+  # The name of the application used in various places.
+  # Example:
+  # applicationName: "gotosocial"
+  applicationName: ""
+  # The username of the account shown on the landing page of the instance.
+  # Example:
+  # landingPageUser: "admin"
+  landingPageUser: ""
+  # Custom init script to run before the GoToSocial container starts.
+  # Example:
+  # initScript: >-
+  #   echo "Hello, World!"
+  #   echo "This is a custom init script."
+  initScript: ""
+
+# Account configurations.
+accounts:
+  # Specifies whether anyone may request an account through the sign-up page.
+  # Example:
+  # registrationOpen: "true"
+  registrationOpen: ""
+  # Specifies whether sign-up requests must include a reason.
+  # Example:
+  # reasonRequired: "false"
+  reasonRequired: ""
+  # The number of approved sign-ups allowed per day.
+  # Example:
+  # registrationDailyLimit: "5"
+  registrationDailyLimit: ""
+  # The number of sign-ups that may await approval at once.
+  # Example:
+  # registrationBacklogLimit: "10"
+  registrationBacklogLimit: ""
+  # Specifies whether accounts may set custom CSS for their profile and posts.
+  # Example:
+  # allowCustomCss: "true"
+  allowCustomCss: ""
+  # The number of characters allowed in custom CSS.
+  # Note: Only applies when accounts.allowCustomCss is "true".
+  # Example:
+  # customCssLength: "5000"
+  customCssLength: ""
+  # The number of profile fields allowed per account.
+  # Example:
+  # maxProfileFields: "8"
+  maxProfileFields: ""
+
+# File storage configurations.
+files:
+  # The backend where uploads are stored.
+  # Note: Accepts "local" or "s3".
+  # Default: "local"
+  # Example:
+  # backend: "s3"
+  backend: ""
+  # The uploads directory for the local backend.
+  # Note: Only applies when files.backend is "local".
+  # Default: "${.storage.data.mountPath}"
+  # Example:
+  # uploadPath: "/gotosocial/storage/media"
+  uploadPath: ""
+
+# Instance configurations.
+instance:
+  # The way the instance decides which servers to federate with.
+  # Note: Accepts "blocklist" or "allowlist".
+  # Example:
+  # federationMode: "allowlist"
+  federationMode: ""
+  # Specifies whether to filter incoming messages that look like spam.
+  # Example:
+  # federationSpamFilter: "true"
+  federationSpamFilter: ""
+  # The preferred languages of the instance, as comma-separated BCP47 tags.
+  # Example:
+  # languages: "en,ms"
+  languages: ""
+  # The visibility of the profile directory.
+  # Note: Accepts "off", "webonly", or "open".
+  # Example:
+  # directoryMode: "off"
+  directoryMode: ""
+  # The way instance statistics are served.
+  # Note: Accepts "zero", "serve", or "baffle".
+  # Example:
+  # statsMode: "zero"
+  statsMode: ""
+  # Information exposed to visitors who are not signed in.
+  expose:
+    # Specifies whether to expose the list of known servers.
+    # Example:
+    # peers: "true"
+    peers: ""
+    # Specifies whether to expose the blocked domains through the API.
+    # Example:
+    # blocklist: "true"
+    blocklist: ""
+    # Specifies whether to expose the blocked domains on the web page.
+    # Example:
+    # blocklistWeb: "true"
+    blocklistWeb: ""
+    # Specifies whether to expose the allowed domains through the API.
+    # Example:
+    # allowlist: "true"
+    allowlist: ""
+    # Specifies whether to expose the allowed domains on the web page.
+    # Example:
+    # allowlistWeb: "true"
+    allowlistWeb: ""
+    # Specifies whether to expose the public timeline.
+    # Example:
+    # publicTimeline: "true"
+    publicTimeline: ""
+    # Specifies whether to expose the custom emojis of the instance.
+    # Example:
+    # customEmojis: "true"
+    customEmojis: ""
+  # Specifies whether to deliver messages to the shared inbox of a server.
+  # Example:
+  # deliverToSharedInboxes: "false"
+  deliverToSharedInboxes: ""
+  # Specifies whether to report a Mastodon compatible version to clients.
+  # Example:
+  # injectMastodonVersion: "true"
+  injectMastodonVersion: ""
+  # Specifies whether accounts may create posts dated in the past.
+  # Example:
+  # allowBackdatingStatuses: "false"
+  allowBackdatingStatuses: ""
+  # Specifies whether search engines may index the instance.
+  # Example:
+  # robotsAllowIndexing: "true"
+  robotsAllowIndexing: ""
+  # The cron schedule for processing domain permission subscriptions.
+  # Example:
+  # subscriptionsProcessCron: "0 2 * * *"
+  subscriptionsProcessCron: ""
+  # The number of delivery workers per CPU.
+  # Example:
+  # senderMultiplier: "1"
+  senderMultiplier: ""
+
+# Logging configurations.
+logging:
+  # The minimum severity of the logs written by GoToSocial.
+  # Note: Accepts "trace", "debug", "info", "warn", "error", or "fatal".
+  # Example:
+  # level: "debug"
+  level: ""
+  # The output format of the logs.
+  # Note: Accepts "logfmt" or "json".
+  # Example:
+  # format: "json"
+  format: ""
+  # The format of log timestamps as a Go time layout.
+  # Example:
+  # timestampFormat: "2006-01-02T15:04:05Z07:00"
+  timestampFormat: ""
+  # Specifies whether to log all database queries.
+  # Note: Logged queries can contain personal data.
+  # Example:
+  # dbQueries: "true"
+  dbQueries: ""
+  # Specifies whether to include the client IP address in logs.
+  # Example:
+  # clientIp: "false"
+  clientIp: ""
+  # Syslog configurations.
+  syslog:
+    # Specifies whether to mirror logs to syslog.
+    # Example:
+    # enabled: "true"
+    enabled: ""
+    # The protocol used to send logs to syslog.
+    # Note: Accepts "udp" or "tcp".
+    # Example:
+    # protocol: "tcp"
+    protocol: ""
+    # The address and port of the syslog server.
+    # Example:
+    # address: "syslog.default.svc.cluster.local:514"
+    address: ""
+
+# Mail configurations.
+mail:
+  # SMTP server configurations.
+  # Note: The server must support STARTTLS or be reached without encryption.
+  smtp:
+    # The hostname or IP address of the SMTP server for sending emails.
+    # Example:
+    # host: "smtp.gmail.com"
+    host: ""
+    # The port number on the SMTP server used for sending emails.
+    # Example:
+    # port: "587"
+    port: ""
+    # The username for authenticating with the SMTP server.
+    # Example:
+    # user: "gotosocial@example.com"
+    user: ""
+    # The password for authenticating with the SMTP server.
+    # Example:
+    # password: "password"
+    password: ""
+  # The sender address of sent emails.
+  # Example:
+  # from: "social@example.com"
+  from: ""
+  # The sender name of sent emails.
+  # Example:
+  # fromDisplayName: "Example Social"
+  fromDisplayName: ""
+  # Specifies whether recipients of the same email may see each other.
+  # Example:
+  # discloseRecipients: "true"
+  discloseRecipients: ""
+
+# Media configurations.
+media:
+  # The minimum number of characters required in a media description.
+  # Example:
+  # descriptionMinChars: "1"
+  descriptionMinChars: ""
+  # The maximum number of characters allowed in a media description.
+  # Example:
+  # descriptionMaxChars: "3000"
+  descriptionMaxChars: ""
+  # The maximum size of media uploaded to the instance.
+  # Example:
+  # localMaxSize: "100MiB"
+  localMaxSize: ""
+  # The maximum size of media downloaded from other servers.
+  # Example:
+  # remoteMaxSize: "20MiB"
+  remoteMaxSize: ""
+  # The maximum size of custom emojis uploaded to the instance.
+  # Example:
+  # emojiLocalMaxSize: "100KiB"
+  emojiLocalMaxSize: ""
+  # The maximum size of custom emojis downloaded from other servers.
+  # Example:
+  # emojiRemoteMaxSize: "200KiB"
+  emojiRemoteMaxSize: ""
+  # The maximum image size advertised to clients.
+  # Example:
+  # imageSizeHint: "5MiB"
+  imageSizeHint: ""
+  # The maximum video size advertised to clients.
+  # Example:
+  # videoSizeHint: "40MiB"
+  videoSizeHint: ""
+  # The maximum width or height of thumbnails in pixels.
+  # Example:
+  # thumbMaxPixels: "1024"
+  thumbMaxPixels: ""
+  # The number of ffmpeg instances used to process media.
+  # Example:
+  # ffmpegPoolSize: "2"
+  ffmpegPoolSize: ""
+  # The time media from other servers stays cached.
+  # Example:
+  # remoteCacheDuration: "30 days"
+  remoteCacheDuration: ""
+  # The cron schedule for cleaning up media.
+  # Example:
+  # cleanupCron: "0 3 * * *"
+  cleanupCron: ""
+
+# Network configurations.
+network:
+  # The port GoToSocial listens on.
+  # Default: "8080"
+  # Example:
+  # port: "8081"
+  port: ""
+  # The address GoToSocial listens on.
+  # Example:
+  # host: "[::]"
+  host: ""
+  # The reverse proxies to take the client IP from, as comma-separated IP addresses or CIDR ranges.
+  # Note: Set to the pod CIDR of the ingress controller or Gateway when behind one.
+  # Example:
+  # trustProxy: "10.42.0.0/16"
+  trustProxy: ""
+  # The header the request ID is read from.
+  # Example:
+  # requestIdHeader: "X-Correlation-Id"
+  requestIdHeader: ""
+
+# Observability configurations.
+observability:
+  # The exporter used to send traces.
+  # Note: Tracing is turned on when set.
+  # Example:
+  # tracesExporter: "otlp"
+  tracesExporter: ""
+  # The endpoint of the OTLP collector that receives exported telemetry.
+  # Example:
+  # otlpEndpoint: "http://otel-collector.monitoring.svc.cluster.local:4318"
+  otlpEndpoint: ""
+  # Prometheus metrics configurations.
+  prometheus:
+    # Specifies whether to expose Prometheus metrics on a dedicated container and service port.
+    # Note: The metrics port is never routed through the Ingress.
+    # Example:
+    # enabled: true
+    enabled: false
+    # The port Prometheus metrics are served on.
+    # Default: "9464"
+    # Example:
+    # port: "9100"
+    port: ""
+    # ServiceMonitor configurations for the Prometheus Operator.
+    serviceMonitor:
+      # Specifies whether to create a ServiceMonitor for scraping GoToSocial metrics.
+      # Note: Requires "prometheus.enabled" and the Prometheus Operator CRDs.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The namespace to create the ServiceMonitor in.
+      # Default: "${.Release.Namespace}"
+      # Example:
+      # namespace: "monitoring"
+      namespace: ""
+      # The interval at which metrics are scraped.
+      # Default: "30s"
+      # Example:
+      # interval: "60s"
+      interval: ""
+      # The time to wait for a scrape before it times out.
+      # Default: "10s"
+      # Example:
+      # scrapeTimeout: "20s"
+      scrapeTimeout: ""
+      # Additional labels to be added to the ServiceMonitor.
+      # Example:
+      # labels:
+      #   release: "prometheus"
+      labels: {}
+
+# OpenID Connect configurations.
+oidc:
+  # Specifies whether to sign in with an external OpenID Connect provider.
+  # Note: Set the redirect URL of the client to "https://<domain>/auth/callback".
+  # Example:
+  # enabled: "true"
+  enabled: ""
+  # The name of the provider shown on the sign-in page.
+  # Example:
+  # idpName: "Pocket ID"
+  idpName: ""
+  # The issuer URL of the provider.
+  # Example:
+  # issuer: "https://id.example.com"
+  issuer: ""
+  # The client ID registered with the provider.
+  # Example:
+  # clientId: "gotosocial"
+  clientId: ""
+  # The client secret registered with the provider.
+  # Example:
+  # clientSecret: "clientsecret"
+  clientSecret: ""
+  # The scopes requested from the provider, as comma-separated names.
+  # Example:
+  # scopes: "openid,email,profile,groups"
+  scopes: ""
+  # Specifies whether to link provider users to existing accounts with the same email address.
+  # Example:
+  # linkExisting: "true"
+  linkExisting: ""
+  # The groups whose members may sign in, as comma-separated names.
+  # Example:
+  # allowedGroups: "social-users"
+  allowedGroups: ""
+  # The groups whose members become admins, as comma-separated names.
+  # Example:
+  # adminGroups: "social-admins"
+  adminGroups: ""
+  # Specifies whether to skip verification of the tokens returned by the provider.
+  # Note: Only meant for testing.
+  # Example:
+  # skipVerification: "true"
+  skipVerification: ""
+
+# S3-compatible file storage configurations.
+s3:
+  # The access key ID used to authenticate with the S3-compatible file storage.
+  # Example:
+  # accessKeyId: "accesskey"
+  accessKeyId: ""
+  # The secret access key used to authenticate with the S3-compatible file storage.
+  # Example:
+  # secretAccessKey: "secretkey"
+  secretAccessKey: ""
+  # The name of the bucket used for storing GoToSocial files.
+  # Note: The bucket must already exist.
+  # Example:
+  # bucket: "gotosocial"
+  bucket: ""
+  # The bare hostname of the S3-compatible file storage endpoint.
+  # Example:
+  # endpoint: "s3.example.com"
+  endpoint: ""
+  # The region of the S3-compatible file storage.
+  # Example:
+  # region: "us-east-1"
+  region: ""
+  # Specifies whether to use a secure TLS connection when connecting to the S3-compatible file storage.
+  # Example:
+  # ssl: "false"
+  ssl: ""
+  # Specifies whether to serve media through GoToSocial.
+  # Note: Clients download directly from the file storage when disabled.
+  # Example:
+  # proxy: "true"
+  proxy: ""
+  # The base URL media requests are redirected to.
+  # Note: Must not end with a slash.
+  # Example:
+  # redirectUrl: "https://cdn.example.com"
+  redirectUrl: ""
+  # The way the bucket is addressed.
+  # Note: Accepts "auto", "path", or "dns".
+  # Example:
+  # bucketLookup: "path"
+  bucketLookup: ""
+  # The prefix added to the key of every file in the bucket.
+  # Note: Must end with a slash.
+  # Example:
+  # keyPrefix: "social/"
+  keyPrefix: ""
+
+# Security configurations.
+security:
+  # The SameSite attribute of cookies.
+  # Note: Accepts "lax" or "strict" but "strict" can break OpenID Connect sign-in.
+  # Example:
+  # cookiesSamesite: "strict"
+  cookiesSamesite: ""
+  # The extra sources allowed for images and media, as comma-separated URIs.
+  # Example:
+  # cspExtraUris: "https://cdn.example.com"
+  cspExtraUris: ""
+  # The way requests are filtered by their HTTP headers.
+  # Note: Accepts "block" or "allow".
+  # Example:
+  # headerFilterMode: "block"
+  headerFilterMode: ""
+  # The number of requests allowed per client IP in five minutes.
+  # Note: Set to "0" to turn rate limiting off.
+  # Example:
+  # rateLimitRequests: "1000"
+  rateLimitRequests: ""
+  # The clients that are not rate limited, as comma-separated CIDR ranges.
+  # Example:
+  # rateLimitExceptions: "192.168.0.0/16"
+  rateLimitExceptions: ""
+  # The number of open requests allowed per CPU before throttling.
+  # Note: Set to "0" to turn throttling off.
+  # Example:
+  # throttlingMultiplier: "4"
+  throttlingMultiplier: ""
+  # The time throttled clients are told to wait.
+  # Example:
+  # throttlingRetryAfter: "10s"
+  throttlingRetryAfter: ""
+
+# Status configurations.
+statuses:
+  # The maximum number of characters in a post.
+  # Example:
+  # maxChars: "500"
+  maxChars: ""
+  # The maximum number of options in a poll.
+  # Example:
+  # pollMaxOptions: "4"
+  pollMaxOptions: ""
+  # The maximum number of characters in a poll option.
+  # Example:
+  # pollOptionMaxChars: "100"
+  pollOptionMaxChars: ""
+  # The maximum number of media files attached to a post.
+  # Example:
+  # mediaMaxFiles: "4"
+  mediaMaxFiles: ""
+  # The maximum number of scheduled posts per account.
+  # Example:
+  # scheduledMaxTotal: "100"
+  scheduledMaxTotal: ""
+  # The maximum number of posts an account may schedule for a day.
+  # Example:
+  # scheduledMaxDaily: "10"
+  scheduledMaxDaily: ""
+  # The cron schedule for cleaning up posts from other servers.
+  # Example:
+  # cleanupCron: "0 4 * * 0"
+  cleanupCron: ""
+  # The age after which posts from other servers are removed.
+  # Note: Posts are kept forever when not set.
+  # Example:
+  # cleanupRemoteOlderThan: "1 year"
+  cleanupRemoteOlderThan: ""
+
+# TLS configurations for serving HTTPS directly from GoToSocial.
+tls:
+  # The PEM certificate GoToSocial serves HTTPS with.
+  # Note: Requires "tls.key" to be set as well.
+  # Example:
+  # cert: |
+  #   -----BEGIN CERTIFICATE-----
+  #   ...
+  #   -----END CERTIFICATE-----
+  cert: ""
+  # The PEM private key GoToSocial serves HTTPS with.
+  # Note: Requires "tls.cert" to be set as well.
+  # Example:
+  # key: |
+  #   -----BEGIN PRIVATE KEY-----
+  #   ...
+  #   -----END PRIVATE KEY-----
+  key: ""
+  # Built-in Let's Encrypt configurations.
+  # Note: Cannot be combined with tls.cert and tls.key.
+  letsencrypt:
+    # Specifies whether GoToSocial obtains its own certificate from Let's Encrypt.
+    # Example:
+    # enabled: "true"
+    enabled: ""
+    # The port that answers Let's Encrypt challenges.
+    # Default: "80"
+    # Example:
+    # port: "8000"
+    port: ""
+    # The directory where certificates are stored.
+    # Default: "${.storage.data.mountPath}/certs"
+    # Example:
+    # certDir: "/gotosocial/storage/certs"
+    certDir: ""
+    # The email address registered with Let's Encrypt.
+    # Example:
+    # emailAddress: "admin@example.com"
+    emailAddress: ""
+
+# Database configurations.
+db:
+  # The database engine or backend being used by GoToSocial.
+  # Note: Accepts "sqlite" or "postgres".
+  # Default: "sqlite"
+  # Example:
+  # type: "postgres"
+  type: ""
+  # The hostname or IP address of the GoToSocial database server.
+  # Example:
+  # host: "postgres.default.svc.cluster.local"
+  host: ""
+  # The port number the GoToSocial database server is listening for connections.
+  # Default: "5432"
+  # Example:
+  # port: "5433"
+  port: ""
+  # The name of the database being used by GoToSocial.
+  # Example:
+  # name: "gotosocial"
+  name: ""
+  # The username or user account for accessing the GoToSocial database.
+  # Example:
+  # user: "gotosocial"
+  user: ""
+  # The password associated with the GoToSocial database user.
+  # Example:
+  # password: "password"
+  password: ""
+  # Specifies whether to use a secure TLS connection when connecting to the database.
+  # Note: Only applies when db.type is "postgres" and accepts "disable", "enable", or "require".
+  # Example:
+  # sslMode: "require"
+  sslMode: ""
+  # The PEM CA certificate used to verify the database server.
+  # Note: Only applies when db.type is "postgres".
+  # Example:
+  # sslCaCert: |
+  #   -----BEGIN CERTIFICATE-----
+  #   ...
+  #   -----END CERTIFICATE-----
+  sslCaCert: ""
+  # The number of open database connections allowed per CPU.
+  # Example:
+  # maxOpenConnsMultiplier: "4"
+  maxOpenConnsMultiplier: ""
+  # The full PostgreSQL connection string.
+  # Note: Only applies when db.type is "postgres" and overrides all other database connection settings.
+  # Example:
+  # connectionString: "postgres://gotosocial:password@postgres:5432/gotosocial"
+  connectionString: ""
+  # The path of the SQLite database file.
+  # Note: Only applies when db.type is "sqlite".
+  # Default: "${.storage.data.mountPath}/sqlite.db"
+  # Example:
+  # sqlitePath: "/gotosocial/storage/gotosocial.db"
+  sqlitePath: ""
+  # The SQLite journal mode.
+  # Note: Only applies when db.type is "sqlite".
+  # Example:
+  # sqliteJournalMode: "TRUNCATE"
+  sqliteJournalMode: ""
+  # The SQLite synchronous mode.
+  # Note: Only applies when db.type is "sqlite".
+  # Example:
+  # sqliteSynchronous: "FULL"
+  sqliteSynchronous: ""
+  # The size of the SQLite page cache.
+  # Note: Only applies when db.type is "sqlite".
+  # Example:
+  # sqliteCacheSize: "32MiB"
+  sqliteCacheSize: ""
+  # The time SQLite waits on a locked database.
+  # Note: Only applies when db.type is "sqlite".
+  # Example:
+  # sqliteBusyTimeout: "5m"
+  sqliteBusyTimeout: ""
+
+# Ingress configurations.
+ingress:
+  # Specifies whether Ingress should be enabled for hosting GoToSocial services.
+  # Example:
+  # enabled: true
+  enabled: false
+  # The class of the ingress controller that handles the Ingress.
+  # Default: "nginx"
+  # Example:
+  # className: "traefik"
+  className: ""
+  # The name of the cluster issuer for Ingress.
+  # Default: "letsencrypt-dns-prod"
+  # Example:
+  # clusterIssuer: "letsencrypt-http-prod"
+  clusterIssuer: ""
+  # The name of the Secret that stores the TLS certificate of the Ingress.
+  # Default: "${.Release.Name}-gotosocial-tls-cert"
+  # Example:
+  # tlsSecretName: "gotosocial-tls"
+  tlsSecretName: ""
+  # Additional configuration annotations to be added to the Ingress resource.
+  # Items: `.prefix`, `.name`, `.value`
+  # Example:
+  # customAnnotations:
+  #   # The prefix of the annotation.
+  #   # Default: "nginx.ingress.kubernetes.io"
+  #   # Example:
+  #   # prefix: "nginx.org"
+  #   - prefix: ""
+  #   # The name of the annotation.
+  #   # Example:
+  #   # name: "proxy-connect-timeout"
+  #     name: ""
+  #   # The value of the annotation.
+  #   # Example:
+  #   # value: "120"
+  #     value: ""
+  customAnnotations: []
+
+# Service configurations.
+service:
+  # The optional node port to expose when the service type is NodePort.
+  # Example:
+  # nodePort: "32000"
+  nodePort: ""
+  # The port on which the GoToSocial server should listen for connections.
+  # Default: "8080"
+  # Example:
+  # port: "80"
+  port: ""
+  # The type of service used to expose GoToSocial services.
+  # Default: "ClusterIP"
+  # Example:
+  # type: "NodePort"
+  type: ""
+
+# Storage configurations.
+storage:
+  # Data storage configurations.
+  data:
+    # Specifies whether persistent storage should be provisioned for data storage.
+    # Note: Optional when using PostgreSQL with the "s3" file backend.
+    # Example:
+    # enabled: true
+    enabled: false
+    # The access mode defining how the data storage can be mounted.
+    # Default: "ReadWriteOnce"
+    # Example:
+    # accessMode: "ReadWriteMany"
+    accessMode: ""
+    # The path where the data storage should be mounted on the container.
+    # Default: "/gotosocial/storage"
+    # Example:
+    # mountPath: "/data"
+    mountPath: ""
+    # The subpath within the data storage to mount to the container. Leave empty if not required.
+    # Example:
+    # subPath: "Data"
+    subPath: ""
+    # The default amount of persistent storage allocated for the data storage.
+    # Default: "1Gi"
+    # Example:
+    # storage: "10Gi"
+    storage: ""
+    # The storage class name used for dynamically provisioning a persistent volume for the data storage.
+    # Note: Avoid NFS or SMB storage classes with SQLite as the database may corrupt.
+    # Default: "longhorn"
+    # Example:
+    # storageClassName: "local-path"
+    storageClassName: ""
+  # Cache storage configurations.
+  cache:
+    # Specifies whether persistent storage should be provisioned for cache storage.
+    # Note: Keeps the compilation cache between restarts, which speeds up startup.
+    # Example:
+    # enabled: true
+    enabled: false
+    # The access mode defining how the cache storage can be mounted.
+    # Default: "ReadWriteOnce"
+    # Example:
+    # accessMode: "ReadWriteMany"
+    accessMode: ""
+    # The path where the cache storage should be mounted on the container.
+    # Default: "/gotosocial/.cache"
+    # Example:
+    # mountPath: "/cache"
+    mountPath: ""
+    # The subpath within the cache storage to mount to the container. Leave empty if not required.
+    # Example:
+    # subPath: "Cache"
+    subPath: ""
+    # The default amount of persistent storage allocated for the cache storage.
+    # Default: "1Gi"
+    # Example:
+    # storage: "10Gi"
+    storage: ""
+    # The storage class name used for dynamically provisioning a persistent volume for the cache storage.
+    # Default: "longhorn"
+    # Example:
+    # storageClassName: "local-path"
+    storageClassName: ""
+
+# Health probes configurations.
+probes:
+  # GoToSocial container health probes.
+  gotosocial:
+    # Startup probe to check if the GoToSocial container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the GoToSocial container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the GoToSocial container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /readyz
+      #     port: http
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 360
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the GoToSocial container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the GoToSocial container.
+      # Note: Enable the startup probe too so that long database migrations are not interrupted.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the GoToSocial container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /livez
+      #     port: http
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the GoToSocial container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the GoToSocial container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the GoToSocial container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /readyz
+      #     port: http
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+
+# Resource requirements and limits for GoToSocial containers.
+resources:
+  # GoToSocial container resources.
+  # Example:
+  # gotosocial:
+  #   # The minimum amount of resources required by GoToSocial to run.
+  #   requests:
+  #     # The minimum amount of CPU resources required by GoToSocial.
+  #     # Example:
+  #     # cpu: "10m"
+  #     cpu: "100m"
+  #     # The minimum amount of memory required by GoToSocial.
+  #     # Example:
+  #     # memory: "10Mi"
+  #     memory: "512Mi"
+  #   # The maximum amount of resources allowed for GoToSocial.
+  #   limits:
+  #     # The maximum amount of CPU resources allowed for GoToSocial.
+  #     # Example:
+  #     # cpu: "250m"
+  #     cpu: "1000m"
+  #     # The maximum amount of memory allowed for GoToSocial.
+  #     # Example:
+  #     # memory: "250Mi"
+  #     memory: "1Gi"
+  gotosocial: {}
