@@ -35,7 +35,10 @@ gotosocial:
   accountDomain: "example.com"
 ```
 
-The account domain must then redirect the `/.well-known/webfinger`, `/.well-known/host-meta`, and `/.well-known/nodeinfo` paths to the same paths on `gotosocial.domain`. This chart does not create these redirects.
+The account domain must then redirect the `/.well-known/webfinger`, `/.well-known/host-meta`, and `/.well-known/nodeinfo` paths to the same paths on `gotosocial.domain`:
+
+- With `httpRoute.enabled`, the chart creates these redirects. The Gateway needs a listener and a certificate for the account domain, and the account domain must resolve to the Gateway. To handle the redirects yourself, set `httpRoute.accountDomainRedirect` to `"false"`.
+- Otherwise, set up the redirects on the server that serves the account domain.
 
 Set `ingress.enabled` to expose GoToSocial through an Ingress with a certificate from cert-manager, or `httpRoute.enabled` to expose it through an HTTPRoute attached to a Gateway. Alternatively, expose the `<release name>-gotosocial-svc` Service by other means (e.g. a tunnel) and keep `gotosocial.domain` set to the public domain.
 
@@ -376,6 +379,7 @@ Set `observability.prometheus.enabled` to expose Prometheus metrics on a dedicat
 | gotosocial.landingPageUser | string | `""` | The username of the account shown on the landing page of the instance. |
 | gotosocial.protocol | string | `""` | The protocol of the public URL of GoToSocial. |
 | gotosocial.timezone | string | `""` | The timezone used by GoToSocial for time-based operations. |
+| httpRoute.accountDomainRedirect | string | `""` | Specifies whether to redirect account discovery requests from the account domain to the domain. Default: `"true"`. |
 | httpRoute.annotations | object | `{}` | Annotations to be applied to every HTTPRoute. |
 | httpRoute.backendTrafficPolicy | object | `{}` | Additional BackendTrafficPolicy spec to be applied to the HTTPRoute. |
 | httpRoute.enabled | bool | `false` | Specifies whether HTTPRoute should be enabled for hosting GoToSocial services. |
