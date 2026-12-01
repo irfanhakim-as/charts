@@ -1,0 +1,475 @@
+{{- $domain := include "gotosocial.domain" . }}
+{{- $accountDomain := include "gotosocial.accountDomain" . }}
+{{- $protocol := include "gotosocial.protocol" . }}
+{{- $timezone := include "gotosocial.timezone" . }}
+{{- $applicationName := include "gotosocial.applicationName" . }}
+{{- $landingPageUser := include "gotosocial.landingPageUser" . }}
+{{- $accountsRegistrationOpen := include "gotosocial.accountsRegistrationOpen" . }}
+{{- $accountsReasonRequired := include "gotosocial.accountsReasonRequired" . }}
+{{- $accountsRegistrationDailyLimit := include "gotosocial.accountsRegistrationDailyLimit" . }}
+{{- $accountsRegistrationBacklogLimit := include "gotosocial.accountsRegistrationBacklogLimit" . }}
+{{- $accountsAllowCustomCss := include "gotosocial.accountsAllowCustomCss" . }}
+{{- $accountsCustomCssLength := include "gotosocial.accountsCustomCssLength" . }}
+{{- $accountsMaxProfileFields := include "gotosocial.accountsMaxProfileFields" . }}
+{{- $filesBackend := include "gotosocial.filesBackend" . }}
+{{- $filesUploadPath := include "gotosocial.filesUploadPath" . }}
+{{- $instanceFederationMode := include "gotosocial.instanceFederationMode" . }}
+{{- $instanceFederationSpamFilter := include "gotosocial.instanceFederationSpamFilter" . }}
+{{- $instanceLanguages := include "gotosocial.instanceLanguages" . }}
+{{- $instanceDirectoryMode := include "gotosocial.instanceDirectoryMode" . }}
+{{- $instanceStatsMode := include "gotosocial.instanceStatsMode" . }}
+{{- $instanceExposePeers := include "gotosocial.instanceExposePeers" . }}
+{{- $instanceExposeBlocklist := include "gotosocial.instanceExposeBlocklist" . }}
+{{- $instanceExposeBlocklistWeb := include "gotosocial.instanceExposeBlocklistWeb" . }}
+{{- $instanceExposeAllowlist := include "gotosocial.instanceExposeAllowlist" . }}
+{{- $instanceExposeAllowlistWeb := include "gotosocial.instanceExposeAllowlistWeb" . }}
+{{- $instanceExposePublicTimeline := include "gotosocial.instanceExposePublicTimeline" . }}
+{{- $instanceExposeCustomEmojis := include "gotosocial.instanceExposeCustomEmojis" . }}
+{{- $instanceDeliverToSharedInboxes := include "gotosocial.instanceDeliverToSharedInboxes" . }}
+{{- $instanceInjectMastodonVersion := include "gotosocial.instanceInjectMastodonVersion" . }}
+{{- $instanceAllowBackdatingStatuses := include "gotosocial.instanceAllowBackdatingStatuses" . }}
+{{- $instanceRobotsAllowIndexing := include "gotosocial.instanceRobotsAllowIndexing" . }}
+{{- $instanceSubscriptionsProcessCron := include "gotosocial.instanceSubscriptionsProcessCron" . }}
+{{- $instanceSenderMultiplier := include "gotosocial.instanceSenderMultiplier" . }}
+{{- $logLevel := include "gotosocial.logLevel" . }}
+{{- $logFormat := include "gotosocial.logFormat" . }}
+{{- $logTimestampFormat := include "gotosocial.logTimestampFormat" . }}
+{{- $logDbQueries := include "gotosocial.logDbQueries" . }}
+{{- $logClientIp := include "gotosocial.logClientIp" . }}
+{{- $syslogEnabled := include "gotosocial.syslogEnabled" . }}
+{{- $syslogProtocol := include "gotosocial.syslogProtocol" . }}
+{{- $syslogAddress := include "gotosocial.syslogAddress" . }}
+{{- $smtpHost := include "gotosocial.smtpHost" . }}
+{{- $smtpPort := include "gotosocial.smtpPort" . }}
+{{- $mailFrom := include "gotosocial.mailFrom" . }}
+{{- $mailFromDisplayName := include "gotosocial.mailFromDisplayName" . }}
+{{- $mailDiscloseRecipients := include "gotosocial.mailDiscloseRecipients" . }}
+{{- $mediaDescriptionMinChars := include "gotosocial.mediaDescriptionMinChars" . }}
+{{- $mediaDescriptionMaxChars := include "gotosocial.mediaDescriptionMaxChars" . }}
+{{- $mediaLocalMaxSize := include "gotosocial.mediaLocalMaxSize" . }}
+{{- $mediaRemoteMaxSize := include "gotosocial.mediaRemoteMaxSize" . }}
+{{- $mediaEmojiLocalMaxSize := include "gotosocial.mediaEmojiLocalMaxSize" . }}
+{{- $mediaEmojiRemoteMaxSize := include "gotosocial.mediaEmojiRemoteMaxSize" . }}
+{{- $mediaImageSizeHint := include "gotosocial.mediaImageSizeHint" . }}
+{{- $mediaVideoSizeHint := include "gotosocial.mediaVideoSizeHint" . }}
+{{- $mediaThumbMaxPixels := include "gotosocial.mediaThumbMaxPixels" . }}
+{{- $mediaFfmpegPoolSize := include "gotosocial.mediaFfmpegPoolSize" . }}
+{{- $mediaRemoteCacheDuration := include "gotosocial.mediaRemoteCacheDuration" . }}
+{{- $mediaCleanupCron := include "gotosocial.mediaCleanupCron" . }}
+{{- $networkPort := include "gotosocial.networkPort" . }}
+{{- $networkHost := include "gotosocial.networkHost" . }}
+{{- $networkTrustProxy := include "gotosocial.networkTrustProxy" . }}
+{{- $requestIdHeader := include "gotosocial.requestIdHeader" . }}
+{{- $tracingEnabled := include "gotosocial.tracingEnabled" . }}
+{{- $tracesExporter := include "gotosocial.tracesExporter" . }}
+{{- $otlpEndpoint := include "gotosocial.otlpEndpoint" . }}
+{{- $prometheusEnabled := include "gotosocial.prometheusEnabled" . }}
+{{- $metricsExporter := include "gotosocial.metricsExporter" . }}
+{{- $prometheusHost := include "gotosocial.prometheusHost" . }}
+{{- $prometheusPort := include "gotosocial.prometheusPort" . }}
+{{- $oidcEnabled := include "gotosocial.oidcEnabled" . }}
+{{- $oidcIdpName := include "gotosocial.oidcIdpName" . }}
+{{- $oidcIssuer := include "gotosocial.oidcIssuer" . }}
+{{- $oidcClientId := include "gotosocial.oidcClientId" . }}
+{{- $oidcScopes := include "gotosocial.oidcScopes" . }}
+{{- $oidcLinkExisting := include "gotosocial.oidcLinkExisting" . }}
+{{- $oidcAllowedGroups := include "gotosocial.oidcAllowedGroups" . }}
+{{- $oidcAdminGroups := include "gotosocial.oidcAdminGroups" . }}
+{{- $oidcSkipVerification := include "gotosocial.oidcSkipVerification" . }}
+{{- $s3Bucket := include "gotosocial.s3Bucket" . }}
+{{- $s3Endpoint := include "gotosocial.s3Endpoint" . }}
+{{- $s3Region := include "gotosocial.s3Region" . }}
+{{- $s3Ssl := include "gotosocial.s3Ssl" . }}
+{{- $s3Proxy := include "gotosocial.s3Proxy" . }}
+{{- $s3RedirectUrl := include "gotosocial.s3RedirectUrl" . }}
+{{- $s3BucketLookup := include "gotosocial.s3BucketLookup" . }}
+{{- $s3KeyPrefix := include "gotosocial.s3KeyPrefix" . }}
+{{- $cookiesSamesite := include "gotosocial.cookiesSamesite" . }}
+{{- $cspExtraUris := include "gotosocial.cspExtraUris" . }}
+{{- $headerFilterMode := include "gotosocial.headerFilterMode" . }}
+{{- $rateLimitRequests := include "gotosocial.rateLimitRequests" . }}
+{{- $rateLimitExceptions := include "gotosocial.rateLimitExceptions" . }}
+{{- $throttlingMultiplier := include "gotosocial.throttlingMultiplier" . }}
+{{- $throttlingRetryAfter := include "gotosocial.throttlingRetryAfter" . }}
+{{- $statusesMaxChars := include "gotosocial.statusesMaxChars" . }}
+{{- $statusesPollMaxOptions := include "gotosocial.statusesPollMaxOptions" . }}
+{{- $statusesPollOptionMaxChars := include "gotosocial.statusesPollOptionMaxChars" . }}
+{{- $statusesMediaMaxFiles := include "gotosocial.statusesMediaMaxFiles" . }}
+{{- $statusesScheduledMaxTotal := include "gotosocial.statusesScheduledMaxTotal" . }}
+{{- $statusesScheduledMaxDaily := include "gotosocial.statusesScheduledMaxDaily" . }}
+{{- $statusesCleanupCron := include "gotosocial.statusesCleanupCron" . }}
+{{- $statusesCleanupRemoteOlderThan := include "gotosocial.statusesCleanupRemoteOlderThan" . }}
+{{- $tlsCertPath := include "gotosocial.tlsCertPath" . }}
+{{- $tlsKeyPath := include "gotosocial.tlsKeyPath" . }}
+{{- $letsencryptEnabled := include "gotosocial.letsencryptEnabled" . }}
+{{- $letsencryptPort := include "gotosocial.letsencryptPort" . }}
+{{- $letsencryptCertDir := include "gotosocial.letsencryptCertDir" . }}
+{{- $letsencryptEmailAddress := include "gotosocial.letsencryptEmailAddress" . }}
+{{- $dbType := include "gotosocial.dbType" . }}
+{{- $dbAddress := include "gotosocial.dbAddress" . }}
+{{- $dbPort := include "gotosocial.dbPort" . }}
+{{- $dbUser := include "gotosocial.dbUser" . }}
+{{- $dbName := include "gotosocial.dbName" . }}
+{{- $dbSslMode := include "gotosocial.dbSslMode" . }}
+{{- $dbSslCaCertPath := include "gotosocial.dbSslCaCertPath" . }}
+{{- $dbMaxOpenConnsMultiplier := include "gotosocial.dbMaxOpenConnsMultiplier" . }}
+{{- $dbSqliteJournalMode := include "gotosocial.dbSqliteJournalMode" . }}
+{{- $dbSqliteSynchronous := include "gotosocial.dbSqliteSynchronous" . }}
+{{- $dbSqliteCacheSize := include "gotosocial.dbSqliteCacheSize" . }}
+{{- $dbSqliteBusyTimeout := include "gotosocial.dbSqliteBusyTimeout" . }}
+{{- $cacheMountPath := include "gotosocial.cacheMountPath" . }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-gotosocial-cm
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+data:
+{{- if $domain }}
+  GTS_HOST: {{ $domain | quote }}
+{{- end }}
+{{- if $accountDomain }}
+  GTS_ACCOUNT_DOMAIN: {{ $accountDomain | quote }}
+{{- end }}
+{{- if $protocol }}
+  GTS_PROTOCOL: {{ $protocol | quote }}
+{{- end }}
+{{- if $timezone }}
+  TZ: {{ $timezone | quote }}
+{{- end }}
+{{- if $applicationName }}
+  GTS_APPLICATION_NAME: {{ $applicationName | quote }}
+{{- end }}
+{{- if $landingPageUser }}
+  GTS_LANDING_PAGE_USER: {{ $landingPageUser | quote }}
+{{- end }}
+{{- if $accountsRegistrationOpen }}
+  GTS_ACCOUNTS_REGISTRATION_OPEN: {{ $accountsRegistrationOpen | quote }}
+{{- end }}
+{{- if $accountsReasonRequired }}
+  GTS_ACCOUNTS_REASON_REQUIRED: {{ $accountsReasonRequired | quote }}
+{{- end }}
+{{- if $accountsRegistrationDailyLimit }}
+  GTS_ACCOUNTS_REGISTRATION_DAILY_LIMIT: {{ $accountsRegistrationDailyLimit | quote }}
+{{- end }}
+{{- if $accountsRegistrationBacklogLimit }}
+  GTS_ACCOUNTS_REGISTRATION_BACKLOG_LIMIT: {{ $accountsRegistrationBacklogLimit | quote }}
+{{- end }}
+{{- if $accountsAllowCustomCss }}
+  GTS_ACCOUNTS_ALLOW_CUSTOM_CSS: {{ $accountsAllowCustomCss | quote }}
+{{- end }}
+{{- if $accountsCustomCssLength }}
+  GTS_ACCOUNTS_CUSTOM_CSS_LENGTH: {{ $accountsCustomCssLength | quote }}
+{{- end }}
+{{- if $accountsMaxProfileFields }}
+  GTS_ACCOUNTS_MAX_PROFILE_FIELDS: {{ $accountsMaxProfileFields | quote }}
+{{- end }}
+{{- if $filesBackend }}
+  GTS_STORAGE_BACKEND: {{ $filesBackend | quote }}
+{{- end }}
+{{- if $filesUploadPath }}
+  GTS_STORAGE_LOCAL_BASE_PATH: {{ $filesUploadPath | quote }}
+{{- end }}
+{{- if $instanceFederationMode }}
+  GTS_INSTANCE_FEDERATION_MODE: {{ $instanceFederationMode | quote }}
+{{- end }}
+{{- if $instanceFederationSpamFilter }}
+  GTS_INSTANCE_FEDERATION_SPAM_FILTER: {{ $instanceFederationSpamFilter | quote }}
+{{- end }}
+{{- if $instanceLanguages }}
+  GTS_INSTANCE_LANGUAGES: {{ $instanceLanguages | quote }}
+{{- end }}
+{{- if $instanceDirectoryMode }}
+  GTS_INSTANCE_DIRECTORY_MODE: {{ $instanceDirectoryMode | quote }}
+{{- end }}
+{{- if $instanceStatsMode }}
+  GTS_INSTANCE_STATS_MODE: {{ $instanceStatsMode | quote }}
+{{- end }}
+{{- if $instanceExposePeers }}
+  GTS_INSTANCE_EXPOSE_PEERS: {{ $instanceExposePeers | quote }}
+{{- end }}
+{{- if $instanceExposeBlocklist }}
+  GTS_INSTANCE_EXPOSE_BLOCKLIST: {{ $instanceExposeBlocklist | quote }}
+{{- end }}
+{{- if $instanceExposeBlocklistWeb }}
+  GTS_INSTANCE_EXPOSE_BLOCKLIST_WEB: {{ $instanceExposeBlocklistWeb | quote }}
+{{- end }}
+{{- if $instanceExposeAllowlist }}
+  GTS_INSTANCE_EXPOSE_ALLOWLIST: {{ $instanceExposeAllowlist | quote }}
+{{- end }}
+{{- if $instanceExposeAllowlistWeb }}
+  GTS_INSTANCE_EXPOSE_ALLOWLIST_WEB: {{ $instanceExposeAllowlistWeb | quote }}
+{{- end }}
+{{- if $instanceExposePublicTimeline }}
+  GTS_INSTANCE_EXPOSE_PUBLIC_TIMELINE: {{ $instanceExposePublicTimeline | quote }}
+{{- end }}
+{{- if $instanceExposeCustomEmojis }}
+  GTS_INSTANCE_EXPOSE_CUSTOM_EMOJIS: {{ $instanceExposeCustomEmojis | quote }}
+{{- end }}
+{{- if $instanceDeliverToSharedInboxes }}
+  GTS_INSTANCE_DELIVER_TO_SHARED_INBOXES: {{ $instanceDeliverToSharedInboxes | quote }}
+{{- end }}
+{{- if $instanceInjectMastodonVersion }}
+  GTS_INSTANCE_INJECT_MASTODON_VERSION: {{ $instanceInjectMastodonVersion | quote }}
+{{- end }}
+{{- if $instanceAllowBackdatingStatuses }}
+  GTS_INSTANCE_ALLOW_BACKDATING_STATUSES: {{ $instanceAllowBackdatingStatuses | quote }}
+{{- end }}
+{{- if $instanceRobotsAllowIndexing }}
+  GTS_INSTANCE_ROBOTS_ALLOW_INDEXING: {{ $instanceRobotsAllowIndexing | quote }}
+{{- end }}
+{{- if $instanceSubscriptionsProcessCron }}
+  GTS_INSTANCE_SUBSCRIPTIONS_PROCESS_CRON: {{ $instanceSubscriptionsProcessCron | quote }}
+{{- end }}
+{{- if $instanceSenderMultiplier }}
+  GTS_ADVANCED_SENDER_MULTIPLIER: {{ $instanceSenderMultiplier | quote }}
+{{- end }}
+{{- if $logLevel }}
+  GTS_LOG_LEVEL: {{ $logLevel | quote }}
+{{- end }}
+{{- if $logFormat }}
+  GTS_LOG_FORMAT: {{ $logFormat | quote }}
+{{- end }}
+{{- if $logTimestampFormat }}
+  GTS_LOG_TIMESTAMP_FORMAT: {{ $logTimestampFormat | quote }}
+{{- end }}
+{{- if $logDbQueries }}
+  GTS_LOG_DB_QUERIES: {{ $logDbQueries | quote }}
+{{- end }}
+{{- if $logClientIp }}
+  GTS_LOG_CLIENT_IP: {{ $logClientIp | quote }}
+{{- end }}
+{{- if $syslogEnabled }}
+  GTS_SYSLOG_ENABLED: {{ $syslogEnabled | quote }}
+{{- end }}
+{{- if $syslogProtocol }}
+  GTS_SYSLOG_PROTOCOL: {{ $syslogProtocol | quote }}
+{{- end }}
+{{- if $syslogAddress }}
+  GTS_SYSLOG_ADDRESS: {{ $syslogAddress | quote }}
+{{- end }}
+{{- if $smtpHost }}
+  GTS_SMTP_HOST: {{ $smtpHost | quote }}
+{{- end }}
+{{- if $smtpPort }}
+  GTS_SMTP_PORT: {{ $smtpPort | quote }}
+{{- end }}
+{{- if $mailFrom }}
+  GTS_SMTP_FROM: {{ $mailFrom | quote }}
+{{- end }}
+{{- if $mailFromDisplayName }}
+  GTS_SMTP_FROM_DISPLAY_NAME: {{ $mailFromDisplayName | quote }}
+{{- end }}
+{{- if $mailDiscloseRecipients }}
+  GTS_SMTP_DISCLOSE_RECIPIENTS: {{ $mailDiscloseRecipients | quote }}
+{{- end }}
+{{- if $mediaDescriptionMinChars }}
+  GTS_MEDIA_DESCRIPTION_MIN_CHARS: {{ $mediaDescriptionMinChars | quote }}
+{{- end }}
+{{- if $mediaDescriptionMaxChars }}
+  GTS_MEDIA_DESCRIPTION_MAX_CHARS: {{ $mediaDescriptionMaxChars | quote }}
+{{- end }}
+{{- if $mediaLocalMaxSize }}
+  GTS_MEDIA_LOCAL_MAX_SIZE: {{ $mediaLocalMaxSize | quote }}
+{{- end }}
+{{- if $mediaRemoteMaxSize }}
+  GTS_MEDIA_REMOTE_MAX_SIZE: {{ $mediaRemoteMaxSize | quote }}
+{{- end }}
+{{- if $mediaEmojiLocalMaxSize }}
+  GTS_MEDIA_EMOJI_LOCAL_MAX_SIZE: {{ $mediaEmojiLocalMaxSize | quote }}
+{{- end }}
+{{- if $mediaEmojiRemoteMaxSize }}
+  GTS_MEDIA_EMOJI_REMOTE_MAX_SIZE: {{ $mediaEmojiRemoteMaxSize | quote }}
+{{- end }}
+{{- if $mediaImageSizeHint }}
+  GTS_MEDIA_IMAGE_SIZE_HINT: {{ $mediaImageSizeHint | quote }}
+{{- end }}
+{{- if $mediaVideoSizeHint }}
+  GTS_MEDIA_VIDEO_SIZE_HINT: {{ $mediaVideoSizeHint | quote }}
+{{- end }}
+{{- if $mediaThumbMaxPixels }}
+  GTS_MEDIA_THUMB_MAX_PIXELS: {{ $mediaThumbMaxPixels | quote }}
+{{- end }}
+{{- if $mediaFfmpegPoolSize }}
+  GTS_MEDIA_FFMPEG_POOL_SIZE: {{ $mediaFfmpegPoolSize | quote }}
+{{- end }}
+{{- if $mediaRemoteCacheDuration }}
+  GTS_MEDIA_REMOTE_CACHE_DURATION: {{ $mediaRemoteCacheDuration | quote }}
+{{- end }}
+{{- if $mediaCleanupCron }}
+  GTS_MEDIA_CLEANUP_CRON: {{ $mediaCleanupCron | quote }}
+{{- end }}
+  GTS_PORT: {{ $networkPort | quote }}
+{{- if $networkHost }}
+  GTS_BIND_ADDRESS: {{ $networkHost | quote }}
+{{- end }}
+{{- if $networkTrustProxy }}
+  GTS_TRUSTED_PROXIES: {{ $networkTrustProxy | quote }}
+{{- end }}
+{{- if $requestIdHeader }}
+  GTS_REQUEST_ID_HEADER: {{ $requestIdHeader | quote }}
+{{- end }}
+{{- if eq $tracingEnabled "true" }}
+  GTS_TRACING_ENABLED: {{ $tracingEnabled | quote }}
+{{- end }}
+{{- if $tracesExporter }}
+  OTEL_TRACES_EXPORTER: {{ $tracesExporter | quote }}
+{{- end }}
+{{- if $otlpEndpoint }}
+  OTEL_EXPORTER_OTLP_ENDPOINT: {{ $otlpEndpoint | quote }}
+{{- end }}
+{{- if eq $prometheusEnabled "true" }}
+  GTS_METRICS_ENABLED: {{ $prometheusEnabled | quote }}
+  OTEL_METRICS_PRODUCERS: {{ $metricsExporter | quote }}
+  OTEL_METRICS_EXPORTER: {{ $metricsExporter | quote }}
+  OTEL_EXPORTER_PROMETHEUS_HOST: {{ $prometheusHost | quote }}
+  OTEL_EXPORTER_PROMETHEUS_PORT: {{ $prometheusPort | quote }}
+{{- end }}
+{{- if $oidcEnabled }}
+  GTS_OIDC_ENABLED: {{ $oidcEnabled | quote }}
+{{- end }}
+{{- if $oidcIdpName }}
+  GTS_OIDC_IDP_NAME: {{ $oidcIdpName | quote }}
+{{- end }}
+{{- if $oidcIssuer }}
+  GTS_OIDC_ISSUER: {{ $oidcIssuer | quote }}
+{{- end }}
+{{- if $oidcClientId }}
+  GTS_OIDC_CLIENT_ID: {{ $oidcClientId | quote }}
+{{- end }}
+{{- if $oidcScopes }}
+  GTS_OIDC_SCOPES: {{ $oidcScopes | quote }}
+{{- end }}
+{{- if $oidcLinkExisting }}
+  GTS_OIDC_LINK_EXISTING: {{ $oidcLinkExisting | quote }}
+{{- end }}
+{{- if $oidcAllowedGroups }}
+  GTS_OIDC_ALLOWED_GROUPS: {{ $oidcAllowedGroups | quote }}
+{{- end }}
+{{- if $oidcAdminGroups }}
+  GTS_OIDC_ADMIN_GROUPS: {{ $oidcAdminGroups | quote }}
+{{- end }}
+{{- if $oidcSkipVerification }}
+  GTS_OIDC_SKIP_VERIFICATION: {{ $oidcSkipVerification | quote }}
+{{- end }}
+{{- if $s3Bucket }}
+  GTS_STORAGE_S3_BUCKET: {{ $s3Bucket | quote }}
+{{- end }}
+{{- if $s3Endpoint }}
+  GTS_STORAGE_S3_ENDPOINT: {{ $s3Endpoint | quote }}
+{{- end }}
+{{- if $s3Region }}
+  GTS_STORAGE_S3_REGION: {{ $s3Region | quote }}
+{{- end }}
+{{- if $s3Ssl }}
+  GTS_STORAGE_S3_USE_SSL: {{ $s3Ssl | quote }}
+{{- end }}
+{{- if $s3Proxy }}
+  GTS_STORAGE_S3_PROXY: {{ $s3Proxy | quote }}
+{{- end }}
+{{- if $s3RedirectUrl }}
+  GTS_STORAGE_S3_REDIRECT_URL: {{ $s3RedirectUrl | quote }}
+{{- end }}
+{{- if $s3BucketLookup }}
+  GTS_STORAGE_S3_BUCKET_LOOKUP: {{ $s3BucketLookup | quote }}
+{{- end }}
+{{- if $s3KeyPrefix }}
+  GTS_STORAGE_S3_KEY_PREFIX: {{ $s3KeyPrefix | quote }}
+{{- end }}
+{{- if $cookiesSamesite }}
+  GTS_ADVANCED_COOKIES_SAMESITE: {{ $cookiesSamesite | quote }}
+{{- end }}
+{{- if $cspExtraUris }}
+  GTS_ADVANCED_CSP_EXTRA_URIS: {{ $cspExtraUris | quote }}
+{{- end }}
+{{- if $headerFilterMode }}
+  GTS_ADVANCED_HEADER_FILTER_MODE: {{ $headerFilterMode | quote }}
+{{- end }}
+{{- if $rateLimitRequests }}
+  GTS_ADVANCED_RATE_LIMIT_REQUESTS: {{ $rateLimitRequests | quote }}
+{{- end }}
+{{- if $rateLimitExceptions }}
+  GTS_ADVANCED_RATE_LIMIT_EXCEPTIONS: {{ $rateLimitExceptions | quote }}
+{{- end }}
+{{- if $throttlingMultiplier }}
+  GTS_ADVANCED_THROTTLING_MULTIPLIER: {{ $throttlingMultiplier | quote }}
+{{- end }}
+{{- if $throttlingRetryAfter }}
+  GTS_ADVANCED_THROTTLING_RETRY_AFTER: {{ $throttlingRetryAfter | quote }}
+{{- end }}
+{{- if $statusesMaxChars }}
+  GTS_STATUSES_MAX_CHARS: {{ $statusesMaxChars | quote }}
+{{- end }}
+{{- if $statusesPollMaxOptions }}
+  GTS_STATUSES_POLL_MAX_OPTIONS: {{ $statusesPollMaxOptions | quote }}
+{{- end }}
+{{- if $statusesPollOptionMaxChars }}
+  GTS_STATUSES_POLL_OPTION_MAX_CHARS: {{ $statusesPollOptionMaxChars | quote }}
+{{- end }}
+{{- if $statusesMediaMaxFiles }}
+  GTS_STATUSES_MEDIA_MAX_FILES: {{ $statusesMediaMaxFiles | quote }}
+{{- end }}
+{{- if $statusesScheduledMaxTotal }}
+  GTS_SCHEDULED_STATUSES_MAX_TOTAL: {{ $statusesScheduledMaxTotal | quote }}
+{{- end }}
+{{- if $statusesScheduledMaxDaily }}
+  GTS_SCHEDULED_STATUSES_MAX_DAILY: {{ $statusesScheduledMaxDaily | quote }}
+{{- end }}
+{{- if $statusesCleanupCron }}
+  GTS_STATUSES_CLEANUP_CRON: {{ $statusesCleanupCron | quote }}
+{{- end }}
+{{- if $statusesCleanupRemoteOlderThan }}
+  GTS_STATUSES_CLEANUP_REMOTE_OLDER_THAN: {{ $statusesCleanupRemoteOlderThan | quote }}
+{{- end }}
+{{- if $tlsCertPath }}
+  GTS_TLS_CERTIFICATE_CHAIN: {{ $tlsCertPath | quote }}
+{{- end }}
+{{- if $tlsKeyPath }}
+  GTS_TLS_CERTIFICATE_KEY: {{ $tlsKeyPath | quote }}
+{{- end }}
+{{- if $letsencryptEnabled }}
+  GTS_LETSENCRYPT_ENABLED: {{ $letsencryptEnabled | quote }}
+{{- end }}
+{{- if eq $letsencryptEnabled "true" }}
+  GTS_LETSENCRYPT_PORT: {{ $letsencryptPort | quote }}
+  GTS_LETSENCRYPT_CERT_DIR: {{ $letsencryptCertDir | quote }}
+{{- if $letsencryptEmailAddress }}
+  GTS_LETSENCRYPT_EMAIL_ADDRESS: {{ $letsencryptEmailAddress | quote }}
+{{- end }}
+{{- end }}
+  GTS_DB_TYPE: {{ $dbType | quote }}
+{{- if $dbAddress }}
+  GTS_DB_ADDRESS: {{ $dbAddress | quote }}
+{{- end }}
+{{- if eq $dbType "postgres" }}
+  GTS_DB_PORT: {{ $dbPort | quote }}
+{{- if $dbUser }}
+  GTS_DB_USER: {{ $dbUser | quote }}
+{{- end }}
+{{- if $dbName }}
+  GTS_DB_DATABASE: {{ $dbName | quote }}
+{{- end }}
+{{- if $dbSslMode }}
+  GTS_DB_TLS_MODE: {{ $dbSslMode | quote }}
+{{- end }}
+{{- if $dbSslCaCertPath }}
+  GTS_DB_TLS_CA_CERT: {{ $dbSslCaCertPath | quote }}
+{{- end }}
+{{- end }}
+{{- if $dbMaxOpenConnsMultiplier }}
+  GTS_DB_MAX_OPEN_CONNS_MULTIPLIER: {{ $dbMaxOpenConnsMultiplier | quote }}
+{{- end }}
+{{- if $dbSqliteJournalMode }}
+  GTS_DB_SQLITE_JOURNAL_MODE: {{ $dbSqliteJournalMode | quote }}
+{{- end }}
+{{- if $dbSqliteSynchronous }}
+  GTS_DB_SQLITE_SYNCHRONOUS: {{ $dbSqliteSynchronous | quote }}
+{{- end }}
+{{- if $dbSqliteCacheSize }}
+  GTS_DB_SQLITE_CACHE_SIZE: {{ $dbSqliteCacheSize | quote }}
+{{- end }}
+{{- if $dbSqliteBusyTimeout }}
+  GTS_DB_SQLITE_BUSY_TIMEOUT: {{ $dbSqliteBusyTimeout | quote }}
+{{- end }}
+  GTS_WAZERO_COMPILATION_CACHE: {{ $cacheMountPath | quote }}
