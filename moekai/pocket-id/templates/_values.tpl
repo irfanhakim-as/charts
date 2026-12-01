@@ -735,6 +735,23 @@ HTTPRoute configurations.
 {{- .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString }}
 {{- end }}
 
+{{- define "pocket-id.httpRouteSectionName" -}}
+{{- .Values.httpRoute.sectionName | toString }}
+{{- end }}
+
+{{- define "pocket-id.httpRouteAnnotations" -}}
+{{- with .Values.httpRoute.annotations -}}
+annotations:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{- define "pocket-id.httpRouteHostnames" -}}
+{{- range $index, $_ := concat (list (include "pocket-id.domain" .)) (.Values.httpRoute.extraHostnames | default list) | uniq }}
+{{- if gt $index 0 }}{{ "\n" }}{{ end }}- {{ . | quote }}
+{{- end }}
+{{- end }}
+
 {{- define "pocket-id.httpRouteBackendTrafficPolicy" -}}
 {{- with .Values.httpRoute.backendTrafficPolicy -}}
 {{- toYaml . }}

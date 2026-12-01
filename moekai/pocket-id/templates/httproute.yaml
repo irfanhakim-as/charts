@@ -1,6 +1,7 @@
 {{- $domain := include "pocket-id.httpRouteDomain" . }}
 {{- $gatewayName := include "pocket-id.httpRouteGatewayName" . }}
 {{- $gatewayNamespace := include "pocket-id.httpRouteGatewayNamespace" . }}
+{{- $sectionName := include "pocket-id.httpRouteSectionName" . }}
 {{- $port := include "pocket-id.servicePort" . }}
 {{- if $domain }}
 ---
@@ -10,14 +11,50 @@ metadata:
   name: {{ .Release.Name }}-pocket-id-httproute
   labels:
     {{- include "pocket-id.labels" . | nindent 4 }}
+  {{- with include "pocket-id.httpRouteAnnotations" . }}
+  {{- . | nindent 2 }}
+  {{- end }}
 spec:
   parentRefs:
     - name: {{ $gatewayName | quote }}
       namespace: {{ $gatewayNamespace | quote }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
   hostnames:
-    - {{ $domain | quote }}
+    {{- include "pocket-id.httpRouteHostnames" . | nindent 4 }}
   rules:
     - backendRefs:
         - name: {{ .Release.Name }}-pocket-id-svc
           port: {{ int $port }}
+    {{- range .Values.httpRoute.extraRules }}
+    {{- include "pocket-id.httpRouteRule" (dict "rule" . "context" $) | nindent 4 }}
+    {{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- $name := required "Every item of httpRoute.extraRoutes requires a name" .name }}
+{{- if not .matches }}
+{{- fail "Every item of httpRoute.extraRoutes requires matches" }}
+{{- end }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $.Release.Name }}-pocket-id-{{ $name }}-httproute
+  labels:
+    {{- include "pocket-id.labels" $ | nindent 4 }}
+  {{- with include "pocket-id.httpRouteAnnotations" $ }}
+  {{- . | nindent 2 }}
+  {{- end }}
+spec:
+  parentRefs:
+    - name: {{ $gatewayName | quote }}
+      namespace: {{ $gatewayNamespace | quote }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
+  hostnames:
+    {{- include "pocket-id.httpRouteHostnames" $ | nindent 4 }}
+  rules:
+    {{- include "pocket-id.httpRouteRule" (dict "rule" (pick . "matches" "filters") "context" $) | nindent 4 }}
+{{- end }}
 {{- end }}

@@ -129,6 +129,34 @@ pocketid:
   internalAppUrl: "http://<release name>-pocket-id-svc.<namespace>.svc.cluster.local:1411"
 ```
 
+### Applying rules and policies to specific paths
+
+With `httpRoute.enabled`, use `httpRoute.extraRoutes` to give specific paths their own rules and policies (e.g. to allow the admin account setup from a local network only):
+
+```yaml
+httpRoute:
+  enabled: true
+  extraRoutes:
+    - name: "setup"
+      matches:
+        - path:
+            type: "PathPrefix"
+            value: "/setup"
+        - path:
+            type: "PathPrefix"
+            value: "/api/signup/setup"
+      securityPolicy:
+        authorization:
+          defaultAction: "Deny"
+          rules:
+            - action: "Allow"
+              principal:
+                clientCIDRs:
+                  - "192.168.0.0/16"
+```
+
+The `securityPolicy` and `backendTrafficPolicy` settings require [Envoy Gateway](https://gateway.envoyproxy.io). Every extra route requires a `name` and `matches`. Policies set on `httpRoute` do not apply to extra routes, so repeat any that they also need. Use `httpRoute.extraRules` to add matches and filters to the main HTTPRoute.
+
 ### Managing secrets separately
 
 To keep sensitive values out of the values file, set `pocketid.existingSecret` to the name of a Secret you manage yourself. Its keys must be the environment variable names listed here, and any key it sets takes precedence over the same setting in the values file:
@@ -282,10 +310,15 @@ The settings under **Application Configuration** in the admin interface are stor
 | extraVolumes | list | `[]` | Additional volumes to be added to Pocket ID pods. |
 | files.backend | string | `""` | The backend where uploads are stored. Default: `"filesystem"`. |
 | files.uploadPath | string | `""` | The uploads directory for the filesystem backend, or the key prefix inside the bucket for the S3 backend. Default: `"${.storage.data.mountPath}/uploads"`. |
+| httpRoute.annotations | object | `{}` | Annotations to be applied to every HTTPRoute. |
 | httpRoute.backendTrafficPolicy | object | `{}` | Additional BackendTrafficPolicy spec to be applied to the HTTPRoute. |
 | httpRoute.enabled | bool | `false` | Specifies whether HTTPRoute should be enabled for hosting Pocket ID services. |
+| httpRoute.extraHostnames | list | `[]` | Additional hostnames served by every HTTPRoute. |
+| httpRoute.extraRoutes | list | `[]` | Additional HTTPRoutes with their own rules and policies. |
+| httpRoute.extraRules | list | `[]` | Additional rules to be added to the main HTTPRoute. |
 | httpRoute.gatewayName | string | `""` | The name of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway"`. |
 | httpRoute.gatewayNamespace | string | `""` | The namespace of the Gateway that the HTTPRoute is attached to. Default: `"envoy-gateway-system"`. |
+| httpRoute.sectionName | string | `""` | The name of the Gateway listener that the HTTPRoute is attached to. |
 | httpRoute.securityPolicy | object | `{}` | Additional SecurityPolicy spec to be applied to the HTTPRoute. |
 | image.init.pullPolicy | string | `""` | The policy that determines when Kubernetes should pull the Init container image. Default: `"IfNotPresent"`. |
 | image.init.registry | string | `""` | The registry where the Init container image is hosted. Default: `"docker.io"`. |
