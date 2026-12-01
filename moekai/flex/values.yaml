@@ -261,7 +261,7 @@ bazarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Bazarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -310,6 +310,56 @@ bazarr:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Bazarr container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -362,7 +412,7 @@ ersatztv:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the ErsatzTV server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -411,6 +461,56 @@ ersatztv:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the ErsatzTV container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -506,7 +606,7 @@ jackett:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Jackett server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -555,6 +655,56 @@ jackett:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Jackett container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -606,7 +756,7 @@ jellyfin:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Jellyfin server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -655,6 +805,56 @@ jellyfin:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Jellyfin container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -829,7 +1029,7 @@ jellyseerr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Jellyseerr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -878,6 +1078,56 @@ jellyseerr:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # The verbosity level of the Jellyseerr logs.
   # Default: "info"
@@ -934,7 +1184,7 @@ lidarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Lidarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -983,6 +1233,56 @@ lidarr:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Lidarr container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -1034,7 +1334,7 @@ overseerr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Overseerr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1083,6 +1383,56 @@ overseerr:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Overseerr container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -1139,7 +1489,7 @@ plex:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Plex server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1188,6 +1538,56 @@ plex:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Plex container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -1239,7 +1639,7 @@ qbt:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the qBittorrent server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1288,6 +1688,56 @@ qbt:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the qBittorrent container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -1339,7 +1789,7 @@ radarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Radarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1388,6 +1838,56 @@ radarr:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Radarr container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -1439,7 +1939,7 @@ sonarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Sonarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1488,6 +1988,56 @@ sonarr:
   #   #           clientCIDRs:
   #   #             - "192.168.0.0/16"
   #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
   domains: []
   # Optional custom configurations to be mounted as a file inside the Sonarr container.
   # Items: `.mountPath`, `.subPath`, `.config`
@@ -1558,6 +2108,15 @@ httpRoute:
   # Example:
   # gatewayNamespace: "my-namespace"
   gatewayNamespace: ""
+  # The name of the Gateway listener that the HTTPRoute resources are attached to.
+  # Example:
+  # sectionName: "https"
+  sectionName: ""
+  # Annotations to be applied to every HTTPRoute.
+  # Example:
+  # annotations:
+  #   external-dns.alpha.kubernetes.io/ttl: "300"
+  annotations: {}
   # Additional BackendTrafficPolicy spec applied to all HTTPRoute resources.
   # Example:
   # backendTrafficPolicy:
