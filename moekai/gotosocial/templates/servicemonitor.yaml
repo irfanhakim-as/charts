@@ -1,0 +1,28 @@
+{{- if eq (include "gotosocial.serviceMonitorEnabled" .) "true" }}
+{{- $namespace := include "gotosocial.serviceMonitorNamespace" . }}
+{{- $interval := include "gotosocial.serviceMonitorInterval" . }}
+{{- $scrapeTimeout := include "gotosocial.serviceMonitorScrapeTimeout" . }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ .Release.Name }}-gotosocial-servicemonitor
+  namespace: {{ $namespace }}
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+    {{- with include "gotosocial.serviceMonitorLabels" . }}
+    {{- . | nindent 4 }}
+    {{- end }}
+spec:
+  namespaceSelector:
+    matchNames:
+      - {{ .Release.Namespace }}
+  selector:
+    matchLabels:
+      {{- include "gotosocial.selectorLabels" . | nindent 6 }}
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: {{ $interval }}
+      scrapeTimeout: {{ $scrapeTimeout }}
+{{- end }}

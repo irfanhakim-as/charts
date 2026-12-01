@@ -1,0 +1,36 @@
+{{- $domain := include "gotosocial.httpRouteDomain" . }}
+{{- $spec := include "gotosocial.httpRouteBackendTrafficPolicy" . }}
+{{- if $domain }}
+{{- if $spec }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: {{ .Release.Name }}-gotosocial-backendtrafficpolicy
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ .Release.Name }}-gotosocial-httproute
+  {{- $spec | nindent 2 }}
+{{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- if .backendTrafficPolicy }}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: {{ $.Release.Name }}-gotosocial-{{ .name }}-backendtrafficpolicy
+  labels:
+    {{- include "gotosocial.labels" $ | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: {{ $.Release.Name }}-gotosocial-{{ .name }}-httproute
+  {{- toYaml .backendTrafficPolicy | nindent 2 }}
+{{- end }}
+{{- end }}
+{{- end }}

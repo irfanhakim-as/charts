@@ -1,0 +1,21 @@
+apiVersion: v2
+name: gotosocial
+description: Fast, fun, small ActivityPub server.
+type: application
+version: 0.1.0
+appVersion: "0.22.3"
+keywords:
+  - "gotosocial"
+  - "activitypub"
+  - "fediverse"
+  - "mastodon"
+  - "social"
+home: "https://codeberg.org/superseriousbusiness/gotosocial"
+icon: "https://codeberg.org/superseriousbusiness/gotosocial/raw/branch/main/web/assets/logo.webp"
+sources:
+  - "https://codeberg.org/superseriousbusiness/gotosocial"
+  - "https://github.com/irfanhakim-as/charts"
+maintainers:
+  - name: "Irfan Hakim"
+    email: "irfanhakim.as@yahoo.com"
+    url: "https://github.com/irfanhakim-as"

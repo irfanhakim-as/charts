@@ -1,0 +1,88 @@
+{{- $domain := include "gotosocial.httpRouteDomain" . }}
+{{- $gatewayName := include "gotosocial.httpRouteGatewayName" . }}
+{{- $gatewayNamespace := include "gotosocial.httpRouteGatewayNamespace" . }}
+{{- $sectionName := include "gotosocial.httpRouteSectionName" . }}
+{{- $port := include "gotosocial.servicePort" . }}
+{{- if $domain }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ .Release.Name }}-gotosocial-httproute
+  labels:
+    {{- include "gotosocial.labels" . | nindent 4 }}
+  {{- with include "gotosocial.httpRouteAnnotations" . }}
+  {{- . | nindent 2 }}
+  {{- end }}
+spec:
+  parentRefs:
+    - name: {{ $gatewayName | quote }}
+      namespace: {{ $gatewayNamespace | quote }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
+  hostnames:
+    {{- include "gotosocial.httpRouteHostnames" . | nindent 4 }}
+  rules:
+    - backendRefs:
+        - name: {{ .Release.Name }}-gotosocial-svc
+          port: {{ int $port }}
+    {{- range .Values.httpRoute.extraRules }}
+    {{- include "gotosocial.httpRouteRule" (dict "rule" . "context" $) | nindent 4 }}
+    {{- end }}
+{{- range .Values.httpRoute.extraRoutes }}
+{{- $name := required "Every item of httpRoute.extraRoutes requires a name" .name }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $.Release.Name }}-gotosocial-{{ $name }}-httproute
+  labels:
+    {{- include "gotosocial.labels" $ | nindent 4 }}
+  {{- with include "gotosocial.httpRouteAnnotations" $ }}
+  {{- . | nindent 2 }}
+  {{- end }}
+spec:
+  parentRefs:
+    - name: {{ $gatewayName | quote }}
+      namespace: {{ $gatewayNamespace | quote }}
+      {{- with $sectionName }}
+      sectionName: {{ . | quote }}
+      {{- end }}
+  hostnames:
+    {{- include "gotosocial.httpRouteHostnames" $ | nindent 4 }}
+  rules:
+    {{- include "gotosocial.httpRouteRule" (dict "rule" (pick . "matches" "filters") "context" $) | nindent 4 }}
+{{- end }}
+{{- with include "gotosocial.httpRouteAccountDomain" . }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: {{ $.Release.Name }}-gotosocial-account-domain-httproute
+  labels:
+    {{- include "gotosocial.labels" $ | nindent 4 }}
+  {{- with include "gotosocial.httpRouteAnnotations" $ }}
+  {{- . | nindent 2 }}
+  {{- end }}
+spec:
+  parentRefs:
+    - name: {{ $gatewayName | quote }}
+      namespace: {{ $gatewayNamespace | quote }}
+  hostnames:
+    - {{ . | quote }}
+  rules:
+    - matches:
+        {{- range list "webfinger" "host-meta" "nodeinfo" }}
+        - path:
+            type: Exact
+            value: /.well-known/{{ . }}
+        {{- end }}
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: {{ include "gotosocial.protocol" $ | default "https" }}
+            hostname: {{ $domain | quote }}
+            statusCode: 301
+{{- end }}
+{{- end }}

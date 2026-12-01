@@ -25,6 +25,7 @@ Applications, developed or curated by [Moekai](https://github.com/irfanhakim-as)
 | [external-svc](moekai/external-svc) | Seamlessly connect external services to your Kubernetes environment. | ✅ | ✅ |
 | [flex](moekai/flex) | Flex is a collection of curated services that aims to provide a complete home media server solution. | ✅ | ✅ |
 | [ghost](moekai/ghost) | Ghost is an independent platform for publishing online by web and email newsletter. | ✅ | ✅ |
+| [gotosocial](moekai/gotosocial) | Fast, fun, small ActivityPub server. | ✅ | ✅ |
 | [grocy](moekai/grocy) | Grocy is a web-based self-hosted groceries & household management solution for your home. | ✅ | ✅ |
 | [kutt](moekai/kutt) | Kutt is a modern URL shortener with support for custom domains. Shorten URLs, manage your links and view the click rate statistics. | ✅ | ✅ |
 | [linkding](moekai/linkding) | Linkding is a bookmark manager that you can host yourself. It's designed to be minimal, fast, and easy to set up using Docker. | ✅ | ✅ |
