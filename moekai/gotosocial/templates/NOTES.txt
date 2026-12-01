@@ -1,0 +1,59 @@
+{{- $serviceAddress := "" }}
+{{- $domain := include "gotosocial.domain" . }}
+{{- $port := include "gotosocial.servicePort" . }}
+{{- $type := include "gotosocial.serviceType" . }}
+{{- $serviceName := printf "%s-gotosocial-svc" .Release.Name | toString }}
+GoToSocial has been installed and configured for {{ .Release.Name | toString }}
+
+{{- if $domain }}
+    {{- $serviceAddress = printf "https://%s" $domain | toString }}
+{{- else if or (eq $type "ClusterIP") (eq $type "LoadBalancer") (eq $type "NodePort") }}
+
+Please run the following command(s) to obtain the right address to the service:
+
+    ```sh
+    {{- if eq $type "ClusterIP" }}
+        {{- $forwardPort := "8080" | toString }}
+        {{- $serviceAddress = printf "http://127.0.0.1:%s" $forwardPort | toString }}
+    export POD_NAME=$(kubectl get pod --namespace {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "gotosocial.name" . }},app.kubernetes.io/instance={{ .Release.Name }}" -o jsonpath="{.items[0].metadata.name}")
+    export CONTAINER_PORT=$(kubectl get pod --namespace {{ .Release.Namespace }} ${POD_NAME} -o jsonpath="{.spec.containers[0].ports[0].containerPort}")
+    kubectl port-forward --namespace {{ .Release.Namespace }} ${POD_NAME} {{ $forwardPort }}:${CONTAINER_PORT}
+    {{- else if eq $type "LoadBalancer" }}
+        {{- $serviceAddress = printf "$(echo http://${SERVICE_IP}:%s)" $port | toString }}
+    export SERVICE_IP=$(kubectl get service --namespace {{ .Release.Namespace }} {{ $serviceName }} --template "{{"{{- range (index .status.loadBalancer.ingress 0) }}{{ . }}{{- end }}"}}")
+    {{- else if eq $type "NodePort" }}
+        {{- $serviceAddress = "$(echo http://${NODE_IP}:${NODE_PORT})" | toString }}
+    export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
+    export NODE_PORT=$(kubectl get service --namespace {{ .Release.Namespace }} {{ $serviceName }} -o jsonpath="{.spec.ports[0].nodePort}")
+    {{- end }}
+    ```
+
+{{- end }}
+
+Visit the following service(s) at the provided address:
+
+{{- if $serviceAddress }}
+
+    - GoToSocial: {{ $serviceAddress | toString }}
+
+{{- else }}
+
+    WARNING: This chart may have no accessible services available
+
+{{- end }}
+
+{{- if and (not (include "gotosocial.domain" .)) (not (include "gotosocial.existingSecret" .)) }}
+
+WARNING: No domain is set, GoToSocial will not start without one. Set "gotosocial.domain" or provide "GTS_HOST" through "gotosocial.existingSecret".
+
+{{- end }}
+
+Create an account, promote it to admin, and restart GoToSocial to apply the promotion:
+
+    ```sh
+    kubectl exec --namespace {{ .Release.Namespace }} deploy/{{ .Release.Name }}-gotosocial -c gotosocial -- /gotosocial/gotosocial admin account create --username <username> --email <email> --password '<password>'
+    kubectl exec --namespace {{ .Release.Namespace }} deploy/{{ .Release.Name }}-gotosocial -c gotosocial -- /gotosocial/gotosocial admin account promote --username <username>
+    kubectl rollout restart --namespace {{ .Release.Namespace }} deploy/{{ .Release.Name }}-gotosocial
+    ```
+
+For more information on how to use and configure GoToSocial, please refer to the official documentation at https://docs.gotosocial.org.
