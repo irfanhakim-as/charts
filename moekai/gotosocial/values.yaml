@@ -483,7 +483,7 @@ observability:
   # Prometheus metrics configurations.
   prometheus:
     # Specifies whether to expose Prometheus metrics on a dedicated container and service port.
-    # Note: The metrics port is never routed through the Ingress.
+    # Note: The metrics port is never routed through the Ingress or HTTPRoute.
     # Example:
     # enabled: true
     enabled: false
@@ -841,6 +841,102 @@ ingress:
   #   # value: "120"
   #     value: ""
   customAnnotations: []
+
+# HTTPRoute configurations.
+httpRoute:
+  # Specifies whether HTTPRoute should be enabled for hosting GoToSocial services.
+  # Example:
+  # enabled: true
+  enabled: false
+  # The name of the Gateway that the HTTPRoute is attached to.
+  # Default: "envoy-gateway"
+  # Example:
+  # gatewayName: "my-gateway"
+  gatewayName: ""
+  # The namespace of the Gateway that the HTTPRoute is attached to.
+  # Default: "envoy-gateway-system"
+  # Example:
+  # gatewayNamespace: "my-namespace"
+  gatewayNamespace: ""
+  # The name of the Gateway listener that the HTTPRoute is attached to.
+  # Example:
+  # sectionName: "https"
+  sectionName: ""
+  # Annotations to be applied to every HTTPRoute.
+  # Example:
+  # annotations:
+  #   external-dns.alpha.kubernetes.io/ttl: "300"
+  annotations: {}
+  # Additional hostnames served by every HTTPRoute.
+  # Example:
+  # extraHostnames:
+  #   - "social.example.net"
+  extraHostnames: []
+  # Additional rules to be added to the main HTTPRoute.
+  # Note: Rules without "backendRefs" are routed to GoToSocial unless they redirect the request.
+  # Example:
+  # extraRules:
+  #   - matches:
+  #       - path:
+  #           type: "PathPrefix"
+  #           value: "/api"
+  #     filters:
+  #       - type: "RequestHeaderModifier"
+  #         requestHeaderModifier:
+  #           remove:
+  #             - "X-Debug"
+  extraRules: []
+  # Additional BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  # Example:
+  # backendTrafficPolicy:
+  #   mergeType: StrategicMerge
+  #   timeout:
+  #     http:
+  #       requestTimeout: "1800s"
+  backendTrafficPolicy: {}
+  # Additional SecurityPolicy spec to be applied to the HTTPRoute.
+  # Example:
+  # securityPolicy:
+  #   authorization:
+  #     defaultAction: Deny
+  #     rules:
+  #       - action: Allow
+  #         principal:
+  #           clientCIDRs:
+  #             - "192.168.0.0/16"
+  securityPolicy: {}
+  # Additional HTTPRoutes with their own rules and policies.
+  # Note: The policies of the main HTTPRoute do not apply to these.
+  # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  # Example:
+  # extraRoutes:
+  #   # The unique name of the HTTPRoute.
+  #   # Example:
+  #   # name: "admin"
+  #   - name: ""
+  #   # The conditions a request must meet to use the HTTPRoute.
+  #   # Example:
+  #   # matches:
+  #   #   - path:
+  #   #       type: "PathPrefix"
+  #   #       value: "/settings/admin"
+  #     matches: []
+  #   # The filters applied to requests on the HTTPRoute.
+  #     filters: []
+  #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #     backendTrafficPolicy: {}
+  #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   # Example:
+  #   # securityPolicy:
+  #   #   authorization:
+  #   #     defaultAction: Deny
+  #   #     rules:
+  #   #       - action: Allow
+  #   #         principal:
+  #   #           clientCIDRs:
+  #   #             - "192.168.0.0/16"
+  #     securityPolicy: {}
+  extraRoutes: []
 
 # Service configurations.
 service:
