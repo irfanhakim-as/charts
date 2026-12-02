@@ -1,0 +1,47 @@
+{{- $timezone := include "rclone-sync.timezone" . }}
+{{- range $name, $job := .Values.rclone.jobs }}
+{{- $context := dict "context" $ "name" $name "job" $job }}
+{{- $suspend := include "rclone-sync.jobSuspend" $context }}
+{{- $successfulJobsHistoryLimit := include "rclone-sync.jobSuccessfulJobsHistoryLimit" $context }}
+{{- $failedJobsHistoryLimit := include "rclone-sync.jobFailedJobsHistoryLimit" $context }}
+{{- $backoffLimit := include "rclone-sync.jobBackoffLimit" $context }}
+{{- $activeDeadlineSeconds := include "rclone-sync.jobActiveDeadlineSeconds" $context }}
+{{- $checkEnabled := eq (include "rclone-sync.jobCheckEnabled" $context) "true" }}
+{{- $modes := list (dict "mode" "run" "suffix" "" "schedule" (include "rclone-sync.jobSchedule" $context)) }}
+{{- if $checkEnabled }}
+{{- $modes = append $modes (dict "mode" "check" "suffix" "-check" "schedule" (include "rclone-sync.jobCheckSchedule" $context)) }}
+{{- end }}
+{{- range $modes }}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ $.Release.Name }}-rclone-sync-{{ $name }}{{ .suffix }}
+  labels:
+    {{- include "rclone-sync.labels" $ | nindent 4 }}
+spec:
+  schedule: {{ .schedule | quote }}
+  {{- if semverCompare ">=1.27-0" $.Capabilities.KubeVersion.GitVersion }}
+  timeZone: {{ $timezone | quote }}
+  {{- end }}
+  concurrencyPolicy: Forbid
+  suspend: {{ $suspend }}
+  successfulJobsHistoryLimit: {{ int $successfulJobsHistoryLimit }}
+  failedJobsHistoryLimit: {{ int $failedJobsHistoryLimit }}
+  jobTemplate:
+    spec:
+      backoffLimit: {{ int $backoffLimit }}
+      {{- if $activeDeadlineSeconds }}
+      activeDeadlineSeconds: {{ int $activeDeadlineSeconds }}
+      {{- end }}
+      template:
+        metadata:
+          {{- with include "rclone-sync.podAnnotations" $ }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          labels:
+            {{- include "rclone-sync.selectorLabels" $ | nindent 12 }}
+        spec:
+          {{- include "rclone-sync.podSpec" (dict "context" $ "name" $name "job" $job "mode" .mode) | nindent 10 }}
+{{- end }}
+{{- end }}
