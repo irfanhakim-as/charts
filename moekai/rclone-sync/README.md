@@ -123,6 +123,8 @@ A failed bucket does not stop the other buckets, and the job is reported as fail
 
 Set `check.enabled` on a job to verify the destination against the source on its own schedule, which defaults to Sundays at 06:00. The check compares file contents and fails when anything differs. For a `crypt` destination, it reads every file of the source to compare it with the encrypted copy, so a check takes about as long as copying all the data. A source that struggles with many parallel reads can be given a lower `check.checkers`, which defaults to the `checkers` of the job.
 
+The check skips files modified within the last `check.minAge`, since they may not have been synced yet. It defaults to `24h`, which suits the default daily sync. Set it to at least the interval between syncs, or to `off` to compare every file.
+
 ### Restoring data
 
 A restore is a job with the source and destination swapped. Define it as suspended, so that it only runs when triggered, set its operation to `copy` so nothing on the destination is ever deleted, and set its layout to `plain` so the data is written to the destination as it is, without the `current` and `archive` directories:

@@ -49,6 +49,7 @@ data:
 {{- $transfers := include "rclone-sync.jobTransfers" $context }}
 {{- $checkers := include "rclone-sync.jobCheckers" $context }}
 {{- $checkCheckers := include "rclone-sync.jobCheckCheckers" $context }}
+{{- $checkMinAge := include "rclone-sync.jobCheckMinAge" $context }}
 {{- $bandwidthLimit := include "rclone-sync.jobBandwidthLimit" $context }}
 {{- $extraArgs := include "rclone-sync.jobExtraArgs" $context }}
 ---
@@ -86,6 +87,7 @@ data:
 {{- if $checkCheckers }}
   CHECK_CHECKERS: {{ $checkCheckers | quote }}
 {{- end }}
+  CHECK_MIN_AGE: {{ $checkMinAge | quote }}
 {{- if $bandwidthLimit }}
   BANDWIDTH_LIMIT: {{ $bandwidthLimit | quote }}
 {{- end }}

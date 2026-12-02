@@ -131,6 +131,7 @@ check_unit() {
   set -- "${_command}" "${_source}" "${_target}" --log-level "${LOG_LEVEL}" --stats "${STATS_INTERVAL}" --stats-one-line
   [ "${OPERATION}" != "copy" ] || set -- "$@" --one-way
   [ -z "${CHECK_CHECKERS:-}" ] || set -- "$@" --checkers "${CHECK_CHECKERS}"
+  set -- "$@" --min-age "${CHECK_MIN_AGE:-24h}"
   [ -z "${BANDWIDTH_LIMIT:-}" ] || set -- "$@" --bwlimit "${BANDWIDTH_LIMIT}"
   run_rclone "$@"
   record "${_name}" "$?"
