@@ -36,6 +36,7 @@ Applications, developed or curated by [Moekai](https://github.com/irfanhakim-as)
 | [pocket-id](moekai/pocket-id) | The most user-friendly OpenID Connect Certified and OAuth 2.0 provider that lets users sign in to your applications with passkeys. | ✅ | ✅ |
 | [postgres](moekai/postgres) | Easy tool to deploy a PostgreSQL instance on Kubernetes. | ❌ | ✅ |
 | [postgres-agent](moekai/postgres-agent) | Easily create or delete a database and user pair in a remote PostgreSQL instance. | ✅ | ✅ |
+| [rclone-sync](moekai/rclone-sync) | Scheduled backup and sync of S3-compatible and other cloud storage using rclone. | ✅ | ✅ |
 | [rizz](moekai/rizz) | Rizz is a simple web application that tracks and posts content from RSS Feeds to federated social network. | ✅ | 🔒 |
 | [snipe-it](moekai/snipe-it) | Snipe-IT was made for IT asset management, to enable IT departments to track who has which laptop, when it was purchased, which software licenses and accessories are available, and so on. | ✅ | ✅ |
 | [syncthing](moekai/syncthing) | Syncthing is a continuous file synchronization program. It synchronizes files between two or more computers. | ✅ | ✅ |
