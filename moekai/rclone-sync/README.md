@@ -156,7 +156,7 @@ notifications:
       - "mailtos://smtp.gmail.com:587?user=user@example.com&pass=<password>&from=user@example.com&to=user@example.com"
 ```
 
-Use `states` to limit the messages to `fail`, and `sendLogs` to leave the job log out of the message. The `finish` and `fail` titles and bodies can be customised, and `${JOB}` in a title is replaced with the job name. Service URLs are stored in the Secret as they usually contain credentials.
+Use `states` to limit the messages to `fail`, and `sendLogs` to leave the job log out of the message. Set `format` to `markdown` or `html` to send the message body in that format. The `finish` and `fail` titles and bodies can be customised, and `${JOB}` in a title is replaced with the job name. Service URLs are stored in the Secret as they usually contain credentials.
 
 ### Bandwidth and performance
 
@@ -381,6 +381,7 @@ Replace `${namespace}`, `${releaseName}`, and `${jobName}` accordingly.
 | notifications.apprise.finish.body | string | `""` | The body of the notification message. Default: `"Job completed successfully."`. |
 | notifications.apprise.finish.title | string | `""` | The title of the notification message. Default: `"Rclone Sync [${JOB}] finished"`. |
 | notifications.apprise.key | string | `""` | The key of a stored Apprise configuration to notify. |
+| notifications.apprise.format | string | `""` | The format of the notification message body. Default: `"text"`. |
 | notifications.apprise.sendLogs | string | `""` | Specifies whether to include the job log in the notification message. Default: `"true"`. |
 | notifications.apprise.services | list | `[]` | The Apprise service URLs to notify with each message. |
 | notifications.apprise.states | list | `[]` | The states of a job that trigger a notification. Default: `["finish", "fail"]`. |

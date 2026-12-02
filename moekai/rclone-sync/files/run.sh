@@ -207,7 +207,7 @@ $(cat "${SUMMARY}")"
 
 $(tail -c 3000 "${RUN_LOG}")"
   fi
-  _payload="\"title\":\"$(json_escape "${_title}")\",\"body\":\"$(json_escape "${_message}")\",\"type\":\"${_type}\""
+  _payload="\"title\":\"$(json_escape "${_title}")\",\"body\":\"$(json_escape "${_message}")\",\"type\":\"${_type}\",\"format\":\"${NOTIFY_FORMAT:-text}\""
   if [ -n "${NOTIFY_KEY:-}" ]; then
     [ -z "${NOTIFY_TAG:-}" ] || _payload="${_payload},\"tag\":\"$(json_escape "${NOTIFY_TAG}")\""
     _endpoint="${NOTIFY_URL}/notify/${NOTIFY_KEY}"

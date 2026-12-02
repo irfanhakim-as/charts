@@ -161,6 +161,10 @@ Notification configurations.
 {{- .Values.notifications.apprise.sendLogs | default "true" | toString }}
 {{- end }}
 
+{{- define "rclone-sync.notificationsAppriseFormat" -}}
+{{- .Values.notifications.apprise.format | default "text" | toString }}
+{{- end }}
+
 {{- define "rclone-sync.notificationsAppriseFinishTitle" -}}
 {{- .Values.notifications.apprise.finish.title | default "Rclone Sync [${JOB}] finished" | toString }}
 {{- end }}

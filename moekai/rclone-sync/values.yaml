@@ -163,6 +163,12 @@ notifications:
     # Example:
     # sendLogs: "false"
     sendLogs: ""
+    # The format of the notification message body.
+    # Note: Accepts "text", "markdown", or "html".
+    # Default: "text"
+    # Example:
+    # format: "markdown"
+    format: ""
     # Notification message configurations for a job that finished successfully.
     # Note: The variable ${JOB} is replaced with the name of the job.
     finish:

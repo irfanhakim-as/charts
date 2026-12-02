@@ -24,6 +24,7 @@ data:
 {{- end }}
   NOTIFY_STATES: {{ include "rclone-sync.notificationsAppriseStates" . | quote }}
   NOTIFY_SEND_LOGS: {{ include "rclone-sync.notificationsAppriseSendLogs" . | quote }}
+  NOTIFY_FORMAT: {{ include "rclone-sync.notificationsAppriseFormat" . | quote }}
   NOTIFY_FINISH_TITLE: {{ include "rclone-sync.notificationsAppriseFinishTitle" . | quote }}
   NOTIFY_FINISH_BODY: {{ include "rclone-sync.notificationsAppriseFinishBody" . | quote }}
   NOTIFY_FAIL_TITLE: {{ include "rclone-sync.notificationsAppriseFailTitle" . | quote }}
