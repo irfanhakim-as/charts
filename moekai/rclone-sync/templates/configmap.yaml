@@ -1,0 +1,79 @@
+{{- $timezone := include "rclone-sync.timezone" . }}
+{{- $existingConfigSecret := include "rclone-sync.existingConfigSecret" . }}
+{{- $notificationsEnabled := eq (include "rclone-sync.notificationsEnabled" .) "true" }}
+{{- $notificationsAppriseKey := include "rclone-sync.notificationsAppriseKey" . }}
+{{- $notificationsAppriseTag := include "rclone-sync.notificationsAppriseTag" . }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-rclone-sync-cm
+  labels:
+    {{- include "rclone-sync.labels" . | nindent 4 }}
+data:
+  TZ: {{ $timezone | quote }}
+  HOME: "/tmp"
+  RCLONE_CONFIG: {{ ternary "/config/rclone/rclone.conf" "/tmp/rclone.conf" (ne $existingConfigSecret "") | quote }}
+{{- if $notificationsEnabled }}
+  NOTIFY_URL: {{ include "rclone-sync.notificationsAppriseUrl" . | quote }}
+{{- if $notificationsAppriseKey }}
+  NOTIFY_KEY: {{ $notificationsAppriseKey | quote }}
+{{- end }}
+{{- if and $notificationsAppriseKey $notificationsAppriseTag }}
+  NOTIFY_TAG: {{ $notificationsAppriseTag | quote }}
+{{- end }}
+  NOTIFY_STATES: {{ include "rclone-sync.notificationsAppriseStates" . | quote }}
+  NOTIFY_SEND_LOGS: {{ include "rclone-sync.notificationsAppriseSendLogs" . | quote }}
+  NOTIFY_FINISH_TITLE: {{ include "rclone-sync.notificationsAppriseFinishTitle" . | quote }}
+  NOTIFY_FINISH_BODY: {{ include "rclone-sync.notificationsAppriseFinishBody" . | quote }}
+  NOTIFY_FAIL_TITLE: {{ include "rclone-sync.notificationsAppriseFailTitle" . | quote }}
+  NOTIFY_FAIL_BODY: {{ include "rclone-sync.notificationsAppriseFailBody" . | quote }}
+{{- end }}
+{{- range $name, $job := .Values.rclone.jobs }}
+{{- $context := dict "context" $ "name" $name "job" $job }}
+{{- $sourceRemote := required (printf "rclone.jobs.%s.source.remote is required" $name) (include "rclone-sync.jobSourceRemote" $context) }}
+{{- $destinationRemote := required (printf "rclone.jobs.%s.destination.remote is required" $name) (include "rclone-sync.jobDestinationRemote" $context) }}
+{{- $include := include "rclone-sync.jobInclude" $context }}
+{{- $exclude := include "rclone-sync.jobExclude" $context }}
+{{- $transfers := include "rclone-sync.jobTransfers" $context }}
+{{- $checkers := include "rclone-sync.jobCheckers" $context }}
+{{- $bandwidthLimit := include "rclone-sync.jobBandwidthLimit" $context }}
+{{- $extraArgs := include "rclone-sync.jobExtraArgs" $context }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $.Release.Name }}-rclone-sync-{{ $name }}-cm
+  labels:
+    {{- include "rclone-sync.labels" $ | nindent 4 }}
+data:
+  JOB_NAME: {{ $name | quote }}
+  OPERATION: {{ include "rclone-sync.jobOperation" $context | quote }}
+  LAYOUT: {{ include "rclone-sync.jobLayout" $context | quote }}
+  SOURCE_REMOTE: {{ $sourceRemote | quote }}
+  SOURCE_PATH: {{ include "rclone-sync.jobSourcePath" $context | quote }}
+  DESTINATION_REMOTE: {{ $destinationRemote | quote }}
+  DESTINATION_PATH: {{ include "rclone-sync.jobDestinationPath" $context | quote }}
+  ARCHIVE_ENABLED: {{ include "rclone-sync.jobArchiveEnabled" $context | quote }}
+  RETENTION_DAYS: {{ include "rclone-sync.jobRetentionDays" $context | quote }}
+  MAX_DELETE: {{ include "rclone-sync.jobMaxDelete" $context | quote }}
+  LOG_LEVEL: {{ include "rclone-sync.jobLogLevel" $context | quote }}
+{{- if $include }}
+  INCLUDE: {{ $include | quote }}
+{{- end }}
+{{- if $exclude }}
+  EXCLUDE: {{ $exclude | quote }}
+{{- end }}
+{{- if $transfers }}
+  TRANSFERS: {{ $transfers | quote }}
+{{- end }}
+{{- if $checkers }}
+  CHECKERS: {{ $checkers | quote }}
+{{- end }}
+{{- if $bandwidthLimit }}
+  BANDWIDTH_LIMIT: {{ $bandwidthLimit | quote }}
+{{- end }}
+{{- if $extraArgs }}
+  EXTRA_ARGS: {{ $extraArgs | quote }}
+{{- end }}
+{{- end }}
