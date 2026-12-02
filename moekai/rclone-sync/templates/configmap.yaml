@@ -29,6 +29,16 @@ data:
   NOTIFY_FAIL_TITLE: {{ include "rclone-sync.notificationsAppriseFailTitle" . | quote }}
   NOTIFY_FAIL_BODY: {{ include "rclone-sync.notificationsAppriseFailBody" . | quote }}
 {{- end }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-rclone-sync-config
+  labels:
+    {{- include "rclone-sync.labels" . | nindent 4 }}
+data:
+  run.sh: |-
+    {{- .Files.Get "files/run.sh" | nindent 4 }}
 {{- range $name, $job := .Values.rclone.jobs }}
 {{- $context := dict "context" $ "name" $name "job" $job }}
 {{- $sourceRemote := required (printf "rclone.jobs.%s.source.remote is required" $name) (include "rclone-sync.jobSourceRemote" $context) }}
