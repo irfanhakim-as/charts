@@ -240,6 +240,12 @@ rclone:
     # Example:
     # logLevel: "NOTICE"
     logLevel: ""
+    # The interval between the progress lines in the job logs.
+    # Note: Accepts a duration like "30s" or "5m" and requires the log level "INFO" or "DEBUG".
+    # Default: "1m"
+    # Example:
+    # statsInterval: "5m"
+    statsInterval: ""
     # The number of times a failed job is retried before it is marked as failed.
     # Default: "0"
     # Example:
@@ -293,7 +299,7 @@ rclone:
   # A map of jobs that each generate a dedicated CronJob with their own schedule.
   # Note: An empty source path syncs every bucket of the source remote into its own directory.
   # Note: Set the layout to "plain" to sync into the destination as it is, without the "current" and "archive" directories.
-  # Items: `.operation`, `.schedule`, `.suspend`, `.layout`, `.source`, `.destination`, `.include`, `.exclude`, `.archive`, `.check`, `.transfers`, `.checkers`, `.bandwidthLimit`, `.maxDelete`, `.retentionDays`, `.logLevel`, `.backoffLimit`, `.activeDeadlineSeconds`, `.successfulJobsHistoryLimit`, `.failedJobsHistoryLimit`, `.extraArgs`
+  # Items: `.operation`, `.schedule`, `.suspend`, `.layout`, `.source`, `.destination`, `.include`, `.exclude`, `.archive`, `.check`, `.transfers`, `.checkers`, `.bandwidthLimit`, `.maxDelete`, `.retentionDays`, `.logLevel`, `.statsInterval`, `.backoffLimit`, `.activeDeadlineSeconds`, `.successfulJobsHistoryLimit`, `.failedJobsHistoryLimit`, `.extraArgs`
   # Example:
   # jobs:
   #   s3:

@@ -68,6 +68,7 @@ data:
   RETENTION_DAYS: {{ include "rclone-sync.jobRetentionDays" $context | quote }}
   MAX_DELETE: {{ include "rclone-sync.jobMaxDelete" $context | quote }}
   LOG_LEVEL: {{ include "rclone-sync.jobLogLevel" $context | quote }}
+  STATS_INTERVAL: {{ include "rclone-sync.jobStatsInterval" $context | quote }}
 {{- if $include }}
   INCLUDE: {{ $include | quote }}
 {{- end }}

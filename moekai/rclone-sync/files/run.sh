@@ -15,6 +15,7 @@ SOURCE_PATH="${SOURCE_PATH:-}"
 DESTINATION_PATH="${DESTINATION_PATH:-}"
 EXTRA_ARGS="${EXTRA_ARGS:-}"
 LAYOUT="${LAYOUT:-backup}"
+STATS_INTERVAL="${STATS_INTERVAL:-1m}"
 [ "${LAYOUT}" != "plain" ] || ARCHIVE_ENABLED="false"
 
 mkdir -p "${WORK_DIR}"
@@ -91,11 +92,8 @@ record() {
 }
 
 run_rclone() {
-  rclone "$@" < /dev/null > "${WORK_DIR}/rclone.log" 2>&1
-  _status=$?
-  cat "${WORK_DIR}/rclone.log"
-  cat "${WORK_DIR}/rclone.log" >> "${RUN_LOG}"
-  return "${_status}"
+  { rclone "$@" < /dev/null 2>&1; echo "$?" > "${WORK_DIR}/status"; } | tee -a "${RUN_LOG}"
+  return "$(cat "${WORK_DIR}/status")"
 }
 
 sync_unit() {
@@ -104,7 +102,7 @@ sync_unit() {
   _target="$3"
   _archive="$4"
   log "[${_name}] ${OPERATION} started"
-  set -- "${OPERATION}" "${_source}" "${_target}" --max-delete "${MAX_DELETE}" --log-level "${LOG_LEVEL}" --stats 0 --stats-one-line
+  set -- "${OPERATION}" "${_source}" "${_target}" --max-delete "${MAX_DELETE}" --log-level "${LOG_LEVEL}" --stats "${STATS_INTERVAL}" --stats-one-line
   [ -z "${TRANSFERS:-}" ] || set -- "$@" --transfers "${TRANSFERS}"
   [ -z "${CHECKERS:-}" ] || set -- "$@" --checkers "${CHECKERS}"
   [ -z "${BANDWIDTH_LIMIT:-}" ] || set -- "$@" --bwlimit "${BANDWIDTH_LIMIT}"
@@ -130,7 +128,7 @@ check_unit() {
     _command="cryptcheck"
   fi
   log "[${_name}] ${_command} started"
-  set -- "${_command}" "${_source}" "${_target}" --log-level "${LOG_LEVEL}" --stats 0 --stats-one-line
+  set -- "${_command}" "${_source}" "${_target}" --log-level "${LOG_LEVEL}" --stats "${STATS_INTERVAL}" --stats-one-line
   [ "${OPERATION}" != "copy" ] || set -- "$@" --one-way
   [ -z "${CHECKERS:-}" ] || set -- "$@" --checkers "${CHECKERS}"
   [ -z "${BANDWIDTH_LIMIT:-}" ] || set -- "$@" --bwlimit "${BANDWIDTH_LIMIT}"

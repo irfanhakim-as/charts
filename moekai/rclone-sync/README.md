@@ -162,6 +162,10 @@ Use `states` to limit the messages to `fail`, and `sendLogs` to leave the job lo
 
 Set `bandwidthLimit` to a rate (e.g. `"10M"`) or to a timetable (e.g. `"08:00,512k 23:00,off"`) to keep transfers from saturating a link. Raise `transfers` and `checkers` for buckets with many small files. All of these can be set globally under `rclone.global` or on a single job.
 
+### Following progress
+
+The job logs stream live, and print a progress line (transferred size, speed, and estimated time left) every minute. Set `statsInterval` to change the interval, which needs the log level `INFO` or `DEBUG`.
+
 ### Security context
 
 The chart does not need to write anywhere except a temporary directory, so the pods can run as a non-root user with a read-only root filesystem:
@@ -387,9 +391,10 @@ Replace `${namespace}`, `${releaseName}`, and `${jobName}` accordingly.
 | rclone.global.logLevel | string | `""` | The verbosity of the job logs. Default: `"INFO"`. |
 | rclone.global.maxDelete | string | `""` | The maximum number of files a single sync is allowed to delete. Default: `"1000"`. |
 | rclone.global.retentionDays | string | `""` | The number of days deleted and overwritten files are kept in the archive. Default: `"30"`. |
+| rclone.global.statsInterval | string | `""` | The interval between the progress lines in the job logs. Default: `"1m"`. |
 | rclone.global.successfulJobsHistoryLimit | string | `""` | The number of successful jobs kept in the history of each CronJob. Default: `"3"`. |
 | rclone.global.transfers | string | `""` | The number of files transferred in parallel. |
-| rclone.jobs | object | `{}` | A map of jobs that each generate a dedicated CronJob with their own schedule. Items: `.operation`, `.schedule`, `.suspend`, `.layout`, `.source`, `.destination`, `.include`, `.exclude`, `.archive`, `.check`, `.transfers`, `.checkers`, `.bandwidthLimit`, `.maxDelete`, `.retentionDays`, `.logLevel`, `.backoffLimit`, `.activeDeadlineSeconds`, `.successfulJobsHistoryLimit`, `.failedJobsHistoryLimit`, `.extraArgs`. |
+| rclone.jobs | object | `{}` | A map of jobs that each generate a dedicated CronJob with their own schedule. Items: `.operation`, `.schedule`, `.suspend`, `.layout`, `.source`, `.destination`, `.include`, `.exclude`, `.archive`, `.check`, `.transfers`, `.checkers`, `.bandwidthLimit`, `.maxDelete`, `.retentionDays`, `.logLevel`, `.statsInterval`, `.backoffLimit`, `.activeDeadlineSeconds`, `.successfulJobsHistoryLimit`, `.failedJobsHistoryLimit`, `.extraArgs`. |
 | rclone.remotes | object | `{}` | A map of remotes that jobs read from and write to. Items for the "s3" type: `.type`, `.provider`, `.endpoint`, `.ssl`, `.region`, `.accessKeyId`, `.secretAccessKey`, `.bucketLookup`, `.options`. Items for the "crypt" type: `.type`, `.remote`, `.password`, `.password2`, `.filenameEncryption`, `.directoryNameEncryption`, `.options`. |
 | rclone.timezone | string | `""` | The timezone used for the Rclone Sync CronJob schedules and log timestamps. Default: `"UTC"`. |
 | resources.rclone | object | `{}` | Rclone container resources. |

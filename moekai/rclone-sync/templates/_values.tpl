@@ -223,6 +223,10 @@ Global configurations applied to all jobs unless overridden per job.
 {{- .Values.rclone.global.logLevel | default "INFO" | toString }}
 {{- end }}
 
+{{- define "rclone-sync.globalStatsInterval" -}}
+{{- .Values.rclone.global.statsInterval | default "1m" | toString }}
+{{- end }}
+
 {{- define "rclone-sync.globalBackoffLimit" -}}
 {{- .Values.rclone.global.backoffLimit | default "0" | toString }}
 {{- end }}
@@ -408,6 +412,10 @@ Each helper takes a dict with the keys "context", "name", and "job".
 
 {{- define "rclone-sync.jobLogLevel" -}}
 {{- .job.logLevel | default (include "rclone-sync.globalLogLevel" .context) | toString }}
+{{- end }}
+
+{{- define "rclone-sync.jobStatsInterval" -}}
+{{- .job.statsInterval | default (include "rclone-sync.globalStatsInterval" .context) | toString }}
 {{- end }}
 
 {{- define "rclone-sync.jobBackoffLimit" -}}
