@@ -124,7 +124,7 @@ check_unit() {
   _source="$2"
   _target="$3"
   _command="check"
-  if rclone listremotes --long < /dev/null | grep -Eq "^${DESTINATION_REMOTE}:[[:space:]]+crypt$"; then
+  if rclone listremotes --long < /dev/null | grep -Eq "^${DESTINATION_REMOTE}:[[:space:]]+crypt[[:space:]]*$"; then
     _command="cryptcheck"
   fi
   log "[${_name}] ${_command} started"
