@@ -24,7 +24,7 @@ mkdir -p "${WORK_DIR}"
 : > "${SUMMARY}"
 
 log() {
-  printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "${RUN_LOG}"
+  printf '%s %s\n' "$(date '+%Y/%m/%d %H:%M:%S')" "$*" | tee -a "${RUN_LOG}"
 }
 
 join_path() {
