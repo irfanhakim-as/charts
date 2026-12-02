@@ -1,0 +1,371 @@
+# Default values for rclone-sync.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Annotations to be applied to Rclone Sync pods.
+# Example:
+# podAnnotations:
+#   reloader.stakater.com/auto: "true"
+podAnnotations: {}
+
+# Security context applied at the pod level for Rclone Sync.
+# Example:
+# podSecurityContext:
+#   runAsUser: 65534
+#   runAsGroup: 65534
+#   fsGroup: 65534
+podSecurityContext: {}
+
+# Security context applied at the Rclone Sync container level.
+# Example:
+# containerSecurityContext:
+#   runAsNonRoot: true
+#   readOnlyRootFilesystem: true
+#   allowPrivilegeEscalation: false
+containerSecurityContext: {}
+
+# Container images used for Rclone Sync.
+image:
+  # Rclone container image configurations.
+  # Source: https://hub.docker.com/r/rclone/rclone
+  rclone:
+    # The registry where the Rclone container image is hosted.
+    # Default: "docker.io"
+    registry: ""
+    # The name of the repository that contains the Rclone container image used.
+    # Default: "rclone/rclone"
+    repository: ""
+    # The tag that specifies the version of the Rclone container image used.
+    # Default: Chart appVersion
+    # Example:
+    # tag: "1.76.0"
+    tag: ""
+    # The policy that determines when Kubernetes should pull the Rclone container image.
+    # Default: "IfNotPresent"
+    pullPolicy: ""
+
+# Credentials used to securely authenticate and authorise the pulling of container images from private registries.
+# Example:
+# imagePullSecrets:
+#   - name: "ghcr-token-secret"
+imagePullSecrets: []
+
+# Service account configurations for Rclone Sync pods.
+serviceAccount:
+  # Specifies whether a service account should be created for Rclone Sync.
+  # Example:
+  # create: true
+  create: false
+  # The name of the service account used by Rclone Sync pods.
+  # Note: Required to use an existing service account when "create" is false.
+  # Default: "${.Release.Name}-rclone-sync"
+  # Example:
+  # name: "rclone-sync"
+  name: ""
+  # Annotations to be applied to the created service account.
+  # Example:
+  # annotations:
+  #   eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/rclone-sync"
+  annotations: {}
+
+# The node labels a node must have for Rclone Sync pods to be scheduled onto it.
+# Example:
+# nodeSelector:
+#   kubernetes.io/arch: "amd64"
+nodeSelector: {}
+
+# The tolerations that allow Rclone Sync pods to be scheduled onto tainted nodes.
+# Example:
+# tolerations:
+#   - key: "dedicated"
+#     operator: "Equal"
+#     value: "backup"
+#     effect: "NoSchedule"
+tolerations: []
+
+# The scheduling constraints applied to Rclone Sync pods.
+# Example:
+# affinity:
+#   nodeAffinity:
+#     requiredDuringSchedulingIgnoredDuringExecution:
+#       nodeSelectorTerms:
+#         - matchExpressions:
+#             - key: "kubernetes.io/arch"
+#               operator: "In"
+#               values:
+#                 - "amd64"
+affinity: {}
+
+# Additional environment variables to be set on the Rclone container.
+# Note: Takes precedence over variables set through the ConfigMap and Secret.
+# Example:
+# extraEnv:
+#   - name: "RCLONE_S3_CHUNK_SIZE"
+#     value: "64M"
+#   - name: "RCLONE_CONFIG_SOURCE_SECRET_ACCESS_KEY"
+#     valueFrom:
+#       secretKeyRef:
+#         name: "source-secret"
+#         key: "secret-access-key"
+extraEnv: []
+
+# Additional volumes to be added to Rclone Sync pods.
+# Example:
+# extraVolumes:
+#   - name: "app-data"
+#     persistentVolumeClaim:
+#       claimName: "app-data-pvc"
+extraVolumes: []
+
+# Additional volume mounts to be added to the Rclone container.
+# Example:
+# extraVolumeMounts:
+#   - name: "app-data"
+#     mountPath: "/mnt/app/data"
+#     readOnly: true
+extraVolumeMounts: []
+
+# Notification configurations.
+notifications:
+  # Apprise notification configurations.
+  # Note: Notifications are sent through the Apprise API when "url" is set.
+  apprise:
+    # The base URL of the Apprise API server.
+    # Example:
+    # url: "http://apprise.default.svc.cluster.local:8000"
+    url: ""
+    # The key of a stored Apprise configuration to notify.
+    # Note: Required unless "services" is set.
+    # Example:
+    # key: "rclone-sync"
+    key: ""
+    # The Apprise service URLs to notify with each message.
+    # Note: Used when "key" is not set.
+    # Example:
+    # services:
+    #   - "mailtos://smtp.gmail.com:587?user=user@example.com&pass=password&from=user@example.com&to=user@example.com"
+    #   - "gotify://gotify.example.com/token"
+    services: []
+    # The tag of the stored Apprise configuration to notify.
+    # Note: Only applies when "key" is set.
+    # Example:
+    # tag: "backup"
+    tag: ""
+    # The states of a job that trigger a notification.
+    # Note: Accepts "finish" and "fail".
+    # Default: ["finish", "fail"]
+    # Example:
+    # states:
+    #   - "fail"
+    states: []
+    # Specifies whether to include the job log in the notification message.
+    # Default: "true"
+    # Example:
+    # sendLogs: "false"
+    sendLogs: ""
+    # The format of the notification message body.
+    # Note: Accepts "text", "markdown", or "html".
+    # Default: "text"
+    # Example:
+    # format: "markdown"
+    format: ""
+    # Notification message configurations for a job that finished successfully.
+    # Note: The variable ${JOB} is replaced with the name of the job.
+    finish:
+      # The title of the notification message.
+      # Default: "Rclone Sync [${JOB}] finished"
+      # Example:
+      # title: "Backup [${JOB}] finished"
+      title: ""
+      # The body of the notification message.
+      # Default: "Job completed successfully."
+      # Example:
+      # body: "Backup completed successfully."
+      body: ""
+    # Notification message configurations for a job that failed.
+    # Note: The variable ${JOB} is replaced with the name of the job.
+    fail:
+      # The title of the notification message.
+      # Default: "Rclone Sync [${JOB}] FAILED"
+      # Example:
+      # title: "Backup [${JOB}] FAILED"
+      title: ""
+      # The body of the notification message.
+      # Default: "Job failed. Check logs."
+      # Example:
+      # body: "Backup failed. Check logs."
+      body: ""
+
+# Rclone configurations.
+rclone:
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "rclone-sync-secret"
+  existingSecret: ""
+  # The name of an existing Secret holding a complete rclone configuration file.
+  # Note: The file must be stored under the key "rclone.conf" and is mounted read-only.
+  # Example:
+  # existingConfigSecret: "rclone-sync-config"
+  existingConfigSecret: ""
+  # The timezone used for the Rclone Sync CronJob schedules and log timestamps.
+  # Note: CronJob timezone scheduling requires Kubernetes 1.27+.
+  # Default: "UTC"
+  # Example:
+  # timezone: "Asia/Kuala_Lumpur"
+  timezone: ""
+  # Global configurations applied to all jobs unless overridden per job.
+  global:
+    # The number of files transferred in parallel.
+    # Example:
+    # transfers: "8"
+    transfers: ""
+    # The number of checkers running in parallel.
+    # Example:
+    # checkers: "16"
+    checkers: ""
+    # The bandwidth limit applied to transfers.
+    # Note: Accepts a rate like "10M" or a timetable like "08:00,512k 23:00,off".
+    # Example:
+    # bandwidthLimit: "10M"
+    bandwidthLimit: ""
+    # The maximum number of files a single sync is allowed to delete.
+    # Note: A sync that would exceed the limit fails without deleting anything further.
+    # Default: "1000"
+    # Example:
+    # maxDelete: "100"
+    maxDelete: ""
+    # The number of days deleted and overwritten files are kept in the archive.
+    # Default: "30"
+    # Example:
+    # retentionDays: "90"
+    retentionDays: ""
+    # The verbosity of the job logs.
+    # Note: Accepts "ERROR", "NOTICE", "INFO", or "DEBUG".
+    # Default: "INFO"
+    # Example:
+    # logLevel: "NOTICE"
+    logLevel: ""
+    # The interval between the progress lines in the job logs.
+    # Note: Accepts a duration like "30s" or "5m" and requires the log level "INFO" or "DEBUG".
+    # Default: "1m"
+    # Example:
+    # statsInterval: "5m"
+    statsInterval: ""
+    # The number of times a failed job is retried before it is marked as failed.
+    # Default: "0"
+    # Example:
+    # backoffLimit: "2"
+    backoffLimit: ""
+    # The maximum duration in seconds a job is allowed to run.
+    # Example:
+    # activeDeadlineSeconds: "43200"
+    activeDeadlineSeconds: ""
+    # The number of successful jobs kept in the history of each CronJob.
+    # Default: "3"
+    # Example:
+    # successfulJobsHistoryLimit: "1"
+    successfulJobsHistoryLimit: ""
+    # The number of failed jobs kept in the history of each CronJob.
+    # Default: "3"
+    # Example:
+    # failedJobsHistoryLimit: "1"
+    failedJobsHistoryLimit: ""
+  # A map of remotes that jobs read from and write to.
+  # Note: Each remote is configured through environment variables kept in the Secret.
+  # Items for the "s3" type: `.type`, `.provider`, `.endpoint`, `.ssl`, `.region`, `.accessKeyId`, `.secretAccessKey`, `.bucketLookup`, `.options`
+  # Items for the "crypt" type: `.type`, `.remote`, `.password`, `.password2`, `.filenameEncryption`, `.directoryNameEncryption`, `.options`
+  # Example:
+  # remotes:
+  #   source:
+  #     type: "s3"
+  #     provider: "SeaweedFS"
+  #     endpoint: "s3.example.com"
+  #     ssl: "true"
+  #     region: "us-east-1"
+  #     accessKeyId: "accesskey"
+  #     secretAccessKey: "secretkey"
+  #     bucketLookup: "path"
+  #   offsite:
+  #     type: "s3"
+  #     provider: "Other"
+  #     endpoint: "s3.offsite.example.com"
+  #     accessKeyId: "accesskey"
+  #     secretAccessKey: "secretkey"
+  #     options:
+  #       no_check_bucket: "true"
+  #   offsite-crypt:
+  #     type: "crypt"
+  #     remote: "offsite:backup"
+  #     password: "supersecretpassword"
+  #     password2: "supersecretsalt"
+  #     filenameEncryption: "standard"
+  #     directoryNameEncryption: "true"
+  remotes: {}
+  # A map of jobs that each generate a dedicated CronJob with their own schedule.
+  # Note: An empty source path syncs every bucket of the source remote into its own directory.
+  # Note: Set the layout to "plain" to sync into the destination as it is, without the "current" and "archive" directories.
+  # Items: `.operation`, `.schedule`, `.suspend`, `.layout`, `.source`, `.destination`, `.include`, `.exclude`, `.archive`, `.check`, `.transfers`, `.checkers`, `.bandwidthLimit`, `.maxDelete`, `.retentionDays`, `.logLevel`, `.statsInterval`, `.backoffLimit`, `.activeDeadlineSeconds`, `.successfulJobsHistoryLimit`, `.failedJobsHistoryLimit`, `.extraArgs`
+  # Example:
+  # jobs:
+  #   s3:
+  #     operation: "sync"
+  #     schedule: "30 0 * * *"
+  #     source:
+  #       remote: "source"
+  #       path: ""
+  #     destination:
+  #       remote: "offsite-crypt"
+  #       path: ""
+  #     include: []
+  #     exclude:
+  #       - "scratch"
+  #     archive:
+  #       enabled: true
+  #       retentionDays: 60
+  #     check:
+  #       enabled: true
+  #       schedule: "0 6 * * 0"
+  #       checkers: 1
+  #       minAge: "48h"
+  #     transfers: 8
+  #     extraArgs:
+  #       - "--fast-list"
+  #   restore:
+  #     operation: "copy"
+  #     suspend: true
+  #     layout: "plain"
+  #     source:
+  #       remote: "offsite-crypt"
+  #       path: "current/media"
+  #     destination:
+  #       remote: "source"
+  #       path: "media-restored"
+  jobs: {}
+
+# Resource requirements and limits for Rclone Sync containers.
+resources:
+  # Rclone container resources.
+  # Example:
+  # rclone:
+  #   # The minimum amount of resources required by Rclone to run.
+  #   requests:
+  #     # The minimum amount of CPU resources required by Rclone.
+  #     # Example:
+  #     # cpu: "10m"
+  #     cpu: "100m"
+  #     # The minimum amount of memory required by Rclone.
+  #     # Example:
+  #     # memory: "10Mi"
+  #     memory: "128Mi"
+  #   # The maximum amount of resources allowed for Rclone.
+  #   limits:
+  #     # The maximum amount of CPU resources allowed for Rclone.
+  #     # Example:
+  #     # cpu: "250m"
+  #     cpu: "1000m"
+  #     # The maximum amount of memory allowed for Rclone.
+  #     # Example:
+  #     # memory: "250Mi"
+  #     memory: "512Mi"
+  rclone: {}

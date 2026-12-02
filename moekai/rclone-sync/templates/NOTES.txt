@@ -1,0 +1,48 @@
+{{- $jobs := .Values.rclone.jobs }}
+{{- $notificationsEnabled := eq (include "rclone-sync.notificationsEnabled" .) "true" }}
+Rclone Sync has been installed and configured for {{ .Release.Name | toString }}
+
+The following are the job(s) you have configured:
+
+{{- if not $jobs }}
+
+    WARNING: No jobs were configured for Rclone Sync to run
+
+{{- else }}
+
+    {{- $i := 0 }}
+    {{- range $name, $job := $jobs }}
+        {{- $i = add1 $i }}
+        {{- $context := dict "context" $ "name" $name "job" $job }}
+        {{- $source := printf "%s:%s" (include "rclone-sync.jobSourceRemote" $context) (include "rclone-sync.jobSourcePath" $context) }}
+        {{- $destination := printf "%s:%s" (include "rclone-sync.jobDestinationRemote" $context) (include "rclone-sync.jobDestinationPath" $context) }}
+        {{- $archive := "no" }}
+        {{- if eq (include "rclone-sync.jobArchiveEnabled" $context) "true" }}{{- $archive = printf "%s days" (include "rclone-sync.jobRetentionDays" $context) }}{{- end }}
+        {{- $check := ternary "yes" "no" (eq (include "rclone-sync.jobCheckEnabled" $context) "true") }}
+        {{- $suspended := ternary "yes" "no" (eq (include "rclone-sync.jobSuspend" $context) "true") }}
+
+    {{ printf "%s. name=%s | operation=%s | schedule=%s | source=%s | destination=%s | archive=%s | check=%s | suspended=%s" ($i | toString) $name (include "rclone-sync.jobOperation" $context) (include "rclone-sync.jobSchedule" $context) $source $destination $archive $check $suspended }}
+
+    {{- end }}
+
+{{- end }}
+
+Notifications: {{ ternary "enabled" "disabled" $notificationsEnabled }}
+
+{{- if and (not .Values.rclone.remotes) (not (include "rclone-sync.existingSecret" .)) (not (include "rclone-sync.existingConfigSecret" .)) }}
+
+WARNING: No remotes are configured, jobs will fail unless "rclone.existingSecret" or "rclone.existingConfigSecret" provides them.
+
+{{- end }}
+
+To manually trigger a job, run:
+
+    kubectl create job --namespace {{ .Release.Namespace }} --from=cronjob/{{ .Release.Name }}-rclone-sync-<name> {{ .Release.Name }}-rclone-sync-<name>-manual
+
+Replace <name> with the job name. Jobs that are suspended only run when triggered this way.
+
+To view the logs of the most recent job runs, run:
+
+    kubectl logs --namespace {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "rclone-sync.name" . }},app.kubernetes.io/instance={{ .Release.Name }}" --tail=-1
+
+For more information on how to use and configure rclone, please refer to the official documentation at https://rclone.org/docs/.
