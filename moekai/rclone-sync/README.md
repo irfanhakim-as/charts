@@ -39,7 +39,7 @@ rclone:
       secretAccessKey: "<secret key>"
 ```
 
-Any other [storage backend](https://rclone.org/overview/) rclone supports can be used by setting `type` to the backend and providing its settings under `options`, using the option names from the rclone documentation (e.g. `host` and `user` for `sftp`). To use an existing rclone configuration file instead, see [using an existing rclone configuration](#using-an-existing-rclone-configuration).
+Any other [storage backend](https://rclone.org/overview/) rclone supports can be used by setting `type` to the backend and providing its settings under `options`, using the option names from the rclone documentation (e.g. `host` and `user` for `sftp`). An option named `remote` can refer to another remote by the name it has under `rclone.remotes`, which is how a backend wraps another one (e.g. `alias` or `chunker`). To use an existing rclone configuration file instead, see [using an existing rclone configuration](#using-an-existing-rclone-configuration).
 
 ### Prepare the destination
 
@@ -195,6 +195,13 @@ Replace `<REMOTE>` with the remote name in upper case, with any character other 
 ### Using an existing rclone configuration
 
 To use a complete rclone configuration file, store it under the key `rclone.conf` in a Secret and set `rclone.existingConfigSecret` to the name of that Secret. The file is mounted read-only and can be combined with remotes declared in the values file. Passwords in the file must be in the obscured form that `rclone config` produces.
+
+### Compression
+
+> [!CAUTION]  
+> rclone marks its `compress` remote as experimental and warns that data may be lost. With rclone 1.76.0, a `zstd` upload of a compressible file did not finish and a `gzip` upload was stored without being compressed. Compression is not supported by this chart.
+
+Data that is already compressed (e.g. Kopia, Borg, or archive files) gains nothing from a second pass. For other data, compress it at the source or let the backup tool that creates it do so.
 
 ### Reading from or writing to a volume
 
