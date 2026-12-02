@@ -48,6 +48,7 @@ data:
 {{- $exclude := include "rclone-sync.jobExclude" $context }}
 {{- $transfers := include "rclone-sync.jobTransfers" $context }}
 {{- $checkers := include "rclone-sync.jobCheckers" $context }}
+{{- $checkCheckers := include "rclone-sync.jobCheckCheckers" $context }}
 {{- $bandwidthLimit := include "rclone-sync.jobBandwidthLimit" $context }}
 {{- $extraArgs := include "rclone-sync.jobExtraArgs" $context }}
 ---
@@ -81,6 +82,9 @@ data:
 {{- end }}
 {{- if $checkers }}
   CHECKERS: {{ $checkers | quote }}
+{{- end }}
+{{- if $checkCheckers }}
+  CHECK_CHECKERS: {{ $checkCheckers | quote }}
 {{- end }}
 {{- if $bandwidthLimit }}
   BANDWIDTH_LIMIT: {{ $bandwidthLimit | quote }}

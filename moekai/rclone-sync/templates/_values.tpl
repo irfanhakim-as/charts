@@ -394,6 +394,10 @@ Each helper takes a dict with the keys "context", "name", and "job".
 {{- dig "check" "schedule" "0 6 * * 0" .job | toString }}
 {{- end }}
 
+{{- define "rclone-sync.jobCheckCheckers" -}}
+{{- dig "check" "checkers" "" .job | default (include "rclone-sync.jobCheckers" .) | toString }}
+{{- end }}
+
 {{- define "rclone-sync.jobTransfers" -}}
 {{- .job.transfers | default (include "rclone-sync.globalTransfers" .context) | toString }}
 {{- end }}

@@ -326,6 +326,7 @@ rclone:
   #     check:
   #       enabled: true
   #       schedule: "0 6 * * 0"
+  #       checkers: 1
   #     transfers: 8
   #     extraArgs:
   #       - "--fast-list"

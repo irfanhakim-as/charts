@@ -121,7 +121,7 @@ A failed bucket does not stop the other buckets, and the job is reported as fail
 
 ### Verifying backups
 
-Set `check.enabled` on a job to verify the destination against the source on its own schedule, which defaults to Sundays at 06:00. The check compares file contents and fails when anything differs. For a `crypt` destination, it reads every file of the source to compare it with the encrypted copy, so a check takes about as long as copying all the data.
+Set `check.enabled` on a job to verify the destination against the source on its own schedule, which defaults to Sundays at 06:00. The check compares file contents and fails when anything differs. For a `crypt` destination, it reads every file of the source to compare it with the encrypted copy, so a check takes about as long as copying all the data. A source that struggles with many parallel reads can be given a lower `check.checkers`, which defaults to the `checkers` of the job.
 
 ### Restoring data
 
