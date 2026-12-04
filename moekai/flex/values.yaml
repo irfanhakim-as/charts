@@ -216,6 +216,14 @@ imagePullSecrets: []
 #   kubernetes.io/hostname: "k8s-worker-1.example.com"
 nodeSelector: {}
 
+# Additional volumes to be added to Flex pods.
+# Example:
+# extraVolumes:
+#   - name: "app-data"
+#     persistentVolumeClaim:
+#       claimName: "app-data-pvc"
+extraVolumes: []
+
 # Global configurations.
 global:
   # The user ID used to run the Flex containers.
@@ -383,6 +391,25 @@ bazarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Bazarr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Bazarr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # ErsatzTV configurations.
 ersatztv:
@@ -534,6 +561,25 @@ ersatztv:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the ErsatzTV container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the ErsatzTV container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # FlareSolverr configurations.
 flaresolverr:
@@ -573,6 +619,25 @@ flaresolverr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the FlareSolverr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the FlareSolverr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Jackett configurations.
 jackett:
@@ -728,6 +793,25 @@ jackett:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Jackett container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Jackett container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Jellyfin configurations.
 jellyfin:
@@ -878,6 +962,25 @@ jellyfin:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Jellyfin container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Jellyfin container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # JellyPlex-Watched configurations.
 jellyplexWatched:
@@ -1000,6 +1103,25 @@ jellyplexWatched:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the JellyPlex-Watched container.
+  # Note: Takes precedence over variables set through the ConfigMap and Secret.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the JellyPlex-Watched container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Jellyseerr configurations.
 jellyseerr:
@@ -1156,6 +1278,25 @@ jellyseerr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Jellyseerr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Jellyseerr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Lidarr configurations.
 lidarr:
@@ -1306,6 +1447,25 @@ lidarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Lidarr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Lidarr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Overseerr configurations.
 overseerr:
@@ -1456,6 +1616,25 @@ overseerr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Overseerr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Overseerr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Plex configurations.
 plex:
@@ -1611,6 +1790,25 @@ plex:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Plex container.
+  # Note: Takes precedence over variables set through the ConfigMap and Secret.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Plex container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # qBittorrent configurations.
 qbt:
@@ -1761,6 +1959,25 @@ qbt:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the qBittorrent container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the qBittorrent container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Radarr configurations.
 radarr:
@@ -1911,6 +2128,25 @@ radarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Radarr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Radarr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Sonarr configurations.
 sonarr:
@@ -2061,6 +2297,25 @@ sonarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Additional environment variables to be set on the Sonarr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Sonarr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
 
 # Ingress configurations.
 ingress:

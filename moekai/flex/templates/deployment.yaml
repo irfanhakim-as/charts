@@ -178,7 +178,11 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $globalPersistence $mediaPersistence $bazarrConfigs }}
+          {{- with .Values.bazarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $globalPersistence $mediaPersistence $bazarrConfigs .Values.bazarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-bazarr-data
@@ -207,6 +211,9 @@ spec:
               subPath: bazarr-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.bazarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $ersatztv }}
@@ -222,7 +229,11 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
-          {{- if or $dataPersistence $ersatztvConfigs }}
+          {{- with .Values.ersatztv.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $ersatztvConfigs .Values.ersatztv.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-ersatztv-data
@@ -236,6 +247,9 @@ spec:
               mountPath: {{ .mountPath }}
               subPath: ersatztv-{{ .subPath }}
               readOnly: false
+            {{- end }}
+            {{- with .Values.ersatztv.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -254,13 +268,20 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-flaresolverr-cm
-          {{- if $fsConfigs }}
+          {{- with .Values.flaresolverr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $fsConfigs .Values.flaresolverr.extraVolumeMounts }}
           volumeMounts:
             {{- range $fsConfigs }}
             - name: {{ $releaseName }}-flex-custom-configs
               mountPath: {{ .mountPath }}
               subPath: flaresolverr-{{ .subPath }}
               readOnly: false
+            {{- end }}
+            {{- with .Values.flaresolverr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -281,7 +302,11 @@ spec:
                 name: {{ .Release.Name }}-flex-lsio-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-jackett-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $jackettConfigs }}
+          {{- with .Values.jackett.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $jackettConfigs .Values.jackett.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-jackett-data
@@ -310,6 +335,9 @@ spec:
               subPath: jackett-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.jackett.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $jellyfin }}
@@ -333,7 +361,11 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $globalPersistence $mediaPersistence $jellyfinConfigs }}
+          {{- with .Values.jellyfin.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $globalPersistence $mediaPersistence $jellyfinConfigs .Values.jellyfin.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-jellyfin-data
@@ -362,6 +394,9 @@ spec:
               subPath: jellyfin-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.jellyfin.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $jellyplexWatched }}
@@ -377,13 +412,20 @@ spec:
                 name: {{ .Release.Name }}-flex-jellyplex-watched-cm
             - secretRef:
                 name: {{ .Release.Name }}-flex-jellyplex-watched-secret
-          {{- if $jpwConfigs }}
+          {{- with .Values.jellyplexWatched.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $jpwConfigs .Values.jellyplexWatched.extraVolumeMounts }}
           volumeMounts:
             {{- range $jpwConfigs }}
             - name: {{ $releaseName }}-flex-custom-configs
               mountPath: {{ .mountPath }}
               subPath: jpw-{{ .subPath }}
               readOnly: false
+            {{- end }}
+            {{- with .Values.jellyplexWatched.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -402,7 +444,11 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-jellyseerr-cm
-          {{- if or $dataPersistence $jellyseerrConfigs }}
+          {{- with .Values.jellyseerr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $jellyseerrConfigs .Values.jellyseerr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-jellyseerr-data
@@ -416,6 +462,9 @@ spec:
               mountPath: {{ .mountPath }}
               subPath: jellyseerr-{{ .subPath }}
               readOnly: false
+            {{- end }}
+            {{- with .Values.jellyseerr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -434,7 +483,11 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $lidarrConfigs }}
+          {{- with .Values.lidarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $lidarrConfigs .Values.lidarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-lidarr-data
@@ -470,6 +523,9 @@ spec:
               subPath: lidarr-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.lidarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $overseerr }}
@@ -487,7 +543,11 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $overseerrConfigs }}
+          {{- with .Values.overseerr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $overseerrConfigs .Values.overseerr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-overseerr-data
@@ -501,6 +561,9 @@ spec:
               mountPath: {{ .mountPath }}
               subPath: overseerr-{{ .subPath }}
               readOnly: false
+            {{- end }}
+            {{- with .Values.overseerr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -521,7 +584,11 @@ spec:
                 name: {{ .Release.Name }}-flex-plex-cm
             - secretRef:
                 name: {{ .Release.Name }}-flex-plex-secret
-          {{- if or $dataPersistence $globalPersistence $mediaPersistence $plexConfigs }}
+          {{- with .Values.plex.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $globalPersistence $mediaPersistence $plexConfigs .Values.plex.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-plex-data
@@ -550,6 +617,9 @@ spec:
               subPath: plex-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.plex.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $qbt }}
@@ -575,7 +645,11 @@ spec:
                 name: {{ .Release.Name }}-flex-lsio-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-qbt-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $qbtConfigs }}
+          {{- with .Values.qbt.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $qbtConfigs .Values.qbt.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-qbt-data
@@ -604,6 +678,9 @@ spec:
               subPath: qbt-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.qbt.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $radarr }}
@@ -621,7 +698,11 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $radarrConfigs }}
+          {{- with .Values.radarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $radarrConfigs .Values.radarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-radarr-data
@@ -657,6 +738,9 @@ spec:
               subPath: radarr-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.radarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $sonarr }}
@@ -674,7 +758,11 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $sonarrConfigs }}
+          {{- with .Values.sonarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $sonarrConfigs .Values.sonarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-sonarr-data
@@ -710,9 +798,12 @@ spec:
               subPath: sonarr-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.sonarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
-      {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence (or $bazarrConfigs $ersatztvConfigs $fsConfigs $jackettConfigs $jellyfinConfigs $jpwConfigs $jellyseerrConfigs $lidarrConfigs $overseerrConfigs $plexConfigs $qbtConfigs $radarrConfigs $sonarrConfigs) }}
+      {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence .Values.extraVolumes (or $bazarrConfigs $ersatztvConfigs $fsConfigs $jackettConfigs $jellyfinConfigs $jpwConfigs $jellyseerrConfigs $lidarrConfigs $overseerrConfigs $plexConfigs $qbtConfigs $radarrConfigs $sonarrConfigs) }}
       volumes:
         {{- if $dataPersistence }}
           {{- if $bazarr }}
@@ -795,6 +886,9 @@ spec:
         - name: {{ .Release.Name }}-flex-custom-configs
           secret:
             secretName: {{ .Release.Name }}-flex-custom-configs
+        {{- end }}
+        {{- with .Values.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
         {{- end }}
       {{- end }}
       {{- if or $bazarr $ersatztv $jackett $jellyfin $lidarr $overseerr $qbt $radarr $sonarr }}
