@@ -2994,6 +2994,705 @@ smb:
   # storageClassName: "smb"
   storageClassName: ""
 
+# Health probes configurations.
+probes:
+  # Bazarr container health probes.
+  bazarr:
+    # Startup probe to check if the Bazarr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Bazarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Bazarr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: bazarr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Bazarr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Bazarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Bazarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: bazarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Bazarr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Bazarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Bazarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: bazarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # ErsatzTV container health probes.
+  ersatztv:
+    # Startup probe to check if the ErsatzTV container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the ErsatzTV container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the ErsatzTV container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: ersatztv
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the ErsatzTV container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the ErsatzTV container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the ErsatzTV container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: ersatztv
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the ErsatzTV container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the ErsatzTV container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the ErsatzTV container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: ersatztv
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # FlareSolverr container health probes.
+  flaresolverr:
+    # Startup probe to check if the FlareSolverr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the FlareSolverr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the FlareSolverr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /health
+      #     port: flaresolverr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the FlareSolverr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the FlareSolverr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the FlareSolverr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /health
+      #     port: flaresolverr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the FlareSolverr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the FlareSolverr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the FlareSolverr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /health
+      #     port: flaresolverr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Jackett container health probes.
+  jackett:
+    # Startup probe to check if the Jackett container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Jackett container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Jackett container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: jackett
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Jackett container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Jackett container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Jackett container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: jackett
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Jackett container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Jackett container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Jackett container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: jackett
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Jellyfin container health probes.
+  jellyfin:
+    # Startup probe to check if the Jellyfin container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Jellyfin container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Jellyfin container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /health
+      #     port: jellyfin-web
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Jellyfin container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Jellyfin container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Jellyfin container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /health
+      #     port: jellyfin-web
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Jellyfin container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Jellyfin container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Jellyfin container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /health
+      #     port: jellyfin-web
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Jellyseerr container health probes.
+  jellyseerr:
+    # Startup probe to check if the Jellyseerr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Jellyseerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Jellyseerr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: jellyseerr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Jellyseerr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Jellyseerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Jellyseerr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: jellyseerr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Jellyseerr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Jellyseerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Jellyseerr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: jellyseerr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Lidarr container health probes.
+  lidarr:
+    # Startup probe to check if the Lidarr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Lidarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Lidarr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: lidarr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Lidarr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Lidarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Lidarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: lidarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Lidarr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Lidarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Lidarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: lidarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Overseerr container health probes.
+  overseerr:
+    # Startup probe to check if the Overseerr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Overseerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Overseerr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: overseerr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Overseerr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Overseerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Overseerr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: overseerr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Overseerr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Overseerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Overseerr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: overseerr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Plex container health probes.
+  plex:
+    # Startup probe to check if the Plex container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Plex container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Plex container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /identity
+      #     port: plex
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Plex container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Plex container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Plex container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /identity
+      #     port: plex
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Plex container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Plex container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Plex container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /identity
+      #     port: plex
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # qBittorrent container health probes.
+  qbt:
+    # Startup probe to check if the qBittorrent container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the qBittorrent container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the qBittorrent container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: qbt-web
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the qBittorrent container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the qBittorrent container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the qBittorrent container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: qbt-web
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the qBittorrent container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the qBittorrent container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the qBittorrent container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /
+      #     port: qbt-web
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Radarr container health probes.
+  radarr:
+    # Startup probe to check if the Radarr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Radarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Radarr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: radarr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Radarr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Radarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Radarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: radarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Radarr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Radarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Radarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: radarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+  # Sonarr container health probes.
+  sonarr:
+    # Startup probe to check if the Sonarr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Sonarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Sonarr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: sonarr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Sonarr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Sonarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Sonarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: sonarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Sonarr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Sonarr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Sonarr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /ping
+      #     port: sonarr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
+
 # Resource requirements and limits for Flex containers.
 resources:
   # Bazarr container resources.

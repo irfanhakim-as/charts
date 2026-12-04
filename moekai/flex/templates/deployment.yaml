@@ -189,6 +189,15 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "bazarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "bazarr" "path" "/" "port" "bazarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "bazarr" "path" "/" "port" "bazarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -250,6 +259,15 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "ersatztv") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "ersatztv" "path" "/" "port" "ersatztv") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "ersatztv" "path" "/" "port" "ersatztv") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -295,6 +313,15 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "flaresolverr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "flaresolverr" "path" "/health" "port" "flaresolverr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "flaresolverr" "path" "/health" "port" "flaresolverr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -334,6 +361,15 @@ spec:
           {{- with .Values.jackett.containerSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "jackett") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "jackett" "path" "/" "port" "jackett") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "jackett" "path" "/" "port" "jackett") }}
+          {{- . | nindent 10 }}
           {{- end }}
           envFrom:
             - configMapRef:
@@ -403,6 +439,15 @@ spec:
           {{- with .Values.jellyfin.containerSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "jellyfin") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "jellyfin" "path" "/health" "port" "jellyfin-web") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "jellyfin" "path" "/health" "port" "jellyfin-web") }}
+          {{- . | nindent 10 }}
           {{- end }}
           envFrom:
             - configMapRef:
@@ -503,6 +548,15 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "jellyseerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "jellyseerr" "path" "/api/v1/status" "port" "jellyseerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "jellyseerr" "path" "/api/v1/status" "port" "jellyseerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -549,6 +603,15 @@ spec:
           {{- with .Values.lidarr.containerSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "lidarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "lidarr" "path" "/ping" "port" "lidarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "lidarr" "path" "/ping" "port" "lidarr") }}
+          {{- . | nindent 10 }}
           {{- end }}
           envFrom:
             - configMapRef:
@@ -618,6 +681,15 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "overseerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "overseerr" "path" "/api/v1/status" "port" "overseerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "overseerr" "path" "/api/v1/status" "port" "overseerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -664,6 +736,15 @@ spec:
           {{- with .Values.plex.containerSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "plex") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "plex" "path" "/identity" "port" "plex") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "plex" "path" "/identity" "port" "plex") }}
+          {{- . | nindent 10 }}
           {{- end }}
           envFrom:
             - configMapRef:
@@ -734,6 +815,15 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "qbt") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "qbt" "path" "/" "port" "qbt-web") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "qbt" "path" "/" "port" "qbt-web") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -796,6 +886,15 @@ spec:
           {{- with .Values.radarr.containerSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "radarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "radarr" "path" "/ping" "port" "radarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "radarr" "path" "/ping" "port" "radarr") }}
+          {{- . | nindent 10 }}
           {{- end }}
           envFrom:
             - configMapRef:
@@ -864,6 +963,15 @@ spec:
           {{- with .Values.sonarr.containerSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "sonarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "sonarr" "path" "/ping" "port" "sonarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "sonarr" "path" "/ping" "port" "sonarr") }}
+          {{- . | nindent 10 }}
           {{- end }}
           envFrom:
             - configMapRef:

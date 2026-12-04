@@ -51,6 +51,61 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Startup probe for a Flex container
+*/}}
+{{- define "flex.startupProbe" -}}
+{{- $probe := index .context.Values.probes .name "startup" -}}
+{{- if and $probe.enabled $probe.spec -}}
+startupProbe:
+  {{- toYaml $probe.spec | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
+Liveness probe for a Flex container
+*/}}
+{{- define "flex.livenessProbe" -}}
+{{- $probe := index .context.Values.probes .name "liveness" -}}
+{{- if $probe.enabled -}}
+livenessProbe:
+  {{- if $probe.spec }}
+  {{- toYaml $probe.spec | nindent 2 }}
+  {{- else }}
+  httpGet:
+    path: {{ .path }}
+    port: {{ .port }}
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+  successThreshold: 1
+  {{- end }}
+{{- end }}
+{{- end }}
+
+{{/*
+Readiness probe for a Flex container
+*/}}
+{{- define "flex.readinessProbe" -}}
+{{- $probe := index .context.Values.probes .name "readiness" -}}
+{{- if $probe.enabled -}}
+readinessProbe:
+  {{- if $probe.spec }}
+  {{- toYaml $probe.spec | nindent 2 }}
+  {{- else }}
+  httpGet:
+    path: {{ .path }}
+    port: {{ .port }}
+  initialDelaySeconds: 10
+  periodSeconds: 5
+  timeoutSeconds: 5
+  failureThreshold: 6
+  successThreshold: 1
+  {{- end }}
+{{- end }}
+{{- end }}
+
+{{/*
 HTTPRoute rule routed to the service unless it has its own backend or redirects the request
 */}}
 {{- define "flex.httpRouteRule" -}}
