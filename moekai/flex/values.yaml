@@ -119,21 +119,6 @@ image:
     # The policy that determines when Kubernetes should pull the JellyPlex-Watched container image.
     # Default: "IfNotPresent"
     pullPolicy: ""
-  # Jellyseerr container image configurations.
-  # Source: https://github.com/fallenbagel/jellyseerr/pkgs/container/jellyseerr
-  jellyseerr:
-    # The registry where the Jellyseerr container image is hosted.
-    # Default: "ghcr.io"
-    registry: ""
-    # The name of the repository that contains the Jellyseerr container image used.
-    # Default: "fallenbagel/jellyseerr"
-    repository: ""
-    # The tag that specifies the version of the Jellyseerr container image used.
-    # Default: "2.7.3"
-    tag: ""
-    # The policy that determines when Kubernetes should pull the Jellyseerr container image.
-    # Default: "IfNotPresent"
-    pullPolicy: ""
   # Lidarr container image configurations.
   # Source: https://github.com/linuxserver/docker-lidarr/pkgs/container/lidarr
   lidarr:
@@ -192,6 +177,21 @@ image:
     # Default: "6.0.4.10291-ls294"
     tag: ""
     # The policy that determines when Kubernetes should pull the Radarr container image.
+    # Default: "IfNotPresent"
+    pullPolicy: ""
+  # Seerr container image configurations.
+  # Source: https://github.com/fallenbagel/jellyseerr/pkgs/container/jellyseerr
+  seerr:
+    # The registry where the Seerr container image is hosted.
+    # Default: "ghcr.io"
+    registry: ""
+    # The name of the repository that contains the Seerr container image used.
+    # Default: "fallenbagel/jellyseerr"
+    repository: ""
+    # The tag that specifies the version of the Seerr container image used.
+    # Default: "2.7.3"
+    tag: ""
+    # The policy that determines when Kubernetes should pull the Seerr container image.
     # Default: "IfNotPresent"
     pullPolicy: ""
   # Sonarr container image configurations.
@@ -1295,206 +1295,6 @@ jellyplexWatched:
   #     readOnly: true
   extraVolumeMounts: []
 
-# Jellyseerr configurations.
-jellyseerr:
-  # Specifies whether Jellyseerr should be deployed or excluded in case an external Jellyseerr server is used.
-  # Example:
-  # enabled: true
-  enabled: false
-  # The path where the data storage should be mounted on the Jellyseerr container.
-  # Note: This setting takes precedence over the default data mount path.
-  # Default: "/app/config"
-  # Example:
-  # dataMountPath: "/data"
-  dataMountPath: ""
-  # The amount of persistent storage allocated for the Jellyseerr data storage.
-  # Note: This setting takes precedence over the default data storage amount if defined.
-  # Example:
-  # dataStorage: "10Gi"
-  dataStorage: ""
-  # The name of the PersistentVolumeClaim used for the Jellyseerr data storage.
-  # Note: Changing this creates a new volume, keep the existing name to retain data.
-  # Default: "${.Release.Name}-flex-jellyseerr-data-pvc"
-  # Example:
-  # dataClaimName: "jellyseerr-data"
-  dataClaimName: ""
-  # The name of an existing Secret to load sensitive environment variables from.
-  # Note: Keys must be the exact environment variable names.
-  # Example:
-  # existingSecret: "jellyseerr-secret"
-  existingSecret: ""
-  # Specifies whether the Jellyseerr service should be served publicly using an Ingress.
-  # Note: Ingress must be enabled at the chart level for this setting to be applied.
-  # Example:
-  # ingress: true
-  ingress: false
-  # Specifies whether the Jellyseerr service should be served publicly using an HTTPRoute.
-  # Note: HTTPRoute must be enabled at the chart level for this setting to be applied.
-  # Example:
-  # httpRoute: true
-  httpRoute: false
-  # The list of ingress domain configurations for the Jellyseerr server.
-  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
-  # Example:
-  # domains:
-  #   # The ingress domain name that hosts the service.
-  #   # Example:
-  #   # name: "service.example.com"
-  #   - name: ""
-  #   # Specifies whether to enable TLS/HTTPS using the configured cluster issuer.
-  #   # Default: true
-  #   # Example:
-  #   # tls: false
-  #     tls: true
-  #   # The name of the Secret that stores the TLS certificate of this domain.
-  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
-  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
-  #   # Example:
-  #   # tlsSecretName: "service-tls"
-  #     tlsSecretName: ""
-  #   # Additional configuration annotations applied to the Ingress resource of this domain.
-  #   # Items: `.prefix`, `.name`, `.value`
-  #   # Example:
-  #   # customAnnotations:
-  #   #   # The prefix of the annotation.
-  #   #   # Default: "nginx.ingress.kubernetes.io"
-  #   #   # Example:
-  #   #   # prefix: "nginx.org"
-  #   #   - prefix: ""
-  #   #   # The name of the annotation.
-  #   #   # Example:
-  #   #   # name: "proxy-connect-timeout"
-  #   #     name: ""
-  #   #   # The value of the annotation.
-  #   #   # Example:
-  #   #   # value: "120"
-  #   #     value: ""
-  #     customAnnotations: []
-  #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
-  #   # Example:
-  #   # backendTrafficPolicy:
-  #   #   mergeType: StrategicMerge
-  #   #   timeout:
-  #   #     http:
-  #   #       requestTimeout: "3600s"
-  #     backendTrafficPolicy: {}
-  #   # Additional SecurityPolicy spec applied to the HTTPRoute of this domain.
-  #   # Example:
-  #   # securityPolicy:
-  #   #   authorization:
-  #   #     defaultAction: Deny
-  #   #     rules:
-  #   #       - action: Allow
-  #   #         principal:
-  #   #           clientCIDRs:
-  #   #             - "192.168.0.0/16"
-  #     securityPolicy: {}
-  #   # Additional hostnames served by every HTTPRoute of this domain.
-  #   # Example:
-  #   # extraHostnames:
-  #   #   - "service.example.net"
-  #     extraHostnames: []
-  #   # Additional rules to be added to the main HTTPRoute of this domain.
-  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
-  #   # Example:
-  #   # extraRules:
-  #   #   - matches:
-  #   #       - path:
-  #   #           type: "PathPrefix"
-  #   #           value: "/api"
-  #   #     filters:
-  #   #       - type: "RequestHeaderModifier"
-  #   #         requestHeaderModifier:
-  #   #           remove:
-  #   #             - "X-Debug"
-  #     extraRules: []
-  #   # Additional HTTPRoutes of this domain with their own rules and policies.
-  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
-  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
-  #   # Example:
-  #   # extraRoutes:
-  #   #   # The unique name of the HTTPRoute.
-  #   #   # Example:
-  #   #   # name: "api"
-  #   #   - name: ""
-  #   #   # The conditions a request must meet to use the HTTPRoute.
-  #   #   # Example:
-  #   #   # matches:
-  #   #   #   - path:
-  #   #   #       type: "PathPrefix"
-  #   #   #       value: "/api"
-  #   #     matches: []
-  #   #   # The filters applied to requests on the HTTPRoute.
-  #   #     filters: []
-  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
-  #   #     backendTrafficPolicy: {}
-  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
-  #   #   # Example:
-  #   #   # securityPolicy:
-  #   #   #   authorization:
-  #   #   #     defaultAction: Deny
-  #   #   #     rules:
-  #   #   #       - action: Allow
-  #   #   #         principal:
-  #   #   #           clientCIDRs:
-  #   #   #             - "192.168.0.0/16"
-  #   #     securityPolicy: {}
-  domains: []
-  # The verbosity level of the Jellyseerr logs.
-  # Default: "info"
-  # Example:
-  # logLevel: "debug"
-  logLevel: ""
-  # Optional custom configurations to be mounted as a file inside the Jellyseerr container.
-  # Items: `.mountPath`, `.subPath`, `.config`
-  # Example:
-  # customConfigs:
-  #   # The target path inside the container where the configuration file should be mounted.
-  #   # Example:
-  #   # mountPath: "/config/config.xml"
-  #   - mountPath: ""
-  #   # The unique name of the custom configuration file.
-  #   # Example:
-  #   # subPath: "config.xml"
-  #     subPath: ""
-  #   # The raw content of the custom configuration file.
-  #   # Example:
-  #   # config: >-
-  #   #   <Config>
-  #   #     <BindAddress>*</BindAddress>
-  #   #     <Port>8989</Port>
-  #   #     <SslPort>9898</SslPort>
-  #   #   </Config>
-  #     config: ""
-  customConfigs: []
-  # Security context applied at the Jellyseerr container level.
-  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
-  # Example:
-  # containerSecurityContext:
-  #   runAsUser: 1000
-  #   runAsGroup: 1000
-  #   runAsNonRoot: true
-  containerSecurityContext: {}
-  # Additional environment variables to be set on the Jellyseerr container.
-  # Note: Takes precedence over variables set through the ConfigMap.
-  # Example:
-  # extraEnv:
-  #   - name: "UMASK"
-  #     value: "022"
-  #   - name: "EXAMPLE_SECRET"
-  #     valueFrom:
-  #       secretKeyRef:
-  #         name: "example-secret"
-  #         key: "value"
-  extraEnv: []
-  # Additional volume mounts to be added to the Jellyseerr container.
-  # Example:
-  # extraVolumeMounts:
-  #   - name: "app-data"
-  #     mountPath: "/mnt/app/data"
-  #     readOnly: true
-  extraVolumeMounts: []
-
 # Lidarr configurations.
 lidarr:
   # Specifies whether Lidarr should be deployed or excluded in case an external Lidarr server is used.
@@ -2276,6 +2076,206 @@ radarr:
   #     readOnly: true
   extraVolumeMounts: []
 
+# Seerr configurations.
+seerr:
+  # Specifies whether Seerr should be deployed or excluded in case an external Seerr server is used.
+  # Example:
+  # enabled: true
+  enabled: false
+  # The path where the data storage should be mounted on the Seerr container.
+  # Note: This setting takes precedence over the default data mount path.
+  # Default: "/app/config"
+  # Example:
+  # dataMountPath: "/data"
+  dataMountPath: ""
+  # The amount of persistent storage allocated for the Seerr data storage.
+  # Note: This setting takes precedence over the default data storage amount if defined.
+  # Example:
+  # dataStorage: "10Gi"
+  dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Seerr data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-seerr-data-pvc"
+  # Example:
+  # dataClaimName: "seerr-data"
+  dataClaimName: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "seerr-secret"
+  existingSecret: ""
+  # Specifies whether the Seerr service should be served publicly using an Ingress.
+  # Note: Ingress must be enabled at the chart level for this setting to be applied.
+  # Example:
+  # ingress: true
+  ingress: false
+  # Specifies whether the Seerr service should be served publicly using an HTTPRoute.
+  # Note: HTTPRoute must be enabled at the chart level for this setting to be applied.
+  # Example:
+  # httpRoute: true
+  httpRoute: false
+  # The list of ingress domain configurations for the Seerr server.
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Example:
+  # domains:
+  #   # The ingress domain name that hosts the service.
+  #   # Example:
+  #   # name: "service.example.com"
+  #   - name: ""
+  #   # Specifies whether to enable TLS/HTTPS using the configured cluster issuer.
+  #   # Default: true
+  #   # Example:
+  #   # tls: false
+  #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
+  #   # Additional configuration annotations applied to the Ingress resource of this domain.
+  #   # Items: `.prefix`, `.name`, `.value`
+  #   # Example:
+  #   # customAnnotations:
+  #   #   # The prefix of the annotation.
+  #   #   # Default: "nginx.ingress.kubernetes.io"
+  #   #   # Example:
+  #   #   # prefix: "nginx.org"
+  #   #   - prefix: ""
+  #   #   # The name of the annotation.
+  #   #   # Example:
+  #   #   # name: "proxy-connect-timeout"
+  #   #     name: ""
+  #   #   # The value of the annotation.
+  #   #   # Example:
+  #   #   # value: "120"
+  #   #     value: ""
+  #     customAnnotations: []
+  #   # Additional BackendTrafficPolicy spec applied to the HTTPRoute of this domain.
+  #   # Example:
+  #   # backendTrafficPolicy:
+  #   #   mergeType: StrategicMerge
+  #   #   timeout:
+  #   #     http:
+  #   #       requestTimeout: "3600s"
+  #     backendTrafficPolicy: {}
+  #   # Additional SecurityPolicy spec applied to the HTTPRoute of this domain.
+  #   # Example:
+  #   # securityPolicy:
+  #   #   authorization:
+  #   #     defaultAction: Deny
+  #   #     rules:
+  #   #       - action: Allow
+  #   #         principal:
+  #   #           clientCIDRs:
+  #   #             - "192.168.0.0/16"
+  #     securityPolicy: {}
+  #   # Additional hostnames served by every HTTPRoute of this domain.
+  #   # Example:
+  #   # extraHostnames:
+  #   #   - "service.example.net"
+  #     extraHostnames: []
+  #   # Additional rules to be added to the main HTTPRoute of this domain.
+  #   # Note: Rules without "backendRefs" are routed to the service unless they redirect the request.
+  #   # Example:
+  #   # extraRules:
+  #   #   - matches:
+  #   #       - path:
+  #   #           type: "PathPrefix"
+  #   #           value: "/api"
+  #   #     filters:
+  #   #       - type: "RequestHeaderModifier"
+  #   #         requestHeaderModifier:
+  #   #           remove:
+  #   #             - "X-Debug"
+  #     extraRules: []
+  #   # Additional HTTPRoutes of this domain with their own rules and policies.
+  #   # Note: Items require a name and matches and do not inherit the policies of the main HTTPRoute.
+  #   # Items: `.name`, `.matches`, `.filters`, `.backendTrafficPolicy`, `.securityPolicy`
+  #   # Example:
+  #   # extraRoutes:
+  #   #   # The unique name of the HTTPRoute.
+  #   #   # Example:
+  #   #   # name: "api"
+  #   #   - name: ""
+  #   #   # The conditions a request must meet to use the HTTPRoute.
+  #   #   # Example:
+  #   #   # matches:
+  #   #   #   - path:
+  #   #   #       type: "PathPrefix"
+  #   #   #       value: "/api"
+  #   #     matches: []
+  #   #   # The filters applied to requests on the HTTPRoute.
+  #   #     filters: []
+  #   #   # BackendTrafficPolicy spec to be applied to the HTTPRoute.
+  #   #     backendTrafficPolicy: {}
+  #   #   # SecurityPolicy spec to be applied to the HTTPRoute.
+  #   #   # Example:
+  #   #   # securityPolicy:
+  #   #   #   authorization:
+  #   #   #     defaultAction: Deny
+  #   #   #     rules:
+  #   #   #       - action: Allow
+  #   #   #         principal:
+  #   #   #           clientCIDRs:
+  #   #   #             - "192.168.0.0/16"
+  #   #     securityPolicy: {}
+  domains: []
+  # The verbosity level of the Seerr logs.
+  # Default: "info"
+  # Example:
+  # logLevel: "debug"
+  logLevel: ""
+  # Optional custom configurations to be mounted as a file inside the Seerr container.
+  # Items: `.mountPath`, `.subPath`, `.config`
+  # Example:
+  # customConfigs:
+  #   # The target path inside the container where the configuration file should be mounted.
+  #   # Example:
+  #   # mountPath: "/config/config.xml"
+  #   - mountPath: ""
+  #   # The unique name of the custom configuration file.
+  #   # Example:
+  #   # subPath: "config.xml"
+  #     subPath: ""
+  #   # The raw content of the custom configuration file.
+  #   # Example:
+  #   # config: >-
+  #   #   <Config>
+  #   #     <BindAddress>*</BindAddress>
+  #   #     <Port>8989</Port>
+  #   #     <SslPort>9898</SslPort>
+  #   #   </Config>
+  #     config: ""
+  customConfigs: []
+  # Security context applied at the Seerr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
+  # Additional environment variables to be set on the Seerr container.
+  # Note: Takes precedence over variables set through the ConfigMap.
+  # Example:
+  # extraEnv:
+  #   - name: "UMASK"
+  #     value: "022"
+  #   - name: "EXAMPLE_SECRET"
+  #     valueFrom:
+  #       secretKeyRef:
+  #         name: "example-secret"
+  #         key: "value"
+  extraEnv: []
+  # Additional volume mounts to be added to the Seerr container.
+  # Example:
+  # extraVolumeMounts:
+  #   - name: "app-data"
+  #     mountPath: "/mnt/app/data"
+  #     readOnly: true
+  extraVolumeMounts: []
+
 # Sonarr configurations.
 sonarr:
   # Specifies whether Sonarr should be deployed or excluded in case an external Sonarr server is used.
@@ -2636,17 +2636,6 @@ service:
       # Example:
       # port: "8080"
       port: ""
-  # Jellyseerr service port configurations.
-  jellyseerr:
-    # The optional node port to expose for Jellyseerr when the service type is NodePort.
-    # Example:
-    # nodePort: "30000"
-    nodePort: ""
-    # The Jellyseerr port on which the Jellyseerr server should listen for connections.
-    # Default: "5550"
-    # Example:
-    # port: "8080"
-    port: ""
   # Lidarr service port configurations.
   lidarr:
     # The optional node port to expose for Lidarr when the service type is NodePort.
@@ -2701,6 +2690,17 @@ service:
     nodePort: ""
     # The Radarr port on which the Radarr server should listen for connections.
     # Default: "7878"
+    # Example:
+    # port: "8080"
+    port: ""
+  # Seerr service port configurations.
+  seerr:
+    # The optional node port to expose for Seerr when the service type is NodePort.
+    # Example:
+    # nodePort: "30000"
+    nodePort: ""
+    # The Seerr port on which the Seerr server should listen for connections.
+    # Default: "5550"
     # Example:
     # port: "8080"
     port: ""
@@ -3203,64 +3203,6 @@ probes:
       #   failureThreshold: 6
       #   successThreshold: 1
       spec: {}
-  # Jellyseerr container health probes.
-  jellyseerr:
-    # Startup probe to check if the Jellyseerr container has started successfully.
-    startup:
-      # Specifies whether to enable the startup probe for the Jellyseerr container.
-      # Example:
-      # enabled: true
-      enabled: false
-      # The specification defining how the startup probe checks the Jellyseerr container health.
-      # Example:
-      # spec:
-      #   httpGet:
-      #     path: /api/v1/status
-      #     port: jellyseerr
-      #   initialDelaySeconds: 5
-      #   periodSeconds: 5
-      #   timeoutSeconds: 5
-      #   failureThreshold: 30
-      #   successThreshold: 1
-      spec: {}
-    # Liveness probe to check if the Jellyseerr container is running properly.
-    liveness:
-      # Specifies whether to enable the liveness probe for the Jellyseerr container.
-      # Example:
-      # enabled: true
-      enabled: false
-      # The specification defining how the liveness probe checks the Jellyseerr container health.
-      # Note: A default probe configuration will be used if not set for the container.
-      # Example:
-      # spec:
-      #   httpGet:
-      #     path: /api/v1/status
-      #     port: jellyseerr
-      #   initialDelaySeconds: 10
-      #   periodSeconds: 10
-      #   timeoutSeconds: 5
-      #   failureThreshold: 3
-      #   successThreshold: 1
-      spec: {}
-    # Readiness probe to check if the Jellyseerr container is ready to serve requests.
-    readiness:
-      # Specifies whether to enable the readiness probe for the Jellyseerr container.
-      # Example:
-      # enabled: true
-      enabled: false
-      # The specification defining how the readiness probe checks the Jellyseerr container health.
-      # Note: A default probe configuration will be used if not set for the container.
-      # Example:
-      # spec:
-      #   httpGet:
-      #     path: /api/v1/status
-      #     port: jellyseerr
-      #   initialDelaySeconds: 10
-      #   periodSeconds: 5
-      #   timeoutSeconds: 5
-      #   failureThreshold: 6
-      #   successThreshold: 1
-      spec: {}
   # Lidarr container health probes.
   lidarr:
     # Startup probe to check if the Lidarr container has started successfully.
@@ -3493,6 +3435,64 @@ probes:
       #   failureThreshold: 6
       #   successThreshold: 1
       spec: {}
+  # Seerr container health probes.
+  seerr:
+    # Startup probe to check if the Seerr container has started successfully.
+    startup:
+      # Specifies whether to enable the startup probe for the Seerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the startup probe checks the Seerr container health.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: seerr
+      #   initialDelaySeconds: 5
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 30
+      #   successThreshold: 1
+      spec: {}
+    # Liveness probe to check if the Seerr container is running properly.
+    liveness:
+      # Specifies whether to enable the liveness probe for the Seerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the liveness probe checks the Seerr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: seerr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 10
+      #   timeoutSeconds: 5
+      #   failureThreshold: 3
+      #   successThreshold: 1
+      spec: {}
+    # Readiness probe to check if the Seerr container is ready to serve requests.
+    readiness:
+      # Specifies whether to enable the readiness probe for the Seerr container.
+      # Example:
+      # enabled: true
+      enabled: false
+      # The specification defining how the readiness probe checks the Seerr container health.
+      # Note: A default probe configuration will be used if not set for the container.
+      # Example:
+      # spec:
+      #   httpGet:
+      #     path: /api/v1/status
+      #     port: seerr
+      #   initialDelaySeconds: 10
+      #   periodSeconds: 5
+      #   timeoutSeconds: 5
+      #   failureThreshold: 6
+      #   successThreshold: 1
+      spec: {}
   # Sonarr container health probes.
   sonarr:
     # Startup probe to check if the Sonarr container has started successfully.
@@ -3698,30 +3698,6 @@ resources:
   #     # memory: "250Mi"
   #     memory: "200Mi"
   jellyplexWatched: {}
-  # Jellyseerr container resources.
-  # Example:
-  # jellyseerr:
-  #   # The minimum amount of resources required by Jellyseerr to run.
-  #   requests:
-  #     # The minimum amount of CPU resources required by Jellyseerr.
-  #     # Example:
-  #     # cpu: "10m"
-  #     cpu: "400m"
-  #     # The minimum amount of memory required by Jellyseerr.
-  #     # Example:
-  #     # memory: "10Mi"
-  #     memory: "250Mi"
-  #   # The maximum amount of resources allowed for Jellyseerr.
-  #   limits:
-  #     # The maximum amount of CPU resources allowed for Jellyseerr.
-  #     # Example:
-  #     # cpu: "250m"
-  #     cpu: "600m"
-  #     # The maximum amount of memory allowed for Jellyseerr.
-  #     # Example:
-  #     # memory: "250Mi"
-  #     memory: "400Mi"
-  jellyseerr: {}
   # Lidarr container resources.
   # Example:
   # lidarr:
@@ -3818,6 +3794,30 @@ resources:
   #     # memory: "250Mi"
   #     memory: "500Mi"
   radarr: {}
+  # Seerr container resources.
+  # Example:
+  # seerr:
+  #   # The minimum amount of resources required by Seerr to run.
+  #   requests:
+  #     # The minimum amount of CPU resources required by Seerr.
+  #     # Example:
+  #     # cpu: "10m"
+  #     cpu: "400m"
+  #     # The minimum amount of memory required by Seerr.
+  #     # Example:
+  #     # memory: "10Mi"
+  #     memory: "250Mi"
+  #   # The maximum amount of resources allowed for Seerr.
+  #   limits:
+  #     # The maximum amount of CPU resources allowed for Seerr.
+  #     # Example:
+  #     # cpu: "250m"
+  #     cpu: "600m"
+  #     # The maximum amount of memory allowed for Seerr.
+  #     # Example:
+  #     # memory: "250Mi"
+  #     memory: "400Mi"
+  seerr: {}
   # Sonarr container resources.
   # Example:
   # sonarr:

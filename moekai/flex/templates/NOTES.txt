@@ -2,7 +2,7 @@
 {{- $ersatztv := .Values.ersatztv.enabled }}
 {{- $jackett := .Values.jackett.enabled }}
 {{- $jellyfin := .Values.jellyfin.enabled }}
-{{- $jellyseerr := .Values.jellyseerr.enabled }}
+{{- $seerr := .Values.seerr.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
 {{- $plex := .Values.plex.enabled }}
 {{- $qbt := .Values.qbt.enabled }}
@@ -18,8 +18,8 @@
 {{- $jackettRoute := and $jackett $httpRoute .Values.jackett.httpRoute .Values.jackett.domains }}
 {{- $jellyfinIngress := and $jellyfin $ingress .Values.jellyfin.ingress .Values.jellyfin.domains }}
 {{- $jellyfinRoute := and $jellyfin $httpRoute .Values.jellyfin.httpRoute .Values.jellyfin.domains }}
-{{- $jellyseerrIngress := and $jellyseerr $ingress .Values.jellyseerr.ingress .Values.jellyseerr.domains }}
-{{- $jellyseerrRoute := and $jellyseerr $httpRoute .Values.jellyseerr.httpRoute .Values.jellyseerr.domains }}
+{{- $seerrIngress := and $seerr $ingress .Values.seerr.ingress .Values.seerr.domains }}
+{{- $seerrRoute := and $seerr $httpRoute .Values.seerr.httpRoute .Values.seerr.domains }}
 {{- $lidarrIngress := and $lidarr $ingress .Values.lidarr.ingress .Values.lidarr.domains }}
 {{- $lidarrRoute := and $lidarr $httpRoute .Values.lidarr.httpRoute .Values.lidarr.domains }}
 {{- $plexIngress := and $plex $ingress .Values.plex.ingress .Values.plex.domains }}
@@ -38,8 +38,8 @@
 {{- range .Values.jackett.domains }}{{- if and (or $jackettIngress $jackettRoute) .name }}{{- $tls := or (ne .tls false) $jackettRoute }}{{- $jackettUrls = append $jackettUrls (printf "%s://%s" (ternary "https" "http" $tls) .name) }}{{- end }}{{- end }}
 {{- $jellyfinUrls := list }}
 {{- range .Values.jellyfin.domains }}{{- if and (or $jellyfinIngress $jellyfinRoute) .name }}{{- $tls := or (ne .tls false) $jellyfinRoute }}{{- $jellyfinUrls = append $jellyfinUrls (printf "%s://%s" (ternary "https" "http" $tls) .name) }}{{- end }}{{- end }}
-{{- $jellyseerrUrls := list }}
-{{- range .Values.jellyseerr.domains }}{{- if and (or $jellyseerrIngress $jellyseerrRoute) .name }}{{- $tls := or (ne .tls false) $jellyseerrRoute }}{{- $jellyseerrUrls = append $jellyseerrUrls (printf "%s://%s" (ternary "https" "http" $tls) .name) }}{{- end }}{{- end }}
+{{- $seerrUrls := list }}
+{{- range .Values.seerr.domains }}{{- if and (or $seerrIngress $seerrRoute) .name }}{{- $tls := or (ne .tls false) $seerrRoute }}{{- $seerrUrls = append $seerrUrls (printf "%s://%s" (ternary "https" "http" $tls) .name) }}{{- end }}{{- end }}
 {{- $lidarrUrls := list }}
 {{- range .Values.lidarr.domains }}{{- if and (or $lidarrIngress $lidarrRoute) .name }}{{- $tls := or (ne .tls false) $lidarrRoute }}{{- $lidarrUrls = append $lidarrUrls (printf "%s://%s" (ternary "https" "http" $tls) .name) }}{{- end }}{{- end }}
 {{- $plexUrls := list }}
@@ -54,7 +54,7 @@ Flex has been installed and configured for {{ .Release.Name | toString }} 🎉
 
 Visit the following service(s) at the provided address:
 
-{{- if or $bazarrUrls $ersatztvUrls $jackettUrls $jellyfinUrls $jellyseerrUrls $lidarrUrls $plexUrls $qbtUrls $radarrUrls $sonarrUrls -}}
+{{- if or $bazarrUrls $ersatztvUrls $jackettUrls $jellyfinUrls $seerrUrls $lidarrUrls $plexUrls $qbtUrls $radarrUrls $sonarrUrls -}}
 {{- print "\n" }}
 {{- if $bazarrUrls }}
     - Bazarr: {{ join ", " $bazarrUrls }}
@@ -68,8 +68,8 @@ Visit the following service(s) at the provided address:
 {{- if $jellyfinUrls }}
     - Jellyfin: {{ join ", " $jellyfinUrls }}
 {{- end }}
-{{- if $jellyseerrUrls }}
-    - Jellyseerr: {{ join ", " $jellyseerrUrls }}
+{{- if $seerrUrls }}
+    - Seerr: {{ join ", " $seerrUrls }}
 {{- end }}
 {{- if $lidarrUrls }}
     - Lidarr: {{ join ", " $lidarrUrls }}

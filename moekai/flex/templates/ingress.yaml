@@ -9,7 +9,7 @@
     (dict "port" "ersatztv" "enabled" .Values.ersatztv.enabled "ingress" .Values.ersatztv.ingress "domains" .Values.ersatztv.domains)
     (dict "port" "jackett" "enabled" .Values.jackett.enabled "ingress" .Values.jackett.ingress "domains" .Values.jackett.domains)
     (dict "port" "jellyfin-web" "enabled" .Values.jellyfin.enabled "ingress" .Values.jellyfin.ingress "domains" .Values.jellyfin.domains)
-    (dict "port" "jellyseerr" "enabled" .Values.jellyseerr.enabled "ingress" .Values.jellyseerr.ingress "domains" .Values.jellyseerr.domains)
+    (dict "port" "seerr" "enabled" .Values.seerr.enabled "ingress" .Values.seerr.ingress "domains" .Values.seerr.domains)
     (dict "port" "lidarr" "enabled" .Values.lidarr.enabled "ingress" .Values.lidarr.ingress "domains" .Values.lidarr.domains)
     (dict "port" "plex" "enabled" .Values.plex.enabled "ingress" .Values.plex.ingress "domains" .Values.plex.domains)
     (dict "port" "qbt-web" "enabled" .Values.qbt.enabled "ingress" .Values.qbt.ingress "domains" .Values.qbt.domains)

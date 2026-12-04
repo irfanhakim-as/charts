@@ -144,25 +144,6 @@ JellyPlex-Watched container image configurations.
 {{- end }}
 
 {{/*
-Jellyseerr container image configurations.
-*/}}
-{{- define "flex.imageJellyseerrRegistry" -}}
-{{- .Values.image.jellyseerr.registry | default "ghcr.io" | toString }}
-{{- end }}
-
-{{- define "flex.imageJellyseerrRepository" -}}
-{{- .Values.image.jellyseerr.repository | default "fallenbagel/jellyseerr" | toString }}
-{{- end }}
-
-{{- define "flex.imageJellyseerrTag" -}}
-{{- .Values.image.jellyseerr.tag | default "2.7.3" | toString }}
-{{- end }}
-
-{{- define "flex.imageJellyseerrPullPolicy" -}}
-{{- .Values.image.jellyseerr.pullPolicy | default "IfNotPresent" | toString }}
-{{- end }}
-
-{{/*
 Lidarr container image configurations.
 */}}
 {{- define "flex.imageLidarrRegistry" -}}
@@ -236,6 +217,25 @@ Radarr container image configurations.
 
 {{- define "flex.imageRadarrPullPolicy" -}}
 {{- .Values.image.radarr.pullPolicy | default "IfNotPresent" | toString }}
+{{- end }}
+
+{{/*
+Seerr container image configurations.
+*/}}
+{{- define "flex.imageSeerrRegistry" -}}
+{{- .Values.image.seerr.registry | default "ghcr.io" | toString }}
+{{- end }}
+
+{{- define "flex.imageSeerrRepository" -}}
+{{- .Values.image.seerr.repository | default "fallenbagel/jellyseerr" | toString }}
+{{- end }}
+
+{{- define "flex.imageSeerrTag" -}}
+{{- .Values.image.seerr.tag | default "2.7.3" | toString }}
+{{- end }}
+
+{{- define "flex.imageSeerrPullPolicy" -}}
+{{- .Values.image.seerr.pullPolicy | default "IfNotPresent" | toString }}
 {{- end }}
 
 {{/*
@@ -468,29 +468,6 @@ JellyPlex-Watched Plex configurations.
 {{- end }}
 
 {{/*
-Jellyseerr configurations.
-*/}}
-{{- define "flex.jellyseerrDataMountPath" -}}
-{{- .Values.jellyseerr.dataMountPath | default "/app/config" | toString }}
-{{- end }}
-
-{{- define "flex.jellyseerrDataStorage" -}}
-{{- .Values.jellyseerr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
-{{- end }}
-
-{{- define "flex.jellyseerrDataClaimName" -}}
-{{- .Values.jellyseerr.dataClaimName | default (printf "%s-flex-jellyseerr-data-pvc" .Release.Name) | toString }}
-{{- end }}
-
-{{- define "flex.jellyseerrLogLevel" -}}
-{{- .Values.jellyseerr.logLevel | default "info" | toString }}
-{{- end }}
-
-{{- define "flex.jellyseerrExistingSecret" -}}
-{{- .Values.jellyseerr.existingSecret | toString }}
-{{- end }}
-
-{{/*
 Lidarr configurations.
 */}}
 {{- define "flex.lidarrDataMountPath" -}}
@@ -568,6 +545,29 @@ Radarr configurations.
 
 {{- define "flex.radarrExistingSecret" -}}
 {{- .Values.radarr.existingSecret | toString }}
+{{- end }}
+
+{{/*
+Seerr configurations.
+*/}}
+{{- define "flex.seerrDataMountPath" -}}
+{{- .Values.seerr.dataMountPath | default "/app/config" | toString }}
+{{- end }}
+
+{{- define "flex.seerrDataStorage" -}}
+{{- .Values.seerr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.seerrDataClaimName" -}}
+{{- .Values.seerr.dataClaimName | default (printf "%s-flex-seerr-data-pvc" .Release.Name) | toString }}
+{{- end }}
+
+{{- define "flex.seerrLogLevel" -}}
+{{- .Values.seerr.logLevel | default "info" | toString }}
+{{- end }}
+
+{{- define "flex.seerrExistingSecret" -}}
+{{- .Values.seerr.existingSecret | toString }}
 {{- end }}
 
 {{/*
@@ -694,17 +694,6 @@ Jellyfin service port configurations.
 {{- end }}
 
 {{/*
-Jellyseerr service port configurations.
-*/}}
-{{- define "flex.serviceJellyseerrNodePort" -}}
-{{- .Values.service.jellyseerr.nodePort | toString }}
-{{- end }}
-
-{{- define "flex.serviceJellyseerrPort" -}}
-{{- .Values.service.jellyseerr.port | default "5550" | toString }}
-{{- end }}
-
-{{/*
 Lidarr service port configurations.
 */}}
 {{- define "flex.serviceLidarrNodePort" -}}
@@ -754,6 +743,17 @@ Radarr service port configurations.
 
 {{- define "flex.serviceRadarrPort" -}}
 {{- .Values.service.radarr.port | default "7878" | toString }}
+{{- end }}
+
+{{/*
+Seerr service port configurations.
+*/}}
+{{- define "flex.serviceSeerrNodePort" -}}
+{{- .Values.service.seerr.nodePort | toString }}
+{{- end }}
+
+{{- define "flex.serviceSeerrPort" -}}
+{{- .Values.service.seerr.port | default "5550" | toString }}
 {{- end }}
 
 {{/*

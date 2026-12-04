@@ -3,7 +3,7 @@
 {{- $flaresolverr := .Values.flaresolverr.enabled }}
 {{- $jackett := .Values.jackett.enabled }}
 {{- $jellyfin := .Values.jellyfin.enabled }}
-{{- $jellyseerr := .Values.jellyseerr.enabled }}
+{{- $seerr := .Values.seerr.enabled }}
 {{- $jellyplexWatched := .Values.jellyplexWatched.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
 {{- $plex := .Values.plex.enabled }}
@@ -37,8 +37,8 @@
     {{- $_ := set $jpwUserMap .source .target }}
   {{- end }}
 {{- end }}
-{{- $jellyseerrLogLevel := include "flex.jellyseerrLogLevel" . | quote }}
-{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $jellyseerr $lidarr $plex $qbt $radarr $sonarr }}
+{{- $seerrLogLevel := include "flex.seerrLogLevel" . | quote }}
+{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $seerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -110,16 +110,16 @@ data:
   USER_MAPPING: {{ $jpwUserMap | toJson | quote }}
   {{- end }}
 {{- end }}
-{{- if $jellyseerr }}
+{{- if $seerr }}
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ .Release.Name }}-flex-jellyseerr-cm
+  name: {{ .Release.Name }}-flex-seerr-cm
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 data:
-  LOG_LEVEL: {{ $jellyseerrLogLevel }}
+  LOG_LEVEL: {{ $seerrLogLevel }}
   PORT: "5550"
 {{- end }}
 {{- if $plex }}

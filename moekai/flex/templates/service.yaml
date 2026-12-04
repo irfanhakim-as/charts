@@ -3,7 +3,7 @@
 {{- $flaresolverr := .Values.flaresolverr.enabled }}
 {{- $jackett := .Values.jackett.enabled }}
 {{- $jellyfin := .Values.jellyfin.enabled }}
-{{- $jellyseerr := .Values.jellyseerr.enabled }}
+{{- $seerr := .Values.seerr.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
 {{- $plex := .Values.plex.enabled }}
 {{- $qbt := .Values.qbt.enabled }}
@@ -31,9 +31,9 @@
 {{- $jellyfinWebPort := include "flex.serviceJellyfinWebPort" . }}
 {{- $jellyfinWebNodePort := include "flex.serviceJellyfinWebNodePort" . }}
 {{- $jellyfinWebNodePort = ternary $jellyfinWebNodePort "" (and (eq $type "NodePort") (ne $jellyfinWebNodePort "")) }}
-{{- $jellyseerrPort := include "flex.serviceJellyseerrPort" . }}
-{{- $jellyseerrNodePort := include "flex.serviceJellyseerrNodePort" . }}
-{{- $jellyseerrNodePort = ternary $jellyseerrNodePort "" (and (eq $type "NodePort") (ne $jellyseerrNodePort "")) }}
+{{- $seerrPort := include "flex.serviceSeerrPort" . }}
+{{- $seerrNodePort := include "flex.serviceSeerrNodePort" . }}
+{{- $seerrNodePort = ternary $seerrNodePort "" (and (eq $type "NodePort") (ne $seerrNodePort "")) }}
 {{- $lidarrPort := include "flex.serviceLidarrPort" . }}
 {{- $lidarrNodePort := include "flex.serviceLidarrNodePort" . }}
 {{- $lidarrNodePort = ternary $lidarrNodePort "" (and (eq $type "NodePort") (ne $lidarrNodePort "")) }}
@@ -52,7 +52,7 @@
 {{- $sonarrPort := include "flex.serviceSonarrPort" . }}
 {{- $sonarrNodePort := include "flex.serviceSonarrNodePort" . }}
 {{- $sonarrNodePort = ternary $sonarrNodePort "" (and (eq $type "NodePort") (ne $sonarrNodePort "")) }}
-{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyseerr $lidarr $plex $qbt $radarr $sonarr }}
+{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $seerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
 kind: Service
@@ -122,14 +122,14 @@ spec:
       protocol: TCP
       name: jellyfin-web
   {{- end }}
-  {{- if $jellyseerr }}
-    - port: {{ int $jellyseerrPort }}
-      targetPort: jellyseerr
-    {{- if $jellyseerrNodePort }}
-      nodePort: {{ int $jellyseerrNodePort }}
+  {{- if $seerr }}
+    - port: {{ int $seerrPort }}
+      targetPort: seerr
+    {{- if $seerrNodePort }}
+      nodePort: {{ int $seerrNodePort }}
     {{- end }}
       protocol: TCP
-      name: jellyseerr
+      name: seerr
   {{- end }}
   {{- if $lidarr }}
     - port: {{ int $lidarrPort }}

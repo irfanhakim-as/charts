@@ -2,7 +2,7 @@
 {{- $ersatztv := .Values.ersatztv.enabled }}
 {{- $jackett := .Values.jackett.enabled }}
 {{- $jellyfin := .Values.jellyfin.enabled }}
-{{- $jellyseerr := .Values.jellyseerr.enabled }}
+{{- $seerr := .Values.seerr.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
 {{- $plex := .Values.plex.enabled }}
 {{- $qbt := .Values.qbt.enabled }}
@@ -35,7 +35,7 @@
 {{- $ersatztvDataStorage := include "flex.ersatztvDataStorage" . | quote }}
 {{- $jackettDataStorage := include "flex.jackettDataStorage" . | quote }}
 {{- $jellyfinDataStorage := include "flex.jellyfinDataStorage" . | quote }}
-{{- $jellyseerrDataStorage := include "flex.jellyseerrDataStorage" . | quote }}
+{{- $seerrDataStorage := include "flex.seerrDataStorage" . | quote }}
 {{- $lidarrDataStorage := include "flex.lidarrDataStorage" . | quote }}
 {{- $plexDataStorage := include "flex.plexDataStorage" . | quote }}
 {{- $qbtDataStorage := include "flex.qbtDataStorage" . | quote }}
@@ -106,12 +106,12 @@ spec:
       storage: {{ $jellyfinDataStorage }}
   storageClassName: {{ $dataStorageClassName }}
   {{- end }}
-  {{- if $jellyseerr }}
+  {{- if $seerr }}
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ include "flex.jellyseerrDataClaimName" . }}
+  name: {{ include "flex.seerrDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -119,7 +119,7 @@ spec:
     - {{ $dataAccessMode }}
   resources:
     requests:
-      storage: {{ $jellyseerrDataStorage }}
+      storage: {{ $seerrDataStorage }}
   storageClassName: {{ $dataStorageClassName }}
   {{- end }}
   {{- if $lidarr }}
