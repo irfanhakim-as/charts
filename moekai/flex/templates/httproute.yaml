@@ -1,7 +1,7 @@
 {{- $httpRoute := .Values.httpRoute.enabled }}
-{{- $gatewayName := .Values.httpRoute.gatewayName | default "envoy-gateway" | toString | quote }}
-{{- $gatewayNamespace := .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString | quote }}
-{{- $sectionName := .Values.httpRoute.sectionName | default "" | toString }}
+{{- $gatewayName := include "flex.httpRouteGatewayName" . | quote }}
+{{- $gatewayNamespace := include "flex.httpRouteGatewayNamespace" . | quote }}
+{{- $sectionName := include "flex.httpRouteSectionName" . }}
 {{- $defaultBackendTrafficPolicy := .Values.httpRoute.backendTrafficPolicy | default dict }}
 {{- $defaultSecurityPolicy := .Values.httpRoute.securityPolicy | default dict }}
 {{- $releaseName := .Release.Name | toString }}

@@ -11,19 +11,19 @@
 {{- $qbt := .Values.qbt.enabled }}
 {{- $radarr := .Values.radarr.enabled }}
 {{- $sonarr := .Values.sonarr.enabled }}
-{{- $uid := .Values.global.uid | default "1000" | toString | quote }}
-{{- $gid := .Values.global.gid | default "1000" | toString | quote }}
-{{- $timezone := .Values.global.timezone | default "Etc/UTC" | toString | quote }}
-{{- $fsLogHtml := .Values.flaresolverr.logHtml | default "false" | toString | quote }}
-{{- $fsLogLevel := .Values.flaresolverr.logLevel | default "info" | toString | quote }}
-{{- $jackettAutoUpdate := .Values.jackett.autoUpdate | default "true" | toString | quote }}
-{{- $jpwFrequency := .Values.jellyplexWatched.frequency | default "3600" | toString | quote }}
-{{- $jpwGenerateGUIDs := .Values.jellyplexWatched.generateGUIDs | default "True" | toString | quote }}
-{{- $jpwGenerateLocations := .Values.jellyplexWatched.generateLocations | default "True" | toString | quote }}
-{{- $jpwLogLevel := .Values.jellyplexWatched.logLevel | default "info" | toString | quote }}
-{{- $jpwSslBypass := .Values.jellyplexWatched.sslBypass | default "False" | toString | quote }}
-{{- $jpwSyncToPlex := .Values.jellyplexWatched.jellyfin.syncToPlex | default "True" | toString | quote }}
-{{- $jpwSyncToJellyfin := .Values.jellyplexWatched.plex.syncToJellyfin | default "True" | toString | quote }}
+{{- $uid := include "flex.globalUid" . | quote }}
+{{- $gid := include "flex.globalGid" . | quote }}
+{{- $timezone := include "flex.globalTimezone" . | quote }}
+{{- $fsLogHtml := include "flex.flaresolverrLogHtml" . | quote }}
+{{- $fsLogLevel := include "flex.flaresolverrLogLevel" . | quote }}
+{{- $jackettAutoUpdate := include "flex.jackettAutoUpdate" . | quote }}
+{{- $jpwFrequency := include "flex.jellyplexWatchedFrequency" . | quote }}
+{{- $jpwGenerateGUIDs := include "flex.jellyplexWatchedGenerateGUIDs" . | quote }}
+{{- $jpwGenerateLocations := include "flex.jellyplexWatchedGenerateLocations" . | quote }}
+{{- $jpwLogLevel := include "flex.jellyplexWatchedLogLevel" . | quote }}
+{{- $jpwSslBypass := include "flex.jellyplexWatchedSslBypass" . | quote }}
+{{- $jpwSyncToPlex := include "flex.jellyplexWatchedJellyfinSyncToPlex" . | quote }}
+{{- $jpwSyncToJellyfin := include "flex.jellyplexWatchedPlexSyncToJellyfin" . | quote }}
 {{- $jpwLibraries := .Values.jellyplexWatched.libraries }}
 {{- $jpwLibraryMap := dict -}}
 {{- range $jpwLibraries }}
@@ -38,7 +38,7 @@
     {{- $_ := set $jpwUserMap .source .target }}
   {{- end }}
 {{- end }}
-{{- $jellyseerrLogLevel := .Values.jellyseerr.logLevel | default "info" | toString | quote }}
+{{- $jellyseerrLogLevel := include "flex.jellyseerrLogLevel" . | quote }}
 {{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $jellyseerr $lidarr $overseerr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1

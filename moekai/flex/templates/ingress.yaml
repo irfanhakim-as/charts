@@ -1,5 +1,5 @@
 {{- $ingress := .Values.ingress.enabled }}
-{{- $clusterIssuer := .Values.ingress.clusterIssuer | default "letsencrypt-dns-prod" | toString | quote }}
+{{- $clusterIssuer := include "flex.ingressClusterIssuer" . | quote }}
 {{- $customAnnotations := .Values.ingress.customAnnotations }}
 {{- $releaseName := .Release.Name | toString }}
 {{- if $ingress }}
