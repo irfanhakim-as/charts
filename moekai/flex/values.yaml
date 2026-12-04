@@ -492,6 +492,30 @@ ersatztv:
   # Example:
   # enabled: true
   enabled: false
+  # Specifies whether Plex servers shared by other users should be available as media sources.
+  # Example:
+  # allowSharedPlexServers: "true"
+  allowSharedPlexServers: ""
+  # The base path that ErsatzTV is served from when behind a reverse proxy.
+  # Example:
+  # baseUrl: "/ersatztv"
+  baseUrl: ""
+  # Specifies whether Vulkan hardware acceleration should be disabled.
+  # Example:
+  # disableVulkan: "false"
+  disableVulkan: ""
+  # Specifies whether to collect statistics when scanning a Jellyfin library.
+  # Example:
+  # jellyfinEnableStats: "true"
+  jellyfinEnableStats: ""
+  # The number of items requested per page when scanning a Jellyfin library.
+  # Example:
+  # jellyfinPageSize: "100"
+  jellyfinPageSize: ""
+  # The maximum size in megabytes of a file that can be uploaded to ErsatzTV.
+  # Example:
+  # maximumUploadMb: "100"
+  maximumUploadMb: ""
   # The path where the data storage should be mounted on the ErsatzTV container.
   # Note: This setting takes precedence over the default data mount path.
   # Default: "/root/.local/share/ersatztv"
@@ -697,6 +721,47 @@ flaresolverr:
   # Example:
   # logLevel: "debug"
   logLevel: ""
+  # The number of seconds to wait for the web browser to reach an expected page state on each attempt.
+  # Example:
+  # browserWaitTimeout: "5"
+  browserWaitTimeout: ""
+  # The method used to solve captchas when one is encountered.
+  # Example:
+  # captchaSolver: "hcaptcha-solver"
+  captchaSolver: ""
+  # Specifies whether the web browser should skip loading images, CSS, and other media to save network bandwidth.
+  # Example:
+  # disableMedia: "true"
+  disableMedia: ""
+  # Specifies whether the web browser should run in headless mode.
+  # Example:
+  # headless: "false"
+  headless: ""
+  # The language used in the web browser.
+  # Example:
+  # lang: "en_GB"
+  lang: ""
+  # The path of the file to capture the FlareSolverr logs to.
+  # Example:
+  # logFile: "/config/flaresolverr.log"
+  logFile: ""
+  # The password used to authenticate with the proxy.
+  # Example:
+  # proxyPassword: "password"
+  proxyPassword: ""
+  # The URL of the proxy that the web browser should connect through.
+  # Note: Overwritten by the proxy of a request or session when used.
+  # Example:
+  # proxyUrl: "http://127.0.0.1:8080"
+  proxyUrl: ""
+  # The username used to authenticate with the proxy.
+  # Example:
+  # proxyUsername: "username"
+  proxyUsername: ""
+  # The URL requested on start to verify that the web browser is working.
+  # Example:
+  # testUrl: "https://www.example.com"
+  testUrl: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -1185,6 +1250,61 @@ jellyplexWatched:
   # Example:
   # sslBypass: "True"
   sslBypass: ""
+  # The libraries to exclude from synchronisation.
+  # Note: Accepts a comma separated list.
+  # Example:
+  # blacklistLibraries: "Movies,Shows"
+  blacklistLibraries: ""
+  # The library types to exclude from synchronisation.
+  # Note: Accepts a comma separated list.
+  # Example:
+  # blacklistLibraryTypes: "episode"
+  blacklistLibraryTypes: ""
+  # The users to exclude from synchronisation.
+  # Note: Accepts a comma separated list.
+  # Example:
+  # blacklistUsers: "user1,user2"
+  blacklistUsers: ""
+  # Specifies whether to simulate the synchronisation without making any changes.
+  # Default: "False"
+  # Example:
+  # dryRun: "True"
+  dryRun: ""
+  # The path of the file to write the logs to.
+  # Example:
+  # logFile: "/tmp/log.log"
+  logFile: ""
+  # The path of the file to write the synchronised items to.
+  # Example:
+  # markFile: "/tmp/mark.log"
+  markFile: ""
+  # The maximum number of threads used to process libraries and users.
+  # Example:
+  # maxThreads: "4"
+  maxThreads: ""
+  # The number of seconds to wait for a response from a server before timing out.
+  # Example:
+  # requestTimeout: "600"
+  requestTimeout: ""
+  # Specifies whether to run the synchronisation once and then exit instead of running periodically.
+  # Example:
+  # runOnce: "True"
+  runOnce: ""
+  # The libraries to synchronise exclusively.
+  # Note: Accepts a comma separated list.
+  # Example:
+  # whitelistLibraries: "Movies,Shows"
+  whitelistLibraries: ""
+  # The library types to synchronise exclusively.
+  # Note: Accepts a comma separated list.
+  # Example:
+  # whitelistLibraryTypes: "movie"
+  whitelistLibraryTypes: ""
+  # The users to synchronise exclusively.
+  # Note: Accepts a comma separated list.
+  # Example:
+  # whitelistUsers: "user1,user2"
+  whitelistUsers: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -1513,6 +1633,19 @@ plex:
   # Example:
   # claim: "claim-bW419gvogwjNfYCowOGa"
   claim: ""
+  # The additional address on which Plex advertises that it can be found.
+  # Example:
+  # advertiseIp: "http://192.168.0.5:32400/"
+  advertiseIp: ""
+  # The IP and netmask entries that are allowed to access Plex without authorisation.
+  # Note: Accepts a comma separated list.
+  # Example:
+  # allowedNetworks: "192.168.1.0/24,172.16.0.0/16"
+  allowedNetworks: ""
+  # Specifies whether Plex should take ownership of the contents of its config directory on start.
+  # Example:
+  # changeConfigDirOwnership: "false"
+  changeConfigDirOwnership: ""
   # The path where the data storage should be mounted on the Plex container.
   # Note: This setting takes precedence over the default data mount path if defined.
   # Example:

@@ -357,6 +357,30 @@ Bazarr configurations.
 {{/*
 ErsatzTV configurations.
 */}}
+{{- define "flex.ersatztvAllowSharedPlexServers" -}}
+{{- .Values.ersatztv.allowSharedPlexServers | toString }}
+{{- end }}
+
+{{- define "flex.ersatztvBaseUrl" -}}
+{{- .Values.ersatztv.baseUrl | toString }}
+{{- end }}
+
+{{- define "flex.ersatztvDisableVulkan" -}}
+{{- .Values.ersatztv.disableVulkan | toString }}
+{{- end }}
+
+{{- define "flex.ersatztvJellyfinEnableStats" -}}
+{{- .Values.ersatztv.jellyfinEnableStats | toString }}
+{{- end }}
+
+{{- define "flex.ersatztvJellyfinPageSize" -}}
+{{- .Values.ersatztv.jellyfinPageSize | toString }}
+{{- end }}
+
+{{- define "flex.ersatztvMaximumUploadMb" -}}
+{{- .Values.ersatztv.maximumUploadMb | toString }}
+{{- end }}
+
 {{- define "flex.ersatztvDataMountPath" -}}
 {{- .Values.ersatztv.dataMountPath | default "/root/.local/share/ersatztv" | toString }}
 {{- end }}
@@ -382,6 +406,46 @@ FlareSolverr configurations.
 
 {{- define "flex.flaresolverrLogLevel" -}}
 {{- .Values.flaresolverr.logLevel | default "info" | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrBrowserWaitTimeout" -}}
+{{- .Values.flaresolverr.browserWaitTimeout | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrCaptchaSolver" -}}
+{{- .Values.flaresolverr.captchaSolver | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrDisableMedia" -}}
+{{- .Values.flaresolverr.disableMedia | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrHeadless" -}}
+{{- .Values.flaresolverr.headless | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrLang" -}}
+{{- .Values.flaresolverr.lang | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrLogFile" -}}
+{{- .Values.flaresolverr.logFile | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrProxyPassword" -}}
+{{- .Values.flaresolverr.proxyPassword | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrProxyUrl" -}}
+{{- .Values.flaresolverr.proxyUrl | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrProxyUsername" -}}
+{{- .Values.flaresolverr.proxyUsername | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrTestUrl" -}}
+{{- .Values.flaresolverr.testUrl | toString }}
 {{- end }}
 
 {{- define "flex.flaresolverrExistingSecret" -}}
@@ -461,6 +525,54 @@ JellyPlex-Watched configurations.
 {{- .Values.jellyplexWatched.sslBypass | default "False" | toString }}
 {{- end }}
 
+{{- define "flex.jellyplexWatchedBlacklistLibraries" -}}
+{{- .Values.jellyplexWatched.blacklistLibraries | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedBlacklistLibraryTypes" -}}
+{{- .Values.jellyplexWatched.blacklistLibraryTypes | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedBlacklistUsers" -}}
+{{- .Values.jellyplexWatched.blacklistUsers | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedDryRun" -}}
+{{- .Values.jellyplexWatched.dryRun | default "False" | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedLogFile" -}}
+{{- .Values.jellyplexWatched.logFile | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedMarkFile" -}}
+{{- .Values.jellyplexWatched.markFile | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedMaxThreads" -}}
+{{- .Values.jellyplexWatched.maxThreads | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedRequestTimeout" -}}
+{{- .Values.jellyplexWatched.requestTimeout | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedRunOnce" -}}
+{{- .Values.jellyplexWatched.runOnce | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedWhitelistLibraries" -}}
+{{- .Values.jellyplexWatched.whitelistLibraries | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedWhitelistLibraryTypes" -}}
+{{- .Values.jellyplexWatched.whitelistLibraryTypes | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedWhitelistUsers" -}}
+{{- .Values.jellyplexWatched.whitelistUsers | toString }}
+{{- end }}
+
 {{- define "flex.jellyplexWatchedExistingSecret" -}}
 {{- .Values.jellyplexWatched.existingSecret | toString }}
 {{- end }}
@@ -503,6 +615,18 @@ Plex configurations.
 */}}
 {{- define "flex.plexClaim" -}}
 {{- .Values.plex.claim | toString }}
+{{- end }}
+
+{{- define "flex.plexAdvertiseIp" -}}
+{{- .Values.plex.advertiseIp | toString }}
+{{- end }}
+
+{{- define "flex.plexAllowedNetworks" -}}
+{{- .Values.plex.allowedNetworks | toString }}
+{{- end }}
+
+{{- define "flex.plexChangeConfigDirOwnership" -}}
+{{- .Values.plex.changeConfigDirOwnership | toString }}
 {{- end }}
 
 {{- define "flex.plexDataMountPath" -}}

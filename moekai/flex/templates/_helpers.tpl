@@ -72,6 +72,32 @@ Whether the qBittorrent ConfigMap has any data to render
 {{- end }}
 
 {{/*
+Whether the Plex ConfigMap has any data to render
+*/}}
+{{- define "flex.ersatztvConfigEnabled" -}}
+{{- $values := list
+  (include "flex.ersatztvAllowSharedPlexServers" .)
+  (include "flex.ersatztvBaseUrl" .)
+  (include "flex.ersatztvDisableVulkan" .)
+  (include "flex.ersatztvJellyfinEnableStats" .)
+  (include "flex.ersatztvJellyfinPageSize" .)
+  (include "flex.ersatztvMaximumUploadMb" .)
+-}}
+{{- and .Values.ersatztv.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
+Whether the FlareSolverr Secret has any data to render
+*/}}
+{{- define "flex.flaresolverrSecretEnabled" -}}
+{{- $values := list
+  (include "flex.flaresolverrProxyPassword" .)
+  (include "flex.flaresolverrProxyUsername" .)
+-}}
+{{- and .Values.flaresolverr.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
 Startup probe for a Flex container
 */}}
 {{- define "flex.startupProbe" -}}

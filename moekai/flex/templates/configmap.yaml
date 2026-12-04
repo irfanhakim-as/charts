@@ -55,6 +55,35 @@
 {{- $jellyfinPublishedServerUrl := include "flex.jellyfinPublishedServerUrl" . }}
 {{- $qbtTorrentingPort := include "flex.qbtTorrentingPort" . }}
 {{- $qbtWebuiPort := include "flex.qbtWebuiPort" . }}
+{{- $flaresolverrBrowserWaitTimeout := include "flex.flaresolverrBrowserWaitTimeout" . }}
+{{- $flaresolverrCaptchaSolver := include "flex.flaresolverrCaptchaSolver" . }}
+{{- $flaresolverrDisableMedia := include "flex.flaresolverrDisableMedia" . }}
+{{- $flaresolverrHeadless := include "flex.flaresolverrHeadless" . }}
+{{- $flaresolverrLang := include "flex.flaresolverrLang" . }}
+{{- $flaresolverrLogFile := include "flex.flaresolverrLogFile" . }}
+{{- $flaresolverrProxyUrl := include "flex.flaresolverrProxyUrl" . }}
+{{- $flaresolverrTestUrl := include "flex.flaresolverrTestUrl" . }}
+{{- $ersatztvAllowSharedPlexServers := include "flex.ersatztvAllowSharedPlexServers" . }}
+{{- $ersatztvBaseUrl := include "flex.ersatztvBaseUrl" . }}
+{{- $ersatztvDisableVulkan := include "flex.ersatztvDisableVulkan" . }}
+{{- $ersatztvJellyfinEnableStats := include "flex.ersatztvJellyfinEnableStats" . }}
+{{- $ersatztvJellyfinPageSize := include "flex.ersatztvJellyfinPageSize" . }}
+{{- $ersatztvMaximumUploadMb := include "flex.ersatztvMaximumUploadMb" . }}
+{{- $jellyplexWatchedBlacklistLibraries := include "flex.jellyplexWatchedBlacklistLibraries" . }}
+{{- $jellyplexWatchedBlacklistLibraryTypes := include "flex.jellyplexWatchedBlacklistLibraryTypes" . }}
+{{- $jellyplexWatchedBlacklistUsers := include "flex.jellyplexWatchedBlacklistUsers" . }}
+{{- $jellyplexWatchedDryRun := include "flex.jellyplexWatchedDryRun" . }}
+{{- $jellyplexWatchedLogFile := include "flex.jellyplexWatchedLogFile" . }}
+{{- $jellyplexWatchedMarkFile := include "flex.jellyplexWatchedMarkFile" . }}
+{{- $jellyplexWatchedMaxThreads := include "flex.jellyplexWatchedMaxThreads" . }}
+{{- $jellyplexWatchedRequestTimeout := include "flex.jellyplexWatchedRequestTimeout" . }}
+{{- $jellyplexWatchedRunOnce := include "flex.jellyplexWatchedRunOnce" . }}
+{{- $jellyplexWatchedWhitelistLibraries := include "flex.jellyplexWatchedWhitelistLibraries" . }}
+{{- $jellyplexWatchedWhitelistLibraryTypes := include "flex.jellyplexWatchedWhitelistLibraryTypes" . }}
+{{- $jellyplexWatchedWhitelistUsers := include "flex.jellyplexWatchedWhitelistUsers" . }}
+{{- $plexAdvertiseIp := include "flex.plexAdvertiseIp" . }}
+{{- $plexAllowedNetworks := include "flex.plexAllowedNetworks" . }}
+{{- $plexChangeConfigDirOwnership := include "flex.plexChangeConfigDirOwnership" . }}
 {{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $seerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
@@ -92,6 +121,30 @@ metadata:
 data:
   LOG_HTML: {{ $fsLogHtml }}
   LOG_LEVEL: {{ $fsLogLevel }}
+  {{- if $flaresolverrBrowserWaitTimeout }}
+  BROWSER_WAIT_TIMEOUT: {{ $flaresolverrBrowserWaitTimeout | quote }}
+  {{- end }}
+  {{- if $flaresolverrCaptchaSolver }}
+  CAPTCHA_SOLVER: {{ $flaresolverrCaptchaSolver | quote }}
+  {{- end }}
+  {{- if $flaresolverrDisableMedia }}
+  DISABLE_MEDIA: {{ $flaresolverrDisableMedia | quote }}
+  {{- end }}
+  {{- if $flaresolverrHeadless }}
+  HEADLESS: {{ $flaresolverrHeadless | quote }}
+  {{- end }}
+  {{- if $flaresolverrLang }}
+  LANG: {{ $flaresolverrLang | quote }}
+  {{- end }}
+  {{- if $flaresolverrLogFile }}
+  LOG_FILE: {{ $flaresolverrLogFile | quote }}
+  {{- end }}
+  {{- if $flaresolverrProxyUrl }}
+  PROXY_URL: {{ $flaresolverrProxyUrl | quote }}
+  {{- end }}
+  {{- if $flaresolverrTestUrl }}
+  TEST_URL: {{ $flaresolverrTestUrl | quote }}
+  {{- end }}
 {{- end }}
 {{- if $jackett }}
 ---
@@ -117,7 +170,7 @@ metadata:
     {{- include "flex.labels" . | nindent 4 }}
 data:
   DEBUG_LEVEL: {{ $jpwLogLevel }}
-  DRYRUN: "False"
+  DRYRUN: {{ $jellyplexWatchedDryRun | quote }}
   SLEEP_DURATION: {{ $jpwFrequency }}
   GENERATE_GUIDS: {{ $jpwGenerateGUIDs }}
   GENERATE_LOCATIONS: {{ $jpwGenerateLocations }}
@@ -131,6 +184,39 @@ data:
   {{- end }}
   {{- if $jpwUserMap }}
   USER_MAPPING: {{ $jpwUserMap | toJson | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedBlacklistLibraries }}
+  BLACKLIST_LIBRARY: {{ $jellyplexWatchedBlacklistLibraries | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedBlacklistLibraryTypes }}
+  BLACKLIST_LIBRARY_TYPE: {{ $jellyplexWatchedBlacklistLibraryTypes | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedBlacklistUsers }}
+  BLACKLIST_USERS: {{ $jellyplexWatchedBlacklistUsers | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedLogFile }}
+  LOG_FILE: {{ $jellyplexWatchedLogFile | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedMarkFile }}
+  MARK_FILE: {{ $jellyplexWatchedMarkFile | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedMaxThreads }}
+  MAX_THREADS: {{ $jellyplexWatchedMaxThreads | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedRequestTimeout }}
+  REQUEST_TIMEOUT: {{ $jellyplexWatchedRequestTimeout | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedRunOnce }}
+  RUN_ONLY_ONCE: {{ $jellyplexWatchedRunOnce | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedWhitelistLibraries }}
+  WHITELIST_LIBRARY: {{ $jellyplexWatchedWhitelistLibraries | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedWhitelistLibraryTypes }}
+  WHITELIST_LIBRARY_TYPE: {{ $jellyplexWatchedWhitelistLibraryTypes | quote }}
+  {{- end }}
+  {{- if $jellyplexWatchedWhitelistUsers }}
+  WHITELIST_USERS: {{ $jellyplexWatchedWhitelistUsers | quote }}
   {{- end }}
 {{- end }}
 {{- if $seerr }}
@@ -181,6 +267,15 @@ metadata:
 data:
   PLEX_UID: {{ $uid }}
   PLEX_GID: {{ $gid }}
+  {{- if $plexAdvertiseIp }}
+  ADVERTISE_IP: {{ $plexAdvertiseIp | quote }}
+  {{- end }}
+  {{- if $plexAllowedNetworks }}
+  ALLOWED_NETWORKS: {{ $plexAllowedNetworks | quote }}
+  {{- end }}
+  {{- if $plexChangeConfigDirOwnership }}
+  CHANGE_CONFIG_DIR_OWNERSHIP: {{ $plexChangeConfigDirOwnership | quote }}
+  {{- end }}
 {{- end }}
 {{- if $qbt }}
 ---
@@ -205,5 +300,33 @@ metadata:
 data:
   {{- if $jellyfinPublishedServerUrl }}
   JELLYFIN_PublishedServerUrl: {{ $jellyfinPublishedServerUrl | quote }}
+  {{- end }}
+{{- end }}
+{{- if and $ersatztv (or $ersatztvAllowSharedPlexServers $ersatztvBaseUrl $ersatztvDisableVulkan $ersatztvJellyfinEnableStats $ersatztvJellyfinPageSize $ersatztvMaximumUploadMb) }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-flex-ersatztv-cm
+  labels:
+    {{- include "flex.labels" . | nindent 4 }}
+data:
+  {{- if $ersatztvAllowSharedPlexServers }}
+  ETV_ALLOW_SHARED_PLEX_SERVERS: {{ $ersatztvAllowSharedPlexServers | quote }}
+  {{- end }}
+  {{- if $ersatztvBaseUrl }}
+  ETV_BASE_URL: {{ $ersatztvBaseUrl | quote }}
+  {{- end }}
+  {{- if $ersatztvDisableVulkan }}
+  ETV_DISABLE_VULKAN: {{ $ersatztvDisableVulkan | quote }}
+  {{- end }}
+  {{- if $ersatztvJellyfinEnableStats }}
+  ETV_JF_ENABLE_STATS: {{ $ersatztvJellyfinEnableStats | quote }}
+  {{- end }}
+  {{- if $ersatztvJellyfinPageSize }}
+  ETV_JF_PAGE_SIZE: {{ $ersatztvJellyfinPageSize | quote }}
+  {{- end }}
+  {{- if $ersatztvMaximumUploadMb }}
+  ETV_MAXIMUM_UPLOAD_MB: {{ $ersatztvMaximumUploadMb | quote }}
   {{- end }}
 {{- end }}

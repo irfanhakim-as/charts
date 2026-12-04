@@ -265,6 +265,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
+            {{- if eq (include "flex.ersatztvConfigEnabled" .) "true" }}
+            - configMapRef:
+                name: {{ .Release.Name }}-flex-ersatztv-cm
+            {{- end }}
             {{- with include "flex.ersatztvExistingSecret" . }}
             - secretRef:
                 name: {{ . | quote }}
@@ -321,6 +325,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-flaresolverr-cm
+            {{- if eq (include "flex.flaresolverrSecretEnabled" .) "true" }}
+            - secretRef:
+                name: {{ .Release.Name }}-flex-flaresolverr-secret
+            {{- end }}
             {{- with include "flex.flaresolverrExistingSecret" . }}
             - secretRef:
                 name: {{ . | quote }}
