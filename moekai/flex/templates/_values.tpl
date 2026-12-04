@@ -20,7 +20,7 @@ Security context applied at the pod level for Flex.
 */}}
 {{- define "flex.podSecurityContext" -}}
 {{- $default := dict -}}
-{{- if or .Values.bazarr.enabled .Values.ersatztv.enabled .Values.jackett.enabled .Values.jellyfin.enabled .Values.lidarr.enabled .Values.qbt.enabled .Values.radarr.enabled .Values.sonarr.enabled -}}
+{{- if or .Values.bazarr.enabled .Values.ersatztv.enabled .Values.jackett.enabled .Values.jellyfin.enabled .Values.lidarr.enabled .Values.qbt.enabled .Values.radarr.enabled .Values.seerr.enabled .Values.sonarr.enabled -}}
 {{- $_ := set $default "fsGroup" (include "flex.globalGid" . | int) -}}
 {{- end -}}
 {{- with merge (deepCopy .Values.podSecurityContext) $default -}}
@@ -550,6 +550,22 @@ Radarr configurations.
 {{/*
 Seerr configurations.
 */}}
+{{- define "flex.seerrApiKey" -}}
+{{- .Values.seerr.apiKey | toString }}
+{{- end }}
+
+{{- define "flex.seerrHost" -}}
+{{- .Values.seerr.host | toString }}
+{{- end }}
+
+{{- define "flex.seerrLogLevel" -}}
+{{- .Values.seerr.logLevel | default "info" | toString }}
+{{- end }}
+
+{{- define "flex.seerrPort" -}}
+{{- .Values.seerr.port | default "5550" | toString }}
+{{- end }}
+
 {{- define "flex.seerrDataMountPath" -}}
 {{- .Values.seerr.dataMountPath | default "/app/config" | toString }}
 {{- end }}
@@ -562,12 +578,51 @@ Seerr configurations.
 {{- .Values.seerr.dataClaimName | default (printf "%s-flex-seerr-data-pvc" .Release.Name) | toString }}
 {{- end }}
 
-{{- define "flex.seerrLogLevel" -}}
-{{- .Values.seerr.logLevel | default "info" | toString }}
-{{- end }}
-
 {{- define "flex.seerrExistingSecret" -}}
 {{- .Values.seerr.existingSecret | toString }}
+{{- end }}
+
+{{/*
+Seerr database configurations.
+*/}}
+{{- define "flex.seerrDbType" -}}
+{{- .Values.seerr.db.type | default "sqlite" | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbHost" -}}
+{{- .Values.seerr.db.host | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbPort" -}}
+{{- .Values.seerr.db.port | default "5432" | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbName" -}}
+{{- .Values.seerr.db.name | default "seerr" | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbUser" -}}
+{{- .Values.seerr.db.user | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbPassword" -}}
+{{- .Values.seerr.db.password | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbUseSsl" -}}
+{{- .Values.seerr.db.useSsl | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbPoolSize" -}}
+{{- .Values.seerr.db.poolSize | default "10" | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbConnectTimeout" -}}
+{{- .Values.seerr.db.connectTimeout | default "30000" | toString }}
+{{- end }}
+
+{{- define "flex.seerrDbLogQueries" -}}
+{{- .Values.seerr.db.logQueries | toString }}
 {{- end }}
 
 {{/*

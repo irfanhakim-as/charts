@@ -38,6 +38,18 @@
   {{- end }}
 {{- end }}
 {{- $seerrLogLevel := include "flex.seerrLogLevel" . | quote }}
+{{- $seerrPort := include "flex.seerrPort" . | quote }}
+{{- $seerrHost := include "flex.seerrHost" . }}
+{{- $seerrDataMountPath := include "flex.seerrDataMountPath" . }}
+{{- $seerrDbType := include "flex.seerrDbType" . }}
+{{- $seerrDbHost := include "flex.seerrDbHost" . }}
+{{- $seerrDbPort := include "flex.seerrDbPort" . }}
+{{- $seerrDbName := include "flex.seerrDbName" . }}
+{{- $seerrDbUser := include "flex.seerrDbUser" . }}
+{{- $seerrDbUseSsl := include "flex.seerrDbUseSsl" . }}
+{{- $seerrDbPoolSize := include "flex.seerrDbPoolSize" . }}
+{{- $seerrDbConnectTimeout := include "flex.seerrDbConnectTimeout" . }}
+{{- $seerrDbLogQueries := include "flex.seerrDbLogQueries" . }}
 {{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $seerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
@@ -120,7 +132,32 @@ metadata:
     {{- include "flex.labels" . | nindent 4 }}
 data:
   LOG_LEVEL: {{ $seerrLogLevel }}
-  PORT: "5550"
+  PORT: {{ $seerrPort }}
+  {{- if $seerrHost }}
+  HOST: {{ $seerrHost | quote }}
+  {{- end }}
+  {{- if ne $seerrDataMountPath "/app/config" }}
+  CONFIG_DIRECTORY: {{ $seerrDataMountPath | quote }}
+  {{- end }}
+  {{- if eq $seerrDbType "postgres" }}
+  DB_TYPE: "postgres"
+  {{- if $seerrDbHost }}
+  DB_HOST: {{ $seerrDbHost | quote }}
+  {{- end }}
+  DB_PORT: {{ $seerrDbPort | quote }}
+  DB_NAME: {{ $seerrDbName | quote }}
+  {{- if $seerrDbUser }}
+  DB_USER: {{ $seerrDbUser | quote }}
+  {{- end }}
+  {{- if $seerrDbUseSsl }}
+  DB_USE_SSL: {{ $seerrDbUseSsl | quote }}
+  {{- end }}
+  DB_POOL_SIZE: {{ $seerrDbPoolSize | quote }}
+  DB_CONNECT_TIMEOUT_MS: {{ $seerrDbConnectTimeout | quote }}
+  {{- end }}
+  {{- if $seerrDbLogQueries }}
+  DB_LOG_QUERIES: {{ $seerrDbLogQueries | quote }}
+  {{- end }}
 {{- end }}
 {{- if $plex }}
 ---

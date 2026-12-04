@@ -51,6 +51,17 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Whether the Seerr Secret has any data to render
+*/}}
+{{- define "flex.seerrSecretEnabled" -}}
+{{- $values := list
+  (include "flex.seerrApiKey" .)
+  (include "flex.seerrDbPassword" .)
+-}}
+{{- and .Values.seerr.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
 Startup probe for a Flex container
 */}}
 {{- define "flex.startupProbe" -}}

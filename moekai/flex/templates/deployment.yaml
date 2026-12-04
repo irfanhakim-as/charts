@@ -71,6 +71,7 @@
 {{- $seerr_repository := include "flex.imageSeerrRepository" . }}
 {{- $seerr_tag := include "flex.imageSeerrTag" . }}
 {{- $seerr_pullPolicy := include "flex.imageSeerrPullPolicy" . | quote }}
+{{- $seerrPort := include "flex.seerrPort" . }}
 {{- $lidarr_registry := include "flex.imageLidarrRegistry" . }}
 {{- $lidarr_repository := include "flex.imageLidarrRepository" . }}
 {{- $lidarr_tag := include "flex.imageLidarrTag" . }}
@@ -531,7 +532,7 @@ spec:
           imagePullPolicy: {{ $seerr_pullPolicy }}
           ports:
             - name: seerr
-              containerPort: 5550
+              containerPort: {{ int $seerrPort }}
               protocol: TCP
           resources:
             {{- toYaml $seerrResources | nindent 12 }}
@@ -553,6 +554,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-seerr-cm
+            {{- if eq (include "flex.seerrSecretEnabled" .) "true" }}
+            - secretRef:
+                name: {{ .Release.Name }}-flex-seerr-secret
+            {{- end }}
             {{- with include "flex.seerrExistingSecret" . }}
             - secretRef:
                 name: {{ . | quote }}
