@@ -1033,57 +1033,57 @@ spec:
           {{- if $bazarr }}
         - name: {{ .Release.Name }}-flex-bazarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-bazarr-data-pvc
+            claimName: {{ include "flex.bazarrDataClaimName" . }}
           {{- end }}
           {{- if $ersatztv }}
         - name: {{ .Release.Name }}-flex-ersatztv-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-ersatztv-data-pvc
+            claimName: {{ include "flex.ersatztvDataClaimName" . }}
           {{- end }}
           {{- if $jackett }}
         - name: {{ .Release.Name }}-flex-jackett-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-jackett-data-pvc
+            claimName: {{ include "flex.jackettDataClaimName" . }}
           {{- end }}
           {{- if $jellyfin }}
         - name: {{ .Release.Name }}-flex-jellyfin-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-jellyfin-data-pvc
+            claimName: {{ include "flex.jellyfinDataClaimName" . }}
           {{- end }}
           {{- if $jellyseerr }}
         - name: {{ .Release.Name }}-flex-jellyseerr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-jellyseerr-data-pvc
+            claimName: {{ include "flex.jellyseerrDataClaimName" . }}
           {{- end }}
           {{- if $lidarr }}
         - name: {{ .Release.Name }}-flex-lidarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-lidarr-data-pvc
+            claimName: {{ include "flex.lidarrDataClaimName" . }}
           {{- end }}
           {{- if $overseerr }}
         - name: {{ .Release.Name }}-flex-overseerr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-overseerr-data-pvc
+            claimName: {{ include "flex.overseerrDataClaimName" . }}
           {{- end }}
           {{- if $plex }}
         - name: {{ .Release.Name }}-flex-plex-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-plex-data-pvc
+            claimName: {{ include "flex.plexDataClaimName" . }}
           {{- end }}
           {{- if $qbt }}
         - name: {{ .Release.Name }}-flex-qbt-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-qbt-data-pvc
+            claimName: {{ include "flex.qbtDataClaimName" . }}
           {{- end }}
           {{- if $radarr }}
         - name: {{ .Release.Name }}-flex-radarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-radarr-data-pvc
+            claimName: {{ include "flex.radarrDataClaimName" . }}
           {{- end }}
           {{- if $sonarr }}
         - name: {{ .Release.Name }}-flex-sonarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-sonarr-data-pvc
+            claimName: {{ include "flex.sonarrDataClaimName" . }}
           {{- end }}
         {{- end }}
         {{- if and $downloadsPersistence (not $downloadsSmb) }}

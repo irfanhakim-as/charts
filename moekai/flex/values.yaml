@@ -319,6 +319,12 @@ bazarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Bazarr data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-bazarr-data-pvc"
+  # Example:
+  # dataClaimName: "bazarr-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -508,6 +514,12 @@ ersatztv:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the ErsatzTV data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-ersatztv-data-pvc"
+  # Example:
+  # dataClaimName: "ersatztv-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -772,6 +784,12 @@ jackett:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Jackett data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-jackett-data-pvc"
+  # Example:
+  # dataClaimName: "jackett-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -960,6 +978,12 @@ jellyfin:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Jellyfin data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-jellyfin-data-pvc"
+  # Example:
+  # dataClaimName: "jellyfin-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -1303,6 +1327,12 @@ jellyseerr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Jellyseerr data storage.
+  # Note: Changing this creates a new volume, keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-jellyseerr-data-pvc"
+  # Example:
+  # dataClaimName: "jellyseerr-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -1496,6 +1526,12 @@ lidarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Lidarr data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-lidarr-data-pvc"
+  # Example:
+  # dataClaimName: "lidarr-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -1684,6 +1720,12 @@ overseerr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Overseerr data storage.
+  # Note: Changing this creates a new volume, keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-overseerr-data-pvc"
+  # Example:
+  # dataClaimName: "overseerr-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -1877,6 +1919,12 @@ plex:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Plex data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-plex-data-pvc"
+  # Example:
+  # dataClaimName: "plex-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -2065,6 +2113,12 @@ qbt:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the qBittorrent data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-qbt-data-pvc"
+  # Example:
+  # dataClaimName: "qbt-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -2253,6 +2307,12 @@ radarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Radarr data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-radarr-data-pvc"
+  # Example:
+  # dataClaimName: "radarr-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
@@ -2441,6 +2501,12 @@ sonarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of the PersistentVolumeClaim used for the Sonarr data storage.
+  # Note: Changing this creates a new volume so keep the existing name to retain data.
+  # Default: "${.Release.Name}-flex-sonarr-data-pvc"
+  # Example:
+  # dataClaimName: "sonarr-data"
+  dataClaimName: ""
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:

@@ -49,7 +49,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-bazarr-data-pvc
+  name: {{ include "flex.bazarrDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -65,7 +65,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-ersatztv-data-pvc
+  name: {{ include "flex.ersatztvDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -81,7 +81,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-jackett-data-pvc
+  name: {{ include "flex.jackettDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -97,7 +97,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-jellyfin-data-pvc
+  name: {{ include "flex.jellyfinDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -113,7 +113,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-jellyseerr-data-pvc
+  name: {{ include "flex.jellyseerrDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -129,7 +129,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-lidarr-data-pvc
+  name: {{ include "flex.lidarrDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -145,7 +145,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-overseerr-data-pvc
+  name: {{ include "flex.overseerrDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -161,7 +161,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-plex-data-pvc
+  name: {{ include "flex.plexDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -177,7 +177,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-qbt-data-pvc
+  name: {{ include "flex.qbtDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -193,7 +193,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-radarr-data-pvc
+  name: {{ include "flex.radarrDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
@@ -209,7 +209,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: {{ .Release.Name }}-flex-sonarr-data-pvc
+  name: {{ include "flex.sonarrDataClaimName" . }}
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 spec:

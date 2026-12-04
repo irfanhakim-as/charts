@@ -361,6 +361,10 @@ Bazarr configurations.
 {{- .Values.bazarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.bazarrDataClaimName" -}}
+{{- .Values.bazarr.dataClaimName | default (printf "%s-flex-bazarr-data-pvc" .Release.Name) | toString }}
+{{- end }}
+
 {{- define "flex.bazarrExistingSecret" -}}
 {{- .Values.bazarr.existingSecret | toString }}
 {{- end }}
@@ -374,6 +378,10 @@ ErsatzTV configurations.
 
 {{- define "flex.ersatztvDataStorage" -}}
 {{- .Values.ersatztv.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.ersatztvDataClaimName" -}}
+{{- .Values.ersatztv.dataClaimName | default (printf "%s-flex-ersatztv-data-pvc" .Release.Name) | toString }}
 {{- end }}
 
 {{- define "flex.ersatztvExistingSecret" -}}
@@ -410,6 +418,10 @@ Jackett configurations.
 {{- .Values.jackett.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.jackettDataClaimName" -}}
+{{- .Values.jackett.dataClaimName | default (printf "%s-flex-jackett-data-pvc" .Release.Name) | toString }}
+{{- end }}
+
 {{- define "flex.jackettExistingSecret" -}}
 {{- .Values.jackett.existingSecret | toString }}
 {{- end }}
@@ -423,6 +435,10 @@ Jellyfin configurations.
 
 {{- define "flex.jellyfinDataStorage" -}}
 {{- .Values.jellyfin.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.jellyfinDataClaimName" -}}
+{{- .Values.jellyfin.dataClaimName | default (printf "%s-flex-jellyfin-data-pvc" .Release.Name) | toString }}
 {{- end }}
 
 {{- define "flex.jellyfinExistingSecret" -}}
@@ -481,6 +497,10 @@ Jellyseerr configurations.
 {{- .Values.jellyseerr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.jellyseerrDataClaimName" -}}
+{{- .Values.jellyseerr.dataClaimName | default (printf "%s-flex-jellyseerr-data-pvc" .Release.Name) | toString }}
+{{- end }}
+
 {{- define "flex.jellyseerrLogLevel" -}}
 {{- .Values.jellyseerr.logLevel | default "info" | toString }}
 {{- end }}
@@ -500,6 +520,10 @@ Lidarr configurations.
 {{- .Values.lidarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.lidarrDataClaimName" -}}
+{{- .Values.lidarr.dataClaimName | default (printf "%s-flex-lidarr-data-pvc" .Release.Name) | toString }}
+{{- end }}
+
 {{- define "flex.lidarrExistingSecret" -}}
 {{- .Values.lidarr.existingSecret | toString }}
 {{- end }}
@@ -513,6 +537,10 @@ Overseerr configurations.
 
 {{- define "flex.overseerrDataStorage" -}}
 {{- .Values.overseerr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.overseerrDataClaimName" -}}
+{{- .Values.overseerr.dataClaimName | default (printf "%s-flex-overseerr-data-pvc" .Release.Name) | toString }}
 {{- end }}
 
 {{- define "flex.overseerrExistingSecret" -}}
@@ -534,6 +562,10 @@ Plex configurations.
 {{- .Values.plex.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.plexDataClaimName" -}}
+{{- .Values.plex.dataClaimName | default (printf "%s-flex-plex-data-pvc" .Release.Name) | toString }}
+{{- end }}
+
 {{- define "flex.plexExistingSecret" -}}
 {{- .Values.plex.existingSecret | toString }}
 {{- end }}
@@ -547,6 +579,10 @@ qBittorrent configurations.
 
 {{- define "flex.qbtDataStorage" -}}
 {{- .Values.qbt.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.qbtDataClaimName" -}}
+{{- .Values.qbt.dataClaimName | default (printf "%s-flex-qbt-data-pvc" .Release.Name) | toString }}
 {{- end }}
 
 {{- define "flex.qbtExistingSecret" -}}
@@ -564,6 +600,10 @@ Radarr configurations.
 {{- .Values.radarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.radarrDataClaimName" -}}
+{{- .Values.radarr.dataClaimName | default (printf "%s-flex-radarr-data-pvc" .Release.Name) | toString }}
+{{- end }}
+
 {{- define "flex.radarrExistingSecret" -}}
 {{- .Values.radarr.existingSecret | toString }}
 {{- end }}
@@ -577,6 +617,10 @@ Sonarr configurations.
 
 {{- define "flex.sonarrDataStorage" -}}
 {{- .Values.sonarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.sonarrDataClaimName" -}}
+{{- .Values.sonarr.dataClaimName | default (printf "%s-flex-sonarr-data-pvc" .Release.Name) | toString }}
 {{- end }}
 
 {{- define "flex.sonarrExistingSecret" -}}
