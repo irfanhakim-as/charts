@@ -1308,7 +1308,7 @@ jellyplexWatched:
   # The name of an existing Secret to load sensitive environment variables from.
   # Note: Keys must be the exact environment variable names.
   # Example:
-  # existingSecret: "jellyplexwatched-secret"
+  # existingSecret: "jellyplex-watched-secret"
   existingSecret: ""
   # JellyPlex-Watched Jellyfin configurations.
   jellyfin:
