@@ -194,6 +194,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
+            {{- with include "flex.bazarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.bazarr.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -249,6 +253,10 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
+            {{- with include "flex.ersatztvExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.ersatztv.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -292,6 +300,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-flaresolverr-cm
+            {{- with include "flex.flaresolverrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.flaresolverr.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -330,6 +342,10 @@ spec:
                 name: {{ .Release.Name }}-flex-lsio-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-jackett-cm
+            {{- with include "flex.jackettExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.jackett.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -393,6 +409,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
+            {{- with include "flex.jellyfinExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.jellyfin.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -448,6 +468,10 @@ spec:
                 name: {{ .Release.Name }}-flex-jellyplex-watched-cm
             - secretRef:
                 name: {{ .Release.Name }}-flex-jellyplex-watched-secret
+            {{- with include "flex.jellyplexWatchedExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.jellyplexWatched.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -484,6 +508,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-jellyseerr-cm
+            {{- with include "flex.jellyseerrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.jellyseerr.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -527,6 +555,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
+            {{- with include "flex.lidarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.lidarr.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -591,6 +623,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
+            {{- with include "flex.overseerrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.overseerr.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -636,6 +672,10 @@ spec:
                 name: {{ .Release.Name }}-flex-plex-cm
             - secretRef:
                 name: {{ .Release.Name }}-flex-plex-secret
+            {{- with include "flex.plexExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.plex.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -701,6 +741,10 @@ spec:
                 name: {{ .Release.Name }}-flex-lsio-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-qbt-cm
+            {{- with include "flex.qbtExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.qbt.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -758,6 +802,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
+            {{- with include "flex.radarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.radarr.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}
@@ -822,6 +870,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
+            {{- with include "flex.sonarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
           {{- with .Values.sonarr.extraEnv }}
           env:
             {{- toYaml . | nindent 12 }}

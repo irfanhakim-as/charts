@@ -319,6 +319,11 @@ bazarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "bazarr-secret"
+  existingSecret: ""
   # Specifies whether the Bazarr service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -497,6 +502,11 @@ ersatztv:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "ersatztv-secret"
+  existingSecret: ""
   # Specifies whether the ErsatzTV service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -674,6 +684,11 @@ flaresolverr:
   # Example:
   # logLevel: "debug"
   logLevel: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "flaresolverr-secret"
+  existingSecret: ""
   # Optional custom configurations to be mounted as a file inside the FlareSolverr container.
   # Items: `.mountPath`, `.subPath`, `.config`
   # Example:
@@ -745,6 +760,11 @@ jackett:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "jackett-secret"
+  existingSecret: ""
   # Specifies whether the Jackett service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -922,6 +942,11 @@ jellyfin:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "jellyfin-secret"
+  existingSecret: ""
   # Specifies whether the Jellyfin service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -1114,6 +1139,11 @@ jellyplexWatched:
   # Example:
   # sslBypass: "True"
   sslBypass: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "jellyplexwatched-secret"
+  existingSecret: ""
   # JellyPlex-Watched Jellyfin configurations.
   jellyfin:
     # Specifies whether watch state from Jellyfin should be synchronised to Plex.
@@ -1249,6 +1279,11 @@ jellyseerr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "jellyseerr-secret"
+  existingSecret: ""
   # Specifies whether the Jellyseerr service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -1431,6 +1466,11 @@ lidarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "lidarr-secret"
+  existingSecret: ""
   # Specifies whether the Lidarr service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -1608,6 +1648,11 @@ overseerr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "overseerr-secret"
+  existingSecret: ""
   # Specifies whether the Overseerr service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -1790,6 +1835,11 @@ plex:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "plex-secret"
+  existingSecret: ""
   # Specifies whether the Plex service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -1967,6 +2017,11 @@ qbt:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "qbt-secret"
+  existingSecret: ""
   # Specifies whether the qBittorrent service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -2144,6 +2199,11 @@ radarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "radarr-secret"
+  existingSecret: ""
   # Specifies whether the Radarr service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:
@@ -2321,6 +2381,11 @@ sonarr:
   # Example:
   # dataStorage: "10Gi"
   dataStorage: ""
+  # The name of an existing Secret to load sensitive environment variables from.
+  # Note: Keys must be the exact environment variable names.
+  # Example:
+  # existingSecret: "sonarr-secret"
+  existingSecret: ""
   # Specifies whether the Sonarr service should be served publicly using an Ingress.
   # Note: Ingress must be enabled at the chart level for this setting to be applied.
   # Example:

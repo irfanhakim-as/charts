@@ -361,6 +361,10 @@ Bazarr configurations.
 {{- .Values.bazarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.bazarrExistingSecret" -}}
+{{- .Values.bazarr.existingSecret | toString }}
+{{- end }}
+
 {{/*
 ErsatzTV configurations.
 */}}
@@ -372,6 +376,10 @@ ErsatzTV configurations.
 {{- .Values.ersatztv.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.ersatztvExistingSecret" -}}
+{{- .Values.ersatztv.existingSecret | toString }}
+{{- end }}
+
 {{/*
 FlareSolverr configurations.
 */}}
@@ -381,6 +389,10 @@ FlareSolverr configurations.
 
 {{- define "flex.flaresolverrLogLevel" -}}
 {{- .Values.flaresolverr.logLevel | default "info" | toString }}
+{{- end }}
+
+{{- define "flex.flaresolverrExistingSecret" -}}
+{{- .Values.flaresolverr.existingSecret | toString }}
 {{- end }}
 
 {{/*
@@ -398,6 +410,10 @@ Jackett configurations.
 {{- .Values.jackett.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.jackettExistingSecret" -}}
+{{- .Values.jackett.existingSecret | toString }}
+{{- end }}
+
 {{/*
 Jellyfin configurations.
 */}}
@@ -407,6 +423,10 @@ Jellyfin configurations.
 
 {{- define "flex.jellyfinDataStorage" -}}
 {{- .Values.jellyfin.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.jellyfinExistingSecret" -}}
+{{- .Values.jellyfin.existingSecret | toString }}
 {{- end }}
 
 {{/*
@@ -430,6 +450,10 @@ JellyPlex-Watched configurations.
 
 {{- define "flex.jellyplexWatchedSslBypass" -}}
 {{- .Values.jellyplexWatched.sslBypass | default "False" | toString }}
+{{- end }}
+
+{{- define "flex.jellyplexWatchedExistingSecret" -}}
+{{- .Values.jellyplexWatched.existingSecret | toString }}
 {{- end }}
 
 {{/*
@@ -461,6 +485,10 @@ Jellyseerr configurations.
 {{- .Values.jellyseerr.logLevel | default "info" | toString }}
 {{- end }}
 
+{{- define "flex.jellyseerrExistingSecret" -}}
+{{- .Values.jellyseerr.existingSecret | toString }}
+{{- end }}
+
 {{/*
 Lidarr configurations.
 */}}
@@ -472,6 +500,10 @@ Lidarr configurations.
 {{- .Values.lidarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.lidarrExistingSecret" -}}
+{{- .Values.lidarr.existingSecret | toString }}
+{{- end }}
+
 {{/*
 Overseerr configurations.
 */}}
@@ -481,6 +513,10 @@ Overseerr configurations.
 
 {{- define "flex.overseerrDataStorage" -}}
 {{- .Values.overseerr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.overseerrExistingSecret" -}}
+{{- .Values.overseerr.existingSecret | toString }}
 {{- end }}
 
 {{/*
@@ -498,6 +534,10 @@ Plex configurations.
 {{- .Values.plex.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.plexExistingSecret" -}}
+{{- .Values.plex.existingSecret | toString }}
+{{- end }}
+
 {{/*
 qBittorrent configurations.
 */}}
@@ -507,6 +547,10 @@ qBittorrent configurations.
 
 {{- define "flex.qbtDataStorage" -}}
 {{- .Values.qbt.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.qbtExistingSecret" -}}
+{{- .Values.qbt.existingSecret | toString }}
 {{- end }}
 
 {{/*
@@ -520,6 +564,10 @@ Radarr configurations.
 {{- .Values.radarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
 {{- end }}
 
+{{- define "flex.radarrExistingSecret" -}}
+{{- .Values.radarr.existingSecret | toString }}
+{{- end }}
+
 {{/*
 Sonarr configurations.
 */}}
@@ -529,6 +577,10 @@ Sonarr configurations.
 
 {{- define "flex.sonarrDataStorage" -}}
 {{- .Values.sonarr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
+{{- end }}
+
+{{- define "flex.sonarrExistingSecret" -}}
+{{- .Values.sonarr.existingSecret | toString }}
 {{- end }}
 
 {{/*
