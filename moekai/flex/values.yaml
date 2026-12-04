@@ -180,16 +180,16 @@ image:
     # Default: "IfNotPresent"
     pullPolicy: ""
   # Seerr container image configurations.
-  # Source: https://github.com/fallenbagel/jellyseerr/pkgs/container/jellyseerr
+  # Source: https://github.com/seerr-team/seerr/pkgs/container/seerr
   seerr:
     # The registry where the Seerr container image is hosted.
     # Default: "ghcr.io"
     registry: ""
     # The name of the repository that contains the Seerr container image used.
-    # Default: "fallenbagel/jellyseerr"
+    # Default: "seerr-team/seerr"
     repository: ""
     # The tag that specifies the version of the Seerr container image used.
-    # Default: "2.7.3"
+    # Default: "v3.5.1"
     tag: ""
     # The policy that determines when Kubernetes should pull the Seerr container image.
     # Default: "IfNotPresent"
@@ -3447,7 +3447,7 @@ probes:
       # Example:
       # spec:
       #   httpGet:
-      #     path: /api/v1/status
+      #     path: /api/v1/settings/public
       #     port: seerr
       #   initialDelaySeconds: 5
       #   periodSeconds: 5
@@ -3466,7 +3466,7 @@ probes:
       # Example:
       # spec:
       #   httpGet:
-      #     path: /api/v1/status
+      #     path: /api/v1/settings/public
       #     port: seerr
       #   initialDelaySeconds: 10
       #   periodSeconds: 10
@@ -3485,7 +3485,7 @@ probes:
       # Example:
       # spec:
       #   httpGet:
-      #     path: /api/v1/status
+      #     path: /api/v1/settings/public
       #     port: seerr
       #   initialDelaySeconds: 10
       #   periodSeconds: 5

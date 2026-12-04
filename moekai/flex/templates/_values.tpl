@@ -227,11 +227,11 @@ Seerr container image configurations.
 {{- end }}
 
 {{- define "flex.imageSeerrRepository" -}}
-{{- .Values.image.seerr.repository | default "fallenbagel/jellyseerr" | toString }}
+{{- .Values.image.seerr.repository | default "seerr-team/seerr" | toString }}
 {{- end }}
 
 {{- define "flex.imageSeerrTag" -}}
-{{- .Values.image.seerr.tag | default "2.7.3" | toString }}
+{{- .Values.image.seerr.tag | default "v3.5.1" | toString }}
 {{- end }}
 
 {{- define "flex.imageSeerrPullPolicy" -}}

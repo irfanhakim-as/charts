@@ -542,10 +542,10 @@ spec:
           {{- with include "flex.startupProbe" (dict "context" . "name" "seerr") }}
           {{- . | nindent 10 }}
           {{- end }}
-          {{- with include "flex.livenessProbe" (dict "context" . "name" "seerr" "path" "/api/v1/status" "port" "seerr") }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "seerr" "path" "/api/v1/settings/public" "port" "seerr") }}
           {{- . | nindent 10 }}
           {{- end }}
-          {{- with include "flex.readinessProbe" (dict "context" . "name" "seerr" "path" "/api/v1/status" "port" "seerr") }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "seerr" "path" "/api/v1/settings/public" "port" "seerr") }}
           {{- . | nindent 10 }}
           {{- end }}
           envFrom:
