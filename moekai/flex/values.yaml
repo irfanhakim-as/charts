@@ -6,6 +6,12 @@
 # Default: "1"
 replicaCount: ""
 
+# Annotations to be applied to Flex pods.
+# Example:
+# podAnnotations:
+#   reloader.stakater.com/auto: "true"
+podAnnotations: {}
+
 # Container images used for Flex.
 image:
   # Bazarr container image configurations.
@@ -210,7 +216,7 @@ image:
 #   - name: "ghcr-token-secret"
 imagePullSecrets: []
 
-# Specify node labels that target nodes must have for pod scheduling.
+# The node labels a node must have for Flex pods to be scheduled onto it.
 # Example:
 # nodeSelector:
 #   kubernetes.io/hostname: "k8s-worker-1.example.com"

@@ -147,20 +147,17 @@ spec:
       {{- include "flex.selectorLabels" . | nindent 6 }}
   template:
     metadata:
-      {{- with .Values.podAnnotations }}
-      annotations:
-        {{- toYaml . | nindent 8 }}
+      {{- with include "flex.podAnnotations" . }}
+      {{- . | nindent 6 }}
       {{- end }}
       labels:
         {{- include "flex.selectorLabels" . | nindent 8 }}
     spec:
-      {{- with .Values.imagePullSecrets }}
-      imagePullSecrets:
-        {{- toYaml . | nindent 8 }}
+      {{- with include "flex.imagePullSecrets" . }}
+      {{- . | nindent 6 }}
       {{- end }}
-      {{- with .Values.nodeSelector }}
-      nodeSelector:
-        {{- toYaml . | nindent 8 }}
+      {{- with include "flex.nodeSelector" . }}
+      {{- . | nindent 6 }}
       {{- end }}
       containers:
         {{- if $bazarr }}

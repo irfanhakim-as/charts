@@ -6,6 +6,16 @@ The desired number of running replicas for Flex.
 {{- end }}
 
 {{/*
+Annotations to be applied to Flex pods.
+*/}}
+{{- define "flex.podAnnotations" -}}
+{{- with .Values.podAnnotations -}}
+annotations:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
 Bazarr container image configurations.
 */}}
 {{- define "flex.imageBazarrRegistry" -}}
@@ -250,6 +260,26 @@ Sonarr container image configurations.
 
 {{- define "flex.imageSonarrPullPolicy" -}}
 {{- .Values.image.sonarr.pullPolicy | default "IfNotPresent" | toString }}
+{{- end }}
+
+{{/*
+Credentials used to securely authenticate and authorise the pulling of container images from private registries.
+*/}}
+{{- define "flex.imagePullSecrets" -}}
+{{- with .Values.imagePullSecrets -}}
+imagePullSecrets:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
+The node labels a node must have for Flex pods to be scheduled onto it.
+*/}}
+{{- define "flex.nodeSelector" -}}
+{{- with .Values.nodeSelector -}}
+nodeSelector:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
 {{- end }}
 
 {{/*
