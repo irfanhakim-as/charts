@@ -335,7 +335,7 @@ bazarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Bazarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -347,6 +347,12 @@ bazarr:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -518,7 +524,7 @@ ersatztv:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the ErsatzTV server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -530,6 +536,12 @@ ersatztv:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -776,7 +788,7 @@ jackett:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Jackett server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -788,6 +800,12 @@ jackett:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -958,7 +976,7 @@ jellyfin:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Jellyfin server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -970,6 +988,12 @@ jellyfin:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -1295,7 +1319,7 @@ jellyseerr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Jellyseerr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1307,6 +1331,12 @@ jellyseerr:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -1482,7 +1512,7 @@ lidarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Lidarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1494,6 +1524,12 @@ lidarr:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -1664,7 +1700,7 @@ overseerr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Overseerr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1676,6 +1712,12 @@ overseerr:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -1851,7 +1893,7 @@ plex:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Plex server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -1863,6 +1905,12 @@ plex:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -2033,7 +2081,7 @@ qbt:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the qBittorrent server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -2045,6 +2093,12 @@ qbt:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -2215,7 +2269,7 @@ radarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Radarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -2227,6 +2281,12 @@ radarr:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -2397,7 +2457,7 @@ sonarr:
   # httpRoute: true
   httpRoute: false
   # The list of ingress domain configurations for the Sonarr server.
-  # Items: `.name`, `.tls`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
+  # Items: `.name`, `.tls`, `.tlsSecretName`, `.customAnnotations`, `.backendTrafficPolicy`, `.securityPolicy`, `.extraHostnames`, `.extraRules`, `.extraRoutes`
   # Example:
   # domains:
   #   # The ingress domain name that hosts the service.
@@ -2409,6 +2469,12 @@ sonarr:
   #   # Example:
   #   # tls: false
   #     tls: true
+  #   # The name of the Secret that stores the TLS certificate of this domain.
+  #   # Note: Dots in the domain name are replaced with hyphens in the default name.
+  #   # Default: "${.Release.Name}-${.name}-flex-tls-cert"
+  #   # Example:
+  #   # tlsSecretName: "service-tls"
+  #     tlsSecretName: ""
   #   # Additional configuration annotations applied to the Ingress resource of this domain.
   #   # Items: `.prefix`, `.name`, `.value`
   #   # Example:
@@ -2553,6 +2619,11 @@ ingress:
   # Example:
   # enabled: true
   enabled: false
+  # The class of the ingress controller that handles all Ingress resources.
+  # Default: "nginx"
+  # Example:
+  # className: "traefik"
+  className: ""
   # The name of the cluster issuer for all Ingress resources.
   # Default: "letsencrypt-dns-prod"
   # Example:

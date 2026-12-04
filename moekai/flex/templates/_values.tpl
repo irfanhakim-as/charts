@@ -586,6 +586,10 @@ Sonarr configurations.
 {{/*
 Ingress configurations.
 */}}
+{{- define "flex.ingressClassName" -}}
+{{- .Values.ingress.className | default "nginx" | toString }}
+{{- end }}
+
 {{- define "flex.ingressClusterIssuer" -}}
 {{- .Values.ingress.clusterIssuer | default "letsencrypt-dns-prod" | toString }}
 {{- end }}
