@@ -237,7 +237,7 @@ serviceAccount:
 # The node labels a node must have for Flex pods to be scheduled onto it.
 # Example:
 # nodeSelector:
-#   kubernetes.io/hostname: "k8s-worker-1.example.com"
+#   kubernetes.io/arch: "amd64"
 nodeSelector: {}
 
 # The tolerations that allow Flex pods to be scheduled onto tainted nodes.
