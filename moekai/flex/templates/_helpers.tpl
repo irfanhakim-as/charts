@@ -62,6 +62,16 @@ Whether the Seerr Secret has any data to render
 {{- end }}
 
 {{/*
+Whether the qBittorrent ConfigMap has any data to render
+*/}}
+{{- define "flex.jellyfinConfigEnabled" -}}
+{{- $values := list
+  (include "flex.jellyfinPublishedServerUrl" .)
+-}}
+{{- and .Values.jellyfin.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
 Startup probe for a Flex container
 */}}
 {{- define "flex.startupProbe" -}}

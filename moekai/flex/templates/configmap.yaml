@@ -12,6 +12,7 @@
 {{- $sonarr := .Values.sonarr.enabled }}
 {{- $uid := include "flex.globalUid" . | quote }}
 {{- $gid := include "flex.globalGid" . | quote }}
+{{- $umask := include "flex.globalUmask" . }}
 {{- $timezone := include "flex.globalTimezone" . | quote }}
 {{- $fsLogHtml := include "flex.flaresolverrLogHtml" . | quote }}
 {{- $fsLogLevel := include "flex.flaresolverrLogLevel" . | quote }}
@@ -50,6 +51,10 @@
 {{- $seerrDbPoolSize := include "flex.seerrDbPoolSize" . }}
 {{- $seerrDbConnectTimeout := include "flex.seerrDbConnectTimeout" . }}
 {{- $seerrDbLogQueries := include "flex.seerrDbLogQueries" . }}
+{{- $jackettRunOpts := include "flex.jackettRunOpts" . }}
+{{- $jellyfinPublishedServerUrl := include "flex.jellyfinPublishedServerUrl" . }}
+{{- $qbtTorrentingPort := include "flex.qbtTorrentingPort" . }}
+{{- $qbtWebuiPort := include "flex.qbtWebuiPort" . }}
 {{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $seerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
@@ -72,6 +77,9 @@ metadata:
 data:
   PUID: {{ $uid }}
   PGID: {{ $gid }}
+  {{- if $umask }}
+  UMASK: {{ $umask | quote }}
+  {{- end }}
 {{- end }}
 {{- if $flaresolverr }}
 ---
@@ -95,6 +103,9 @@ metadata:
     {{- include "flex.labels" . | nindent 4 }}
 data:
   AUTO_UPDATE: {{ $jackettAutoUpdate }}
+  {{- if $jackettRunOpts }}
+  RUN_OPTS: {{ $jackettRunOpts | quote }}
+  {{- end }}
 {{- end }}
 {{- if $jellyplexWatched }}
 ---
@@ -180,6 +191,19 @@ metadata:
   labels:
     {{- include "flex.labels" . | nindent 4 }}
 data:
-  TORRENTING_PORT: "6881"
-  WEBUI_PORT: "8080"
+  TORRENTING_PORT: {{ $qbtTorrentingPort | quote }}
+  WEBUI_PORT: {{ $qbtWebuiPort | quote }}
+{{- end }}
+{{- if and $jellyfin $jellyfinPublishedServerUrl }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-flex-jellyfin-cm
+  labels:
+    {{- include "flex.labels" . | nindent 4 }}
+data:
+  {{- if $jellyfinPublishedServerUrl }}
+  JELLYFIN_PublishedServerUrl: {{ $jellyfinPublishedServerUrl | quote }}
+  {{- end }}
 {{- end }}

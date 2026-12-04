@@ -287,6 +287,10 @@ global:
   # Example:
   # timezone: "Asia/Kuala_Lumpur"
   timezone: ""
+  # The umask applied to files created by the LinuxServer.io containers.
+  # Example:
+  # umask: "022"
+  umask: ""
 
 # Bazarr configurations.
 bazarr:
@@ -759,6 +763,10 @@ jackett:
   # Example:
   # autoUpdate: "false"
   autoUpdate: ""
+  # The additional arguments to be passed to Jackett.
+  # Example:
+  # runOpts: "--NoUpdates"
+  runOpts: ""
   # The path where the data storage should be mounted on the Jackett container.
   # Note: This setting takes precedence over the default data mount path if defined.
   # Example:
@@ -953,6 +961,11 @@ jellyfin:
   # Example:
   # enabled: true
   enabled: false
+  # The address Jellyfin should respond with to clients that auto-discover it on the local network.
+  # Note: Must include the "http://" or "https://" scheme.
+  # Example:
+  # publishedServerUrl: "http://192.168.0.5"
+  publishedServerUrl: ""
   # The path where the data storage should be mounted on the Jellyfin container.
   # Note: This setting takes precedence over the default data mount path if defined.
   # Example:
@@ -1694,6 +1707,16 @@ qbt:
   # Example:
   # enabled: true
   enabled: false
+  # The port on which qBittorrent should listen for torrent connections.
+  # Default: "6881"
+  # Example:
+  # torrentingPort: "6887"
+  torrentingPort: ""
+  # The port on which the qBittorrent web UI should listen for connections.
+  # Default: "8080"
+  # Example:
+  # webuiPort: "8123"
+  webuiPort: ""
   # The path where the data storage should be mounted on the qBittorrent container.
   # Note: This setting takes precedence over the default data mount path if defined.
   # Example:

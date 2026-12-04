@@ -331,6 +331,10 @@ Global configurations.
 {{- .Values.global.timezone | default "Etc/UTC" | toString }}
 {{- end }}
 
+{{- define "flex.globalUmask" -}}
+{{- .Values.global.umask | toString }}
+{{- end }}
+
 {{/*
 Bazarr configurations.
 */}}
@@ -391,6 +395,10 @@ Jackett configurations.
 {{- .Values.jackett.autoUpdate | default "true" | toString }}
 {{- end }}
 
+{{- define "flex.jackettRunOpts" -}}
+{{- .Values.jackett.runOpts | toString }}
+{{- end }}
+
 {{- define "flex.jackettDataMountPath" -}}
 {{- .Values.jackett.dataMountPath | default (include "flex.storageDataMountPath" .) | toString }}
 {{- end }}
@@ -410,6 +418,10 @@ Jackett configurations.
 {{/*
 Jellyfin configurations.
 */}}
+{{- define "flex.jellyfinPublishedServerUrl" -}}
+{{- .Values.jellyfin.publishedServerUrl | toString }}
+{{- end }}
+
 {{- define "flex.jellyfinDataMountPath" -}}
 {{- .Values.jellyfin.dataMountPath | default (include "flex.storageDataMountPath" .) | toString }}
 {{- end }}
@@ -512,6 +524,14 @@ Plex configurations.
 {{/*
 qBittorrent configurations.
 */}}
+{{- define "flex.qbtTorrentingPort" -}}
+{{- .Values.qbt.torrentingPort | default "6881" | toString }}
+{{- end }}
+
+{{- define "flex.qbtWebuiPort" -}}
+{{- .Values.qbt.webuiPort | default "8080" | toString }}
+{{- end }}
+
 {{- define "flex.qbtDataMountPath" -}}
 {{- .Values.qbt.dataMountPath | default (include "flex.storageDataMountPath" .) | toString }}
 {{- end }}
@@ -778,7 +798,7 @@ qBittorrent service port configurations.
 {{- end }}
 
 {{- define "flex.serviceQbtTorrentPort" -}}
-{{- .Values.service.qbt.torrent.port | default "6881" | toString }}
+{{- .Values.service.qbt.torrent.port | default (include "flex.qbtTorrentingPort" .) | toString }}
 {{- end }}
 
 {{- define "flex.serviceQbtWebNodePort" -}}
@@ -786,7 +806,7 @@ qBittorrent service port configurations.
 {{- end }}
 
 {{- define "flex.serviceQbtWebPort" -}}
-{{- .Values.service.qbt.web.port | default "8080" | toString }}
+{{- .Values.service.qbt.web.port | default (include "flex.qbtWebuiPort" .) | toString }}
 {{- end }}
 
 {{/*

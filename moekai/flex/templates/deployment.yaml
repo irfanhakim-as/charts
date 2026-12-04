@@ -71,6 +71,8 @@
 {{- $seerr_repository := include "flex.imageSeerrRepository" . }}
 {{- $seerr_tag := include "flex.imageSeerrTag" . }}
 {{- $seerr_pullPolicy := include "flex.imageSeerrPullPolicy" . | quote }}
+{{- $qbtTorrentingPort := include "flex.qbtTorrentingPort" . }}
+{{- $qbtWebuiPort := include "flex.qbtWebuiPort" . }}
 {{- $seerrPort := include "flex.seerrPort" . }}
 {{- $lidarr_registry := include "flex.imageLidarrRegistry" . }}
 {{- $lidarr_repository := include "flex.imageLidarrRepository" . }}
@@ -446,6 +448,10 @@ spec:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
+            {{- if eq (include "flex.jellyfinConfigEnabled" .) "true" }}
+            - configMapRef:
+                name: {{ .Release.Name }}-flex-jellyfin-cm
+            {{- end }}
             {{- with include "flex.jellyfinExistingSecret" . }}
             - secretRef:
                 name: {{ . | quote }}
@@ -741,13 +747,13 @@ spec:
           imagePullPolicy: {{ $qbt_pullPolicy }}
           ports:
             - name: qbt
-              containerPort: 6881
+              containerPort: {{ int $qbtTorrentingPort }}
               protocol: TCP
             - name: qbt-udp
-              containerPort: 6881
+              containerPort: {{ int $qbtTorrentingPort }}
               protocol: UDP
             - name: qbt-web
-              containerPort: 8080
+              containerPort: {{ int $qbtWebuiPort }}
               protocol: TCP
           resources:
             {{- toYaml $qbtResources | nindent 12 }}
