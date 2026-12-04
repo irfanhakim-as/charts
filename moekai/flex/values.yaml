@@ -6,11 +6,26 @@
 # Default: "1"
 replicaCount: ""
 
+# The update strategy used to replace existing pods with new ones.
+# Note: Set "type" to "Recreate" if data storage is enabled and mounted as "ReadWriteOnce".
+# Example:
+# updateStrategy:
+#   type: "Recreate"
+updateStrategy: {}
+
 # Annotations to be applied to Flex pods.
 # Example:
 # podAnnotations:
 #   reloader.stakater.com/auto: "true"
 podAnnotations: {}
+
+# Security context applied at the pod level for Flex.
+# Note: Defaults fsGroup to the global GID for storage volumes to be writable when a LinuxServer.io container is enabled.
+# Default: {"fsGroup": "${.Values.global.gid}"}
+# Example:
+# podSecurityContext:
+#   fsGroup: 1000
+podSecurityContext: {}
 
 # Container images used for Flex.
 image:
@@ -216,11 +231,51 @@ image:
 #   - name: "ghcr-token-secret"
 imagePullSecrets: []
 
+# Service account configurations for Flex pods.
+serviceAccount:
+  # Specifies whether a service account should be created for Flex.
+  # Example:
+  # create: true
+  create: false
+  # The name of the service account used by Flex pods.
+  # Note: Required to use an existing service account when "create" is false.
+  # Default: "${.Release.Name}-flex"
+  # Example:
+  # name: "flex"
+  name: ""
+  # Annotations to be applied to the created service account.
+  # Example:
+  # annotations:
+  #   eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/flex"
+  annotations: {}
+
 # The node labels a node must have for Flex pods to be scheduled onto it.
 # Example:
 # nodeSelector:
 #   kubernetes.io/hostname: "k8s-worker-1.example.com"
 nodeSelector: {}
+
+# The tolerations that allow Flex pods to be scheduled onto tainted nodes.
+# Example:
+# tolerations:
+#   - key: "dedicated"
+#     operator: "Equal"
+#     value: "media"
+#     effect: "NoSchedule"
+tolerations: []
+
+# The scheduling constraints applied to Flex pods.
+# Example:
+# affinity:
+#   nodeAffinity:
+#     requiredDuringSchedulingIgnoredDuringExecution:
+#       nodeSelectorTerms:
+#         - matchExpressions:
+#             - key: "kubernetes.io/arch"
+#               operator: "In"
+#               values:
+#                 - "amd64"
+affinity: {}
 
 # Additional volumes to be added to Flex pods.
 # Example:
@@ -397,6 +452,14 @@ bazarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Bazarr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Bazarr container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -567,6 +630,14 @@ ersatztv:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the ErsatzTV container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the ErsatzTV container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -625,6 +696,14 @@ flaresolverr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the FlareSolverr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the FlareSolverr container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -799,6 +878,14 @@ jackett:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Jackett container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Jackett container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -968,6 +1055,14 @@ jellyfin:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Jellyfin container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Jellyfin container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -1109,6 +1204,14 @@ jellyplexWatched:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the JellyPlex-Watched container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the JellyPlex-Watched container.
   # Note: Takes precedence over variables set through the ConfigMap and Secret.
   # Example:
@@ -1284,6 +1387,14 @@ jellyseerr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Jellyseerr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Jellyseerr container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -1453,6 +1564,14 @@ lidarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Lidarr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Lidarr container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -1622,6 +1741,14 @@ overseerr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Overseerr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Overseerr container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -1796,6 +1923,14 @@ plex:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Plex container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Plex container.
   # Note: Takes precedence over variables set through the ConfigMap and Secret.
   # Example:
@@ -1965,6 +2100,14 @@ qbt:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the qBittorrent container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the qBittorrent container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -2134,6 +2277,14 @@ radarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Radarr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Radarr container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:
@@ -2303,6 +2454,14 @@ sonarr:
   #   #   </Config>
   #     config: ""
   customConfigs: []
+  # Security context applied at the Sonarr container level.
+  # Note: Setting a fixed user here requires fsGroup to be set in "podSecurityContext".
+  # Example:
+  # containerSecurityContext:
+  #   runAsUser: 1000
+  #   runAsGroup: 1000
+  #   runAsNonRoot: true
+  containerSecurityContext: {}
   # Additional environment variables to be set on the Sonarr container.
   # Note: Takes precedence over variables set through the ConfigMap.
   # Example:

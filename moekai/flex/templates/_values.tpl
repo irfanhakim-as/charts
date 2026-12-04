@@ -16,6 +16,20 @@ annotations:
 {{- end }}
 
 {{/*
+Security context applied at the pod level for Flex.
+*/}}
+{{- define "flex.podSecurityContext" -}}
+{{- $default := dict -}}
+{{- if or .Values.bazarr.enabled .Values.ersatztv.enabled .Values.jackett.enabled .Values.jellyfin.enabled .Values.lidarr.enabled .Values.overseerr.enabled .Values.qbt.enabled .Values.radarr.enabled .Values.sonarr.enabled -}}
+{{- $_ := set $default "fsGroup" (include "flex.globalGid" . | int) -}}
+{{- end -}}
+{{- with merge (deepCopy .Values.podSecurityContext) $default -}}
+securityContext:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
 Bazarr container image configurations.
 */}}
 {{- define "flex.imageBazarrRegistry" -}}
@@ -273,11 +287,50 @@ imagePullSecrets:
 {{- end }}
 
 {{/*
+Service account configurations for Flex pods.
+*/}}
+{{- define "flex.serviceAccountCreate" -}}
+{{- .Values.serviceAccount.create }}
+{{- end }}
+
+{{- define "flex.serviceAccountName" -}}
+{{- $default := ternary (printf "%s-flex" .Release.Name) "default" .Values.serviceAccount.create }}
+{{- .Values.serviceAccount.name | default $default | toString }}
+{{- end }}
+
+{{- define "flex.serviceAccountAnnotations" -}}
+{{- with .Values.serviceAccount.annotations -}}
+annotations:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
 The node labels a node must have for Flex pods to be scheduled onto it.
 */}}
 {{- define "flex.nodeSelector" -}}
 {{- with .Values.nodeSelector -}}
 nodeSelector:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
+The tolerations that allow Flex pods to be scheduled onto tainted nodes.
+*/}}
+{{- define "flex.tolerations" -}}
+{{- with .Values.tolerations -}}
+tolerations:
+  {{- toYaml . | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
+The scheduling constraints applied to Flex pods.
+*/}}
+{{- define "flex.affinity" -}}
+{{- with .Values.affinity -}}
+affinity:
   {{- toYaml . | nindent 2 }}
 {{- end }}
 {{- end }}

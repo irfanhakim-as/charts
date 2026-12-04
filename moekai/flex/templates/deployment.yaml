@@ -131,7 +131,6 @@
 {{- $downloadsSubPath := include "flex.storageDownloadsSubPath" . }}
 {{- $globalSubPath := include "flex.storageGlobalSubPath" . }}
 {{- $mediaSubPath := include "flex.storageMediaSubPath" . }}
-{{- $gid := include "flex.globalGid" . | int }}
 {{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $jellyseerr $lidarr $overseerr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: apps/v1
@@ -142,6 +141,10 @@ metadata:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
   replicas: {{ int $replica_count }}
+  {{- with .Values.updateStrategy }}
+  strategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "flex.selectorLabels" . | nindent 6 }}
@@ -153,10 +156,22 @@ spec:
       labels:
         {{- include "flex.selectorLabels" . | nindent 8 }}
     spec:
+      {{- if or (eq (include "flex.serviceAccountCreate" .) "true") .Values.serviceAccount.name }}
+      serviceAccountName: {{ include "flex.serviceAccountName" . }}
+      {{- end }}
       {{- with include "flex.imagePullSecrets" . }}
       {{- . | nindent 6 }}
       {{- end }}
+      {{- with include "flex.podSecurityContext" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
       {{- with include "flex.nodeSelector" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "flex.tolerations" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "flex.affinity" . }}
       {{- . | nindent 6 }}
       {{- end }}
       containers:
@@ -170,6 +185,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $bazarrResources | nindent 12 }}
+          {{- with .Values.bazarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -223,6 +242,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $ersatztvResources | nindent 12 }}
+          {{- with .Values.ersatztv.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -260,6 +283,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $flaresolverrResources | nindent 12 }}
+          {{- with .Values.flaresolverr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -292,6 +319,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $jackettResources | nindent 12 }}
+          {{- with .Values.jackett.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -353,6 +384,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $jellyfinResources | nindent 12 }}
+          {{- with .Values.jellyfin.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -402,6 +437,10 @@ spec:
           imagePullPolicy: {{ $jpw_pullPolicy }}
           resources:
             {{- toYaml $jpwResources | nindent 12 }}
+          {{- with .Values.jellyplexWatched.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -436,6 +475,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $jellyseerrResources | nindent 12 }}
+          {{- with .Values.jellyseerr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -475,6 +518,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $lidarrResources | nindent 12 }}
+          {{- with .Values.lidarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -535,6 +582,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $overseerrResources | nindent 12 }}
+          {{- with .Values.overseerr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -574,6 +625,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $plexResources | nindent 12 }}
+          {{- with .Values.plex.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -635,6 +690,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $qbtResources | nindent 12 }}
+          {{- with .Values.qbt.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -690,6 +749,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $radarrResources | nindent 12 }}
+          {{- with .Values.radarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -750,6 +813,10 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $sonarrResources | nindent 12 }}
+          {{- with .Values.sonarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -887,9 +954,5 @@ spec:
         {{- with .Values.extraVolumes }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
-      {{- end }}
-      {{- if or $bazarr $ersatztv $jackett $jellyfin $lidarr $overseerr $qbt $radarr $sonarr }}
-      securityContext:
-        fsGroup: {{ $gid }}
       {{- end }}
 {{- end }}

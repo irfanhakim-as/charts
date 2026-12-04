@@ -51,17 +51,6 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
-Create the name of the service account to use
-*/}}
-{{- define "flex.serviceAccountName" -}}
-{{- if .Values.serviceAccount.create }}
-{{- default (include "flex.fullname" .) .Values.serviceAccount.name }}
-{{- else }}
-{{- default "default" .Values.serviceAccount.name }}
-{{- end }}
-{{- end }}
-
-{{/*
 HTTPRoute rule routed to the service unless it has its own backend or redirects the request
 */}}
 {{- define "flex.httpRouteRule" -}}
