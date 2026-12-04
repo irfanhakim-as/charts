@@ -5,7 +5,6 @@
 {{- $jellyfin := .Values.jellyfin.enabled }}
 {{- $jellyseerr := .Values.jellyseerr.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
-{{- $overseerr := .Values.overseerr.enabled }}
 {{- $plex := .Values.plex.enabled }}
 {{- $qbt := .Values.qbt.enabled }}
 {{- $radarr := .Values.radarr.enabled }}
@@ -38,9 +37,6 @@
 {{- $lidarrPort := include "flex.serviceLidarrPort" . }}
 {{- $lidarrNodePort := include "flex.serviceLidarrNodePort" . }}
 {{- $lidarrNodePort = ternary $lidarrNodePort "" (and (eq $type "NodePort") (ne $lidarrNodePort "")) }}
-{{- $overseerrPort := include "flex.serviceOverseerrPort" . }}
-{{- $overseerrNodePort := include "flex.serviceOverseerrNodePort" . }}
-{{- $overseerrNodePort = ternary $overseerrNodePort "" (and (eq $type "NodePort") (ne $overseerrNodePort "")) }}
 {{- $plexPort := include "flex.servicePlexPort" . }}
 {{- $plexNodePort := include "flex.servicePlexNodePort" . }}
 {{- $plexNodePort = ternary $plexNodePort "" (and (eq $type "NodePort") (ne $plexNodePort "")) }}
@@ -56,7 +52,7 @@
 {{- $sonarrPort := include "flex.serviceSonarrPort" . }}
 {{- $sonarrNodePort := include "flex.serviceSonarrNodePort" . }}
 {{- $sonarrNodePort = ternary $sonarrNodePort "" (and (eq $type "NodePort") (ne $sonarrNodePort "")) }}
-{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyseerr $lidarr $overseerr $plex $qbt $radarr $sonarr }}
+{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyseerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
 kind: Service
@@ -143,15 +139,6 @@ spec:
     {{- end }}
       protocol: TCP
       name: lidarr
-  {{- end }}
-  {{- if $overseerr }}
-    - port: {{ int $overseerrPort }}
-      targetPort: overseerr
-    {{- if $overseerrNodePort }}
-      nodePort: {{ int $overseerrNodePort }}
-    {{- end }}
-      protocol: TCP
-      name: overseerr
   {{- end }}
   {{- if $plex }}
     - port: {{ int $plexPort }}

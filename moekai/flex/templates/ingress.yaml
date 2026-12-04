@@ -11,7 +11,6 @@
     (dict "port" "jellyfin-web" "enabled" .Values.jellyfin.enabled "ingress" .Values.jellyfin.ingress "domains" .Values.jellyfin.domains)
     (dict "port" "jellyseerr" "enabled" .Values.jellyseerr.enabled "ingress" .Values.jellyseerr.ingress "domains" .Values.jellyseerr.domains)
     (dict "port" "lidarr" "enabled" .Values.lidarr.enabled "ingress" .Values.lidarr.ingress "domains" .Values.lidarr.domains)
-    (dict "port" "overseerr" "enabled" .Values.overseerr.enabled "ingress" .Values.overseerr.ingress "domains" .Values.overseerr.domains)
     (dict "port" "plex" "enabled" .Values.plex.enabled "ingress" .Values.plex.ingress "domains" .Values.plex.domains)
     (dict "port" "qbt-web" "enabled" .Values.qbt.enabled "ingress" .Values.qbt.ingress "domains" .Values.qbt.domains)
     (dict "port" "radarr" "enabled" .Values.radarr.enabled "ingress" .Values.radarr.ingress "domains" .Values.radarr.domains)

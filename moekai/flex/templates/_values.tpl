@@ -20,7 +20,7 @@ Security context applied at the pod level for Flex.
 */}}
 {{- define "flex.podSecurityContext" -}}
 {{- $default := dict -}}
-{{- if or .Values.bazarr.enabled .Values.ersatztv.enabled .Values.jackett.enabled .Values.jellyfin.enabled .Values.lidarr.enabled .Values.overseerr.enabled .Values.qbt.enabled .Values.radarr.enabled .Values.sonarr.enabled -}}
+{{- if or .Values.bazarr.enabled .Values.ersatztv.enabled .Values.jackett.enabled .Values.jellyfin.enabled .Values.lidarr.enabled .Values.qbt.enabled .Values.radarr.enabled .Values.sonarr.enabled -}}
 {{- $_ := set $default "fsGroup" (include "flex.globalGid" . | int) -}}
 {{- end -}}
 {{- with merge (deepCopy .Values.podSecurityContext) $default -}}
@@ -179,25 +179,6 @@ Lidarr container image configurations.
 
 {{- define "flex.imageLidarrPullPolicy" -}}
 {{- .Values.image.lidarr.pullPolicy | default "IfNotPresent" | toString }}
-{{- end }}
-
-{{/*
-Overseerr container image configurations.
-*/}}
-{{- define "flex.imageOverseerrRegistry" -}}
-{{- .Values.image.overseerr.registry | default "lscr.io" | toString }}
-{{- end }}
-
-{{- define "flex.imageOverseerrRepository" -}}
-{{- .Values.image.overseerr.repository | default "linuxserver/overseerr" | toString }}
-{{- end }}
-
-{{- define "flex.imageOverseerrTag" -}}
-{{- .Values.image.overseerr.tag | default "v1.34.0-ls136" | toString }}
-{{- end }}
-
-{{- define "flex.imageOverseerrPullPolicy" -}}
-{{- .Values.image.overseerr.pullPolicy | default "IfNotPresent" | toString }}
 {{- end }}
 
 {{/*
@@ -529,25 +510,6 @@ Lidarr configurations.
 {{- end }}
 
 {{/*
-Overseerr configurations.
-*/}}
-{{- define "flex.overseerrDataMountPath" -}}
-{{- .Values.overseerr.dataMountPath | default (include "flex.storageDataMountPath" .) | toString }}
-{{- end }}
-
-{{- define "flex.overseerrDataStorage" -}}
-{{- .Values.overseerr.dataStorage | default (include "flex.storageDataStorage" .) | toString }}
-{{- end }}
-
-{{- define "flex.overseerrDataClaimName" -}}
-{{- .Values.overseerr.dataClaimName | default (printf "%s-flex-overseerr-data-pvc" .Release.Name) | toString }}
-{{- end }}
-
-{{- define "flex.overseerrExistingSecret" -}}
-{{- .Values.overseerr.existingSecret | toString }}
-{{- end }}
-
-{{/*
 Plex configurations.
 */}}
 {{- define "flex.plexClaim" -}}
@@ -751,17 +713,6 @@ Lidarr service port configurations.
 
 {{- define "flex.serviceLidarrPort" -}}
 {{- .Values.service.lidarr.port | default "8686" | toString }}
-{{- end }}
-
-{{/*
-Overseerr service port configurations.
-*/}}
-{{- define "flex.serviceOverseerrNodePort" -}}
-{{- .Values.service.overseerr.nodePort | toString }}
-{{- end }}
-
-{{- define "flex.serviceOverseerrPort" -}}
-{{- .Values.service.overseerr.port | default "5055" | toString }}
 {{- end }}
 
 {{/*

@@ -4,7 +4,6 @@
 {{- $jellyfin := .Values.jellyfin.enabled }}
 {{- $jellyseerr := .Values.jellyseerr.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
-{{- $overseerr := .Values.overseerr.enabled }}
 {{- $plex := .Values.plex.enabled }}
 {{- $qbt := .Values.qbt.enabled }}
 {{- $radarr := .Values.radarr.enabled }}
@@ -38,7 +37,6 @@
 {{- $jellyfinDataStorage := include "flex.jellyfinDataStorage" . | quote }}
 {{- $jellyseerrDataStorage := include "flex.jellyseerrDataStorage" . | quote }}
 {{- $lidarrDataStorage := include "flex.lidarrDataStorage" . | quote }}
-{{- $overseerrDataStorage := include "flex.overseerrDataStorage" . | quote }}
 {{- $plexDataStorage := include "flex.plexDataStorage" . | quote }}
 {{- $qbtDataStorage := include "flex.qbtDataStorage" . | quote }}
 {{- $radarrDataStorage := include "flex.radarrDataStorage" . | quote }}
@@ -138,22 +136,6 @@ spec:
   resources:
     requests:
       storage: {{ $lidarrDataStorage }}
-  storageClassName: {{ $dataStorageClassName }}
-  {{- end }}
-  {{- if $overseerr }}
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: {{ include "flex.overseerrDataClaimName" . }}
-  labels:
-    {{- include "flex.labels" . | nindent 4 }}
-spec:
-  accessModes:
-    - {{ $dataAccessMode }}
-  resources:
-    requests:
-      storage: {{ $overseerrDataStorage }}
   storageClassName: {{ $dataStorageClassName }}
   {{- end }}
   {{- if $plex }}

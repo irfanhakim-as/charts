@@ -6,7 +6,6 @@
 {{- $jellyseerr := .Values.jellyseerr.enabled }}
 {{- $jellyplexWatched := .Values.jellyplexWatched.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
-{{- $overseerr := .Values.overseerr.enabled }}
 {{- $plex := .Values.plex.enabled }}
 {{- $qbt := .Values.qbt.enabled }}
 {{- $radarr := .Values.radarr.enabled }}
@@ -39,7 +38,7 @@
   {{- end }}
 {{- end }}
 {{- $jellyseerrLogLevel := include "flex.jellyseerrLogLevel" . | quote }}
-{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $jellyseerr $lidarr $overseerr $plex $qbt $radarr $sonarr }}
+{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $jellyseerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -50,7 +49,7 @@ metadata:
 data:
   TZ: {{ $timezone }}
 {{- end }}
-{{- if or $bazarr $jackett $jellyfin $lidarr $overseerr $qbt $radarr $sonarr }}
+{{- if or $bazarr $jackett $jellyfin $lidarr $qbt $radarr $sonarr }}
 ---
 apiVersion: v1
 kind: ConfigMap
