@@ -39,7 +39,7 @@ image:
     # Default: "linuxserver/bazarr"
     repository: ""
     # The tag that specifies the version of the Bazarr container image used.
-    # Default: "v1.5.6-ls339"
+    # Default: "v1.6.2-ls374"
     tag: ""
     # The policy that determines when Kubernetes should pull the Bazarr container image.
     # Default: "IfNotPresent"
@@ -84,7 +84,7 @@ image:
     # Default: "linuxserver/jackett"
     repository: ""
     # The tag that specifies the version of the Jackett container image used.
-    # Default: "v0.24.1261-ls329"
+    # Default: "v0.25.57-ls51"
     tag: ""
     # The policy that determines when Kubernetes should pull the Jackett container image.
     # Default: "IfNotPresent"
@@ -129,7 +129,7 @@ image:
     # Default: "linuxserver/lidarr"
     repository: ""
     # The tag that specifies the version of the Lidarr container image used.
-    # Default: "3.1.0.4875-ls20"
+    # Default: "3.1.6.5079-ls50"
     tag: ""
     # The policy that determines when Kubernetes should pull the Lidarr container image.
     # Default: "IfNotPresent"
@@ -174,7 +174,7 @@ image:
     # Default: "linuxserver/radarr"
     repository: ""
     # The tag that specifies the version of the Radarr container image used.
-    # Default: "6.0.4.10291-ls294"
+    # Default: "7.0.3.10918-ls329"
     tag: ""
     # The policy that determines when Kubernetes should pull the Radarr container image.
     # Default: "IfNotPresent"
@@ -204,7 +204,7 @@ image:
     # Default: "linuxserver/sonarr"
     repository: ""
     # The tag that specifies the version of the Sonarr container image used.
-    # Default: "4.0.16.2944-ls303"
+    # Default: "4.0.20.3014-ls7"
     tag: ""
     # The policy that determines when Kubernetes should pull the Sonarr container image.
     # Default: "IfNotPresent"

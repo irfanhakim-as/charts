@@ -41,7 +41,7 @@ Bazarr container image configurations.
 {{- end }}
 
 {{- define "flex.imageBazarrTag" -}}
-{{- .Values.image.bazarr.tag | default "v1.5.6-ls339" | toString }}
+{{- .Values.image.bazarr.tag | default "v1.6.2-ls374" | toString }}
 {{- end }}
 
 {{- define "flex.imageBazarrPullPolicy" -}}
@@ -98,7 +98,7 @@ Jackett container image configurations.
 {{- end }}
 
 {{- define "flex.imageJackettTag" -}}
-{{- .Values.image.jackett.tag | default "v0.24.1261-ls329" | toString }}
+{{- .Values.image.jackett.tag | default "v0.25.57-ls51" | toString }}
 {{- end }}
 
 {{- define "flex.imageJackettPullPolicy" -}}
@@ -155,7 +155,7 @@ Lidarr container image configurations.
 {{- end }}
 
 {{- define "flex.imageLidarrTag" -}}
-{{- .Values.image.lidarr.tag | default "3.1.0.4875-ls15" | toString }}
+{{- .Values.image.lidarr.tag | default "3.1.6.5079-ls50" | toString }}
 {{- end }}
 
 {{- define "flex.imageLidarrPullPolicy" -}}
@@ -212,7 +212,7 @@ Radarr container image configurations.
 {{- end }}
 
 {{- define "flex.imageRadarrTag" -}}
-{{- .Values.image.radarr.tag | default "6.0.4.10291-ls294" | toString }}
+{{- .Values.image.radarr.tag | default "7.0.3.10918-ls329" | toString }}
 {{- end }}
 
 {{- define "flex.imageRadarrPullPolicy" -}}
@@ -250,7 +250,7 @@ Sonarr container image configurations.
 {{- end }}
 
 {{- define "flex.imageSonarrTag" -}}
-{{- .Values.image.sonarr.tag | default "4.0.16.2944-ls303" | toString }}
+{{- .Values.image.sonarr.tag | default "4.0.20.3014-ls7" | toString }}
 {{- end }}
 
 {{- define "flex.imageSonarrPullPolicy" -}}
