@@ -5,9 +5,8 @@
 {{- $jackett := .Values.jackett.enabled }}
 {{- $jellyfin := .Values.jellyfin.enabled }}
 {{- $jellyplexWatched := .Values.jellyplexWatched.enabled }}
-{{- $jellyseerr := .Values.jellyseerr.enabled }}
+{{- $seerr := .Values.seerr.enabled }}
 {{- $lidarr := .Values.lidarr.enabled }}
-{{- $overseerr := .Values.overseerr.enabled }}
 {{- $plex := .Values.plex.enabled }}
 {{- $qbt := .Values.qbt.enabled }}
 {{- $radarr := .Values.radarr.enabled }}
@@ -32,12 +31,10 @@
 {{- $jellyfinConfigs = ternary $jellyfinConfigs (list) (and $jellyfin (not (empty $jellyfinConfigs))) }}
 {{- $jpwConfigs := .Values.jellyplexWatched.customConfigs }}
 {{- $jpwConfigs = ternary $jpwConfigs (list) (and $jellyplexWatched (not (empty $jpwConfigs))) }}
-{{- $jellyseerrConfigs := .Values.jellyseerr.customConfigs }}
-{{- $jellyseerrConfigs = ternary $jellyseerrConfigs (list) (and $jellyseerr (not (empty $jellyseerrConfigs))) }}
+{{- $seerrConfigs := .Values.seerr.customConfigs }}
+{{- $seerrConfigs = ternary $seerrConfigs (list) (and $seerr (not (empty $seerrConfigs))) }}
 {{- $lidarrConfigs := .Values.lidarr.customConfigs }}
 {{- $lidarrConfigs = ternary $lidarrConfigs (list) (and $lidarr (not (empty $lidarrConfigs))) }}
-{{- $overseerrConfigs := .Values.overseerr.customConfigs }}
-{{- $overseerrConfigs = ternary $overseerrConfigs (list) (and $overseerr (not (empty $overseerrConfigs))) }}
 {{- $plexConfigs := .Values.plex.customConfigs }}
 {{- $plexConfigs = ternary $plexConfigs (list) (and $plex (not (empty $plexConfigs))) }}
 {{- $qbtConfigs := .Values.qbt.customConfigs }}
@@ -46,93 +43,89 @@
 {{- $radarrConfigs = ternary $radarrConfigs (list) (and $radarr (not (empty $radarrConfigs))) }}
 {{- $sonarrConfigs := .Values.sonarr.customConfigs }}
 {{- $sonarrConfigs = ternary $sonarrConfigs (list) (and $sonarr (not (empty $sonarrConfigs))) }}
-{{- $bazarr_registry := .Values.image.bazarr.registry | default "lscr.io" | toString }}
-{{- $bazarr_repository := .Values.image.bazarr.repository | default "linuxserver/bazarr" | toString }}
-{{- $bazarr_tag := .Values.image.bazarr.tag | default "v1.5.6-ls339" | toString }}
-{{- $bazarr_pullPolicy := .Values.image.bazarr.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $ersatztv_registry := .Values.image.ersatztv.registry | default "docker.io" | toString }}
-{{- $ersatztv_repository := .Values.image.ersatztv.repository | default "jasongdove/ersatztv" | toString }}
-{{- $ersatztv_tag := .Values.image.ersatztv.tag | default "v26.3.0" | toString }}
-{{- $ersatztv_pullPolicy := .Values.image.ersatztv.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $flaresolverr_registry := .Values.image.flaresolverr.registry | default "ghcr.io" | toString }}
-{{- $flaresolverr_repository := .Values.image.flaresolverr.repository | default "flaresolverr/flaresolverr" | toString }}
-{{- $flaresolverr_tag := .Values.image.flaresolverr.tag | default "v3.4.6" | toString }}
-{{- $flaresolverr_pullPolicy := .Values.image.flaresolverr.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $jackett_registry := .Values.image.jackett.registry | default "lscr.io" | toString }}
-{{- $jackett_repository := .Values.image.jackett.repository | default "linuxserver/jackett" | toString }}
-{{- $jackett_tag := .Values.image.jackett.tag | default "v0.24.1261-ls329" | toString }}
-{{- $jackett_pullPolicy := .Values.image.jackett.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $jellyfin_registry := .Values.image.jellyfin.registry | default "lscr.io" | toString }}
-{{- $jellyfin_repository := .Values.image.jellyfin.repository | default "linuxserver/jellyfin" | toString }}
-{{- $jellyfin_tag := .Values.image.jellyfin.tag | default "10.11.6ubu2404-ls23" | toString }}
-{{- $jellyfin_pullPolicy := .Values.image.jellyfin.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $jpw_registry := .Values.image.jellyplexWatched.registry | default "ghcr.io" | toString }}
-{{- $jpw_repository := .Values.image.jellyplexWatched.repository | default "luigi311/jellyplex-watched" | toString }}
-{{- $jpw_tag := .Values.image.jellyplexWatched.tag | default "8.5.1-alpine" | toString }}
-{{- $jpw_pullPolicy := .Values.image.jellyplexWatched.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $jellyseerr_registry := .Values.image.jellyseerr.registry | default "ghcr.io" | toString }}
-{{- $jellyseerr_repository := .Values.image.jellyseerr.repository | default "fallenbagel/jellyseerr" | toString }}
-{{- $jellyseerr_tag := .Values.image.jellyseerr.tag | default "2.7.3" | toString }}
-{{- $jellyseerr_pullPolicy := .Values.image.jellyseerr.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $lidarr_registry := .Values.image.lidarr.registry | default "lscr.io" | toString }}
-{{- $lidarr_repository := .Values.image.lidarr.repository | default "linuxserver/lidarr" | toString }}
-{{- $lidarr_tag := .Values.image.lidarr.tag | default "3.1.0.4875-ls15" | toString }}
-{{- $lidarr_pullPolicy := .Values.image.lidarr.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $overseerr_registry := .Values.image.overseerr.registry | default "lscr.io" | toString }}
-{{- $overseerr_repository := .Values.image.overseerr.repository | default "linuxserver/overseerr" | toString }}
-{{- $overseerr_tag := .Values.image.overseerr.tag | default "v1.34.0-ls136" | toString }}
-{{- $overseerr_pullPolicy := .Values.image.overseerr.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $plex_registry := .Values.image.plex.registry | default "index.docker.io" | toString }}
-{{- $plex_repository := .Values.image.plex.repository | default "plexinc/pms-docker" | toString }}
-{{- $plex_tag := .Values.image.plex.tag | default "1.43.0.10492-121068a07" | toString }}
-{{- $plex_pullPolicy := .Values.image.plex.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $qbt_registry := .Values.image.qbt.registry | default "lscr.io" | toString }}
-{{- $qbt_repository := .Values.image.qbt.repository | default "linuxserver/qbittorrent" | toString }}
-{{- $qbt_tag := .Values.image.qbt.tag | default "5.1.4-r2-ls443" | toString }}
-{{- $qbt_pullPolicy := .Values.image.qbt.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $radarr_registry := .Values.image.radarr.registry | default "lscr.io" | toString }}
-{{- $radarr_repository := .Values.image.radarr.repository | default "linuxserver/radarr" | toString }}
-{{- $radarr_tag := .Values.image.radarr.tag | default "6.0.4.10291-ls294" | toString }}
-{{- $radarr_pullPolicy := .Values.image.radarr.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $sonarr_registry := .Values.image.sonarr.registry | default "lscr.io" | toString }}
-{{- $sonarr_repository := .Values.image.sonarr.repository | default "linuxserver/sonarr" | toString }}
-{{- $sonarr_tag := .Values.image.sonarr.tag | default "4.0.16.2944-ls303" | toString }}
-{{- $sonarr_pullPolicy := .Values.image.sonarr.pullPolicy | default "IfNotPresent" | toString | quote }}
-{{- $replica_count := .Values.replicaCount | default "1" | toString }}
+{{- $bazarr_registry := include "flex.imageBazarrRegistry" . }}
+{{- $bazarr_repository := include "flex.imageBazarrRepository" . }}
+{{- $bazarr_tag := include "flex.imageBazarrTag" . }}
+{{- $bazarr_pullPolicy := include "flex.imageBazarrPullPolicy" . | quote }}
+{{- $ersatztv_registry := include "flex.imageErsatztvRegistry" . }}
+{{- $ersatztv_repository := include "flex.imageErsatztvRepository" . }}
+{{- $ersatztv_tag := include "flex.imageErsatztvTag" . }}
+{{- $ersatztv_pullPolicy := include "flex.imageErsatztvPullPolicy" . | quote }}
+{{- $flaresolverr_registry := include "flex.imageFlaresolverrRegistry" . }}
+{{- $flaresolverr_repository := include "flex.imageFlaresolverrRepository" . }}
+{{- $flaresolverr_tag := include "flex.imageFlaresolverrTag" . }}
+{{- $flaresolverr_pullPolicy := include "flex.imageFlaresolverrPullPolicy" . | quote }}
+{{- $jackett_registry := include "flex.imageJackettRegistry" . }}
+{{- $jackett_repository := include "flex.imageJackettRepository" . }}
+{{- $jackett_tag := include "flex.imageJackettTag" . }}
+{{- $jackett_pullPolicy := include "flex.imageJackettPullPolicy" . | quote }}
+{{- $jellyfin_registry := include "flex.imageJellyfinRegistry" . }}
+{{- $jellyfin_repository := include "flex.imageJellyfinRepository" . }}
+{{- $jellyfin_tag := include "flex.imageJellyfinTag" . }}
+{{- $jellyfin_pullPolicy := include "flex.imageJellyfinPullPolicy" . | quote }}
+{{- $jpw_registry := include "flex.imageJellyplexWatchedRegistry" . }}
+{{- $jpw_repository := include "flex.imageJellyplexWatchedRepository" . }}
+{{- $jpw_tag := include "flex.imageJellyplexWatchedTag" . }}
+{{- $jpw_pullPolicy := include "flex.imageJellyplexWatchedPullPolicy" . | quote }}
+{{- $seerr_registry := include "flex.imageSeerrRegistry" . }}
+{{- $seerr_repository := include "flex.imageSeerrRepository" . }}
+{{- $seerr_tag := include "flex.imageSeerrTag" . }}
+{{- $seerr_pullPolicy := include "flex.imageSeerrPullPolicy" . | quote }}
+{{- $qbtTorrentingPort := include "flex.qbtTorrentingPort" . }}
+{{- $qbtWebuiPort := include "flex.qbtWebuiPort" . }}
+{{- $seerrPort := include "flex.seerrPort" . }}
+{{- $lidarr_registry := include "flex.imageLidarrRegistry" . }}
+{{- $lidarr_repository := include "flex.imageLidarrRepository" . }}
+{{- $lidarr_tag := include "flex.imageLidarrTag" . }}
+{{- $lidarr_pullPolicy := include "flex.imageLidarrPullPolicy" . | quote }}
+{{- $plex_registry := include "flex.imagePlexRegistry" . }}
+{{- $plex_repository := include "flex.imagePlexRepository" . }}
+{{- $plex_tag := include "flex.imagePlexTag" . }}
+{{- $plex_pullPolicy := include "flex.imagePlexPullPolicy" . | quote }}
+{{- $qbt_registry := include "flex.imageQbtRegistry" . }}
+{{- $qbt_repository := include "flex.imageQbtRepository" . }}
+{{- $qbt_tag := include "flex.imageQbtTag" . }}
+{{- $qbt_pullPolicy := include "flex.imageQbtPullPolicy" . | quote }}
+{{- $radarr_registry := include "flex.imageRadarrRegistry" . }}
+{{- $radarr_repository := include "flex.imageRadarrRepository" . }}
+{{- $radarr_tag := include "flex.imageRadarrTag" . }}
+{{- $radarr_pullPolicy := include "flex.imageRadarrPullPolicy" . | quote }}
+{{- $sonarr_registry := include "flex.imageSonarrRegistry" . }}
+{{- $sonarr_repository := include "flex.imageSonarrRepository" . }}
+{{- $sonarr_tag := include "flex.imageSonarrTag" . }}
+{{- $sonarr_pullPolicy := include "flex.imageSonarrPullPolicy" . | quote }}
+{{- $replica_count := include "flex.replicaCount" . }}
 {{- $bazarrResources := .Values.resources.bazarr }}
 {{- $ersatztvResources := .Values.resources.ersatztv }}
 {{- $flaresolverrResources := .Values.resources.flaresolverr }}
 {{- $jackettResources := .Values.resources.jackett }}
 {{- $jellyfinResources := .Values.resources.jellyfin }}
 {{- $jpwResources := .Values.resources.jellyplexWatched }}
-{{- $jellyseerrResources := .Values.resources.jellyseerr }}
+{{- $seerrResources := .Values.resources.seerr }}
 {{- $lidarrResources := .Values.resources.lidarr }}
-{{- $overseerrResources := .Values.resources.overseerr }}
 {{- $plexResources := .Values.resources.plex }}
 {{- $qbtResources := .Values.resources.qbt }}
 {{- $radarrResources := .Values.resources.radarr }}
 {{- $sonarrResources := .Values.resources.sonarr }}
-{{- $dataMountPath := .Values.storage.data.mountPath | default "/config" | toString }}
-{{- $bazarrDataMountPath := .Values.bazarr.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $ersatztvDataMountPath := .Values.ersatztv.dataMountPath | default "/root/.local/share/ersatztv" | toString | quote }}
-{{- $jackettDataMountPath := .Values.jackett.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $jellyfinDataMountPath := .Values.jellyfin.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $jellyseerrDataMountPath := .Values.jellyseerr.dataMountPath | default "/app/config" | toString | quote }}
-{{- $lidarrDataMountPath := .Values.lidarr.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $overseerrDataMountPath := .Values.overseerr.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $plexDataMountPath := .Values.plex.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $qbtDataMountPath := .Values.qbt.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $radarrDataMountPath := .Values.radarr.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $sonarrDataMountPath := .Values.sonarr.dataMountPath | default $dataMountPath | toString | quote }}
-{{- $downloadsMountPath := .Values.storage.downloads.mountPath | default "/downloads" | toString | quote }}
-{{- $globalMountPath := .Values.storage.global.mountPath | default "/flex" | toString | quote }}
-{{- $mediaMountPath := .Values.storage.media.mountPath | default "/data" | toString | quote }}
-{{- $dataSubPath := .Values.storage.data.subPath | toString }}
-{{- $downloadsSubPath := .Values.storage.downloads.subPath | toString }}
-{{- $globalSubPath := .Values.storage.global.subPath | toString }}
-{{- $mediaSubPath := .Values.storage.media.subPath | toString }}
-{{- $gid := .Values.global.gid | default "1000" | int }}
-{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $jellyseerr $lidarr $overseerr $plex $qbt $radarr $sonarr }}
+{{- $dataMountPath := include "flex.storageDataMountPath" . }}
+{{- $bazarrDataMountPath := include "flex.bazarrDataMountPath" . | quote }}
+{{- $ersatztvDataMountPath := include "flex.ersatztvDataMountPath" . | quote }}
+{{- $jackettDataMountPath := include "flex.jackettDataMountPath" . | quote }}
+{{- $jellyfinDataMountPath := include "flex.jellyfinDataMountPath" . | quote }}
+{{- $seerrDataMountPath := include "flex.seerrDataMountPath" . | quote }}
+{{- $lidarrDataMountPath := include "flex.lidarrDataMountPath" . | quote }}
+{{- $plexDataMountPath := include "flex.plexDataMountPath" . | quote }}
+{{- $qbtDataMountPath := include "flex.qbtDataMountPath" . | quote }}
+{{- $radarrDataMountPath := include "flex.radarrDataMountPath" . | quote }}
+{{- $sonarrDataMountPath := include "flex.sonarrDataMountPath" . | quote }}
+{{- $downloadsMountPath := include "flex.storageDownloadsMountPath" . | quote }}
+{{- $globalMountPath := include "flex.storageGlobalMountPath" . | quote }}
+{{- $mediaMountPath := include "flex.storageMediaMountPath" . | quote }}
+{{- $dataSubPath := include "flex.storageDataSubPath" . }}
+{{- $downloadsSubPath := include "flex.storageDownloadsSubPath" . }}
+{{- $globalSubPath := include "flex.storageGlobalSubPath" . }}
+{{- $mediaSubPath := include "flex.storageMediaSubPath" . }}
+{{- if or $bazarr $ersatztv $flaresolverr $jackett $jellyfin $jellyplexWatched $seerr $lidarr $plex $qbt $radarr $sonarr }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -142,25 +135,38 @@ metadata:
     {{- include "flex.labels" . | nindent 4 }}
 spec:
   replicas: {{ int $replica_count }}
+  {{- with .Values.updateStrategy }}
+  strategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "flex.selectorLabels" . | nindent 6 }}
   template:
     metadata:
-      {{- with .Values.podAnnotations }}
-      annotations:
-        {{- toYaml . | nindent 8 }}
+      {{- with include "flex.podAnnotations" . }}
+      {{- . | nindent 6 }}
       {{- end }}
       labels:
         {{- include "flex.selectorLabels" . | nindent 8 }}
     spec:
-      {{- with .Values.imagePullSecrets }}
-      imagePullSecrets:
-        {{- toYaml . | nindent 8 }}
+      {{- if or (eq (include "flex.serviceAccountCreate" .) "true") .Values.serviceAccount.name }}
+      serviceAccountName: {{ include "flex.serviceAccountName" . }}
       {{- end }}
-      {{- with .Values.nodeSelector }}
-      nodeSelector:
-        {{- toYaml . | nindent 8 }}
+      {{- with include "flex.imagePullSecrets" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "flex.podSecurityContext" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "flex.nodeSelector" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "flex.tolerations" . }}
+      {{- . | nindent 6 }}
+      {{- end }}
+      {{- with include "flex.affinity" . }}
+      {{- . | nindent 6 }}
       {{- end }}
       containers:
         {{- if $bazarr }}
@@ -173,12 +179,33 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $bazarrResources | nindent 12 }}
+          {{- with .Values.bazarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "bazarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "bazarr" "path" "/" "port" "bazarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "bazarr" "path" "/" "port" "bazarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $globalPersistence $mediaPersistence $bazarrConfigs }}
+            {{- with include "flex.bazarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.bazarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $globalPersistence $mediaPersistence $bazarrConfigs .Values.bazarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-bazarr-data
@@ -207,6 +234,9 @@ spec:
               subPath: bazarr-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.bazarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $ersatztv }}
@@ -219,10 +249,35 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $ersatztvResources | nindent 12 }}
+          {{- with .Values.ersatztv.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "ersatztv") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "ersatztv" "path" "/" "port" "ersatztv") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "ersatztv" "path" "/" "port" "ersatztv") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
-          {{- if or $dataPersistence $ersatztvConfigs }}
+            {{- if eq (include "flex.ersatztvConfigEnabled" .) "true" }}
+            - configMapRef:
+                name: {{ .Release.Name }}-flex-ersatztv-cm
+            {{- end }}
+            {{- with include "flex.ersatztvExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.ersatztv.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $ersatztvConfigs .Values.ersatztv.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-ersatztv-data
@@ -237,6 +292,9 @@ spec:
               subPath: ersatztv-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.ersatztv.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $flaresolverr }}
@@ -249,18 +307,46 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $flaresolverrResources | nindent 12 }}
+          {{- with .Values.flaresolverr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "flaresolverr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "flaresolverr" "path" "/health" "port" "flaresolverr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "flaresolverr" "path" "/health" "port" "flaresolverr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-flaresolverr-cm
-          {{- if $fsConfigs }}
+            {{- if eq (include "flex.flaresolverrSecretEnabled" .) "true" }}
+            - secretRef:
+                name: {{ .Release.Name }}-flex-flaresolverr-secret
+            {{- end }}
+            {{- with include "flex.flaresolverrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.flaresolverr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $fsConfigs .Values.flaresolverr.extraVolumeMounts }}
           volumeMounts:
             {{- range $fsConfigs }}
             - name: {{ $releaseName }}-flex-custom-configs
               mountPath: {{ .mountPath }}
               subPath: flaresolverr-{{ .subPath }}
               readOnly: false
+            {{- end }}
+            {{- with .Values.flaresolverr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -274,6 +360,19 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $jackettResources | nindent 12 }}
+          {{- with .Values.jackett.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "jackett") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "jackett" "path" "/" "port" "jackett") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "jackett" "path" "/" "port" "jackett") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -281,7 +380,15 @@ spec:
                 name: {{ .Release.Name }}-flex-lsio-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-jackett-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $jackettConfigs }}
+            {{- with include "flex.jackettExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.jackett.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $jackettConfigs .Values.jackett.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-jackett-data
@@ -310,6 +417,9 @@ spec:
               subPath: jackett-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.jackett.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $jellyfin }}
@@ -328,12 +438,37 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $jellyfinResources | nindent 12 }}
+          {{- with .Values.jellyfin.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "jellyfin") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "jellyfin" "path" "/health" "port" "jellyfin-web") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "jellyfin" "path" "/health" "port" "jellyfin-web") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $globalPersistence $mediaPersistence $jellyfinConfigs }}
+            {{- if eq (include "flex.jellyfinConfigEnabled" .) "true" }}
+            - configMapRef:
+                name: {{ .Release.Name }}-flex-jellyfin-cm
+            {{- end }}
+            {{- with include "flex.jellyfinExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.jellyfin.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $globalPersistence $mediaPersistence $jellyfinConfigs .Values.jellyfin.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-jellyfin-data
@@ -362,6 +497,9 @@ spec:
               subPath: jellyfin-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.jellyfin.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $jellyplexWatched }}
@@ -370,6 +508,10 @@ spec:
           imagePullPolicy: {{ $jpw_pullPolicy }}
           resources:
             {{- toYaml $jpwResources | nindent 12 }}
+          {{- with .Values.jellyplexWatched.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -377,7 +519,15 @@ spec:
                 name: {{ .Release.Name }}-flex-jellyplex-watched-cm
             - secretRef:
                 name: {{ .Release.Name }}-flex-jellyplex-watched-secret
-          {{- if $jpwConfigs }}
+            {{- with include "flex.jellyplexWatchedExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.jellyplexWatched.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $jpwConfigs .Values.jellyplexWatched.extraVolumeMounts }}
           volumeMounts:
             {{- range $jpwConfigs }}
             - name: {{ $releaseName }}-flex-custom-configs
@@ -385,37 +535,68 @@ spec:
               subPath: jpw-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.jellyplexWatched.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
-        {{- if $jellyseerr }}
-        - name: jellyseerr
-          image: {{ printf "%s/%s:%s" $jellyseerr_registry $jellyseerr_repository $jellyseerr_tag | quote }}
-          imagePullPolicy: {{ $jellyseerr_pullPolicy }}
+        {{- if $seerr }}
+        - name: seerr
+          image: {{ printf "%s/%s:%s" $seerr_registry $seerr_repository $seerr_tag | quote }}
+          imagePullPolicy: {{ $seerr_pullPolicy }}
           ports:
-            - name: jellyseerr
-              containerPort: 5550
+            - name: seerr
+              containerPort: {{ int $seerrPort }}
               protocol: TCP
           resources:
-            {{- toYaml $jellyseerrResources | nindent 12 }}
+            {{- toYaml $seerrResources | nindent 12 }}
+          {{- with .Values.seerr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "seerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "seerr" "path" "/api/v1/settings/public" "port" "seerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "seerr" "path" "/api/v1/settings/public" "port" "seerr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
-                name: {{ .Release.Name }}-flex-jellyseerr-cm
-          {{- if or $dataPersistence $jellyseerrConfigs }}
+                name: {{ .Release.Name }}-flex-seerr-cm
+            {{- if eq (include "flex.seerrSecretEnabled" .) "true" }}
+            - secretRef:
+                name: {{ .Release.Name }}-flex-seerr-secret
+            {{- end }}
+            {{- with include "flex.seerrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.seerr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $seerrConfigs .Values.seerr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
-            - name: {{ .Release.Name }}-flex-jellyseerr-data
-              mountPath: {{ $jellyseerrDataMountPath }}
+            - name: {{ .Release.Name }}-flex-seerr-data
+              mountPath: {{ $seerrDataMountPath }}
               {{- if $dataSubPath }}
               subPath: {{ $dataSubPath | quote }}
               {{- end }}
             {{- end }}
-            {{- range $jellyseerrConfigs }}
+            {{- range $seerrConfigs }}
             - name: {{ $releaseName }}-flex-custom-configs
               mountPath: {{ .mountPath }}
-              subPath: jellyseerr-{{ .subPath }}
+              subPath: seerr-{{ .subPath }}
               readOnly: false
+            {{- end }}
+            {{- with .Values.seerr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -429,12 +610,33 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $lidarrResources | nindent 12 }}
+          {{- with .Values.lidarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "lidarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "lidarr" "path" "/ping" "port" "lidarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "lidarr" "path" "/ping" "port" "lidarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $lidarrConfigs }}
+            {{- with include "flex.lidarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.lidarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $lidarrConfigs .Values.lidarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-lidarr-data
@@ -470,37 +672,8 @@ spec:
               subPath: lidarr-{{ .subPath }}
               readOnly: false
             {{- end }}
-          {{- end }}
-        {{- end }}
-        {{- if $overseerr }}
-        - name: overseerr
-          image: {{ printf "%s/%s:%s" $overseerr_registry $overseerr_repository $overseerr_tag | quote }}
-          imagePullPolicy: {{ $overseerr_pullPolicy }}
-          ports:
-            - name: overseerr
-              containerPort: 5055
-              protocol: TCP
-          resources:
-            {{- toYaml $overseerrResources | nindent 12 }}
-          envFrom:
-            - configMapRef:
-                name: {{ .Release.Name }}-flex-global-cm
-            - configMapRef:
-                name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $overseerrConfigs }}
-          volumeMounts:
-            {{- if $dataPersistence }}
-            - name: {{ .Release.Name }}-flex-overseerr-data
-              mountPath: {{ $overseerrDataMountPath }}
-              {{- if $dataSubPath }}
-              subPath: {{ $dataSubPath | quote }}
-              {{- end }}
-            {{- end }}
-            {{- range $overseerrConfigs }}
-            - name: {{ $releaseName }}-flex-custom-configs
-              mountPath: {{ .mountPath }}
-              subPath: overseerr-{{ .subPath }}
-              readOnly: false
+            {{- with .Values.lidarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
         {{- end }}
@@ -514,6 +687,19 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $plexResources | nindent 12 }}
+          {{- with .Values.plex.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "plex") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "plex" "path" "/identity" "port" "plex") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "plex" "path" "/identity" "port" "plex") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -521,7 +707,15 @@ spec:
                 name: {{ .Release.Name }}-flex-plex-cm
             - secretRef:
                 name: {{ .Release.Name }}-flex-plex-secret
-          {{- if or $dataPersistence $globalPersistence $mediaPersistence $plexConfigs }}
+            {{- with include "flex.plexExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.plex.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $globalPersistence $mediaPersistence $plexConfigs .Values.plex.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-plex-data
@@ -550,6 +744,9 @@ spec:
               subPath: plex-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.plex.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $qbt }}
@@ -558,16 +755,29 @@ spec:
           imagePullPolicy: {{ $qbt_pullPolicy }}
           ports:
             - name: qbt
-              containerPort: 6881
+              containerPort: {{ int $qbtTorrentingPort }}
               protocol: TCP
             - name: qbt-udp
-              containerPort: 6881
+              containerPort: {{ int $qbtTorrentingPort }}
               protocol: UDP
             - name: qbt-web
-              containerPort: 8080
+              containerPort: {{ int $qbtWebuiPort }}
               protocol: TCP
           resources:
             {{- toYaml $qbtResources | nindent 12 }}
+          {{- with .Values.qbt.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "qbt") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "qbt" "path" "/" "port" "qbt-web") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "qbt" "path" "/" "port" "qbt-web") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
@@ -575,7 +785,15 @@ spec:
                 name: {{ .Release.Name }}-flex-lsio-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-qbt-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $qbtConfigs }}
+            {{- with include "flex.qbtExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.qbt.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $qbtConfigs .Values.qbt.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-qbt-data
@@ -604,6 +822,9 @@ spec:
               subPath: qbt-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.qbt.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $radarr }}
@@ -616,12 +837,33 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $radarrResources | nindent 12 }}
+          {{- with .Values.radarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "radarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "radarr" "path" "/ping" "port" "radarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "radarr" "path" "/ping" "port" "radarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $radarrConfigs }}
+            {{- with include "flex.radarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.radarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $radarrConfigs .Values.radarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-radarr-data
@@ -657,6 +899,9 @@ spec:
               subPath: radarr-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.radarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
         {{- if $sonarr }}
@@ -669,12 +914,33 @@ spec:
               protocol: TCP
           resources:
             {{- toYaml $sonarrResources | nindent 12 }}
+          {{- with .Values.sonarr.containerSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with include "flex.startupProbe" (dict "context" . "name" "sonarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.livenessProbe" (dict "context" . "name" "sonarr" "path" "/ping" "port" "sonarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
+          {{- with include "flex.readinessProbe" (dict "context" . "name" "sonarr" "path" "/ping" "port" "sonarr") }}
+          {{- . | nindent 10 }}
+          {{- end }}
           envFrom:
             - configMapRef:
                 name: {{ .Release.Name }}-flex-global-cm
             - configMapRef:
                 name: {{ .Release.Name }}-flex-lsio-cm
-          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $sonarrConfigs }}
+            {{- with include "flex.sonarrExistingSecret" . }}
+            - secretRef:
+                name: {{ . | quote }}
+            {{- end }}
+          {{- with .Values.sonarr.extraEnv }}
+          env:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence $sonarrConfigs .Values.sonarr.extraVolumeMounts }}
           volumeMounts:
             {{- if $dataPersistence }}
             - name: {{ .Release.Name }}-flex-sonarr-data
@@ -710,65 +976,63 @@ spec:
               subPath: sonarr-{{ .subPath }}
               readOnly: false
             {{- end }}
+            {{- with .Values.sonarr.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
         {{- end }}
-      {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence (or $bazarrConfigs $ersatztvConfigs $fsConfigs $jackettConfigs $jellyfinConfigs $jpwConfigs $jellyseerrConfigs $lidarrConfigs $overseerrConfigs $plexConfigs $qbtConfigs $radarrConfigs $sonarrConfigs) }}
+      {{- if or $dataPersistence $downloadsPersistence $globalPersistence $mediaPersistence .Values.extraVolumes (or $bazarrConfigs $ersatztvConfigs $fsConfigs $jackettConfigs $jellyfinConfigs $jpwConfigs $seerrConfigs $lidarrConfigs $plexConfigs $qbtConfigs $radarrConfigs $sonarrConfigs) }}
       volumes:
         {{- if $dataPersistence }}
           {{- if $bazarr }}
         - name: {{ .Release.Name }}-flex-bazarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-bazarr-data-pvc
+            claimName: {{ include "flex.bazarrDataClaimName" . }}
           {{- end }}
           {{- if $ersatztv }}
         - name: {{ .Release.Name }}-flex-ersatztv-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-ersatztv-data-pvc
+            claimName: {{ include "flex.ersatztvDataClaimName" . }}
           {{- end }}
           {{- if $jackett }}
         - name: {{ .Release.Name }}-flex-jackett-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-jackett-data-pvc
+            claimName: {{ include "flex.jackettDataClaimName" . }}
           {{- end }}
           {{- if $jellyfin }}
         - name: {{ .Release.Name }}-flex-jellyfin-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-jellyfin-data-pvc
+            claimName: {{ include "flex.jellyfinDataClaimName" . }}
           {{- end }}
-          {{- if $jellyseerr }}
-        - name: {{ .Release.Name }}-flex-jellyseerr-data
+          {{- if $seerr }}
+        - name: {{ .Release.Name }}-flex-seerr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-jellyseerr-data-pvc
+            claimName: {{ include "flex.seerrDataClaimName" . }}
           {{- end }}
           {{- if $lidarr }}
         - name: {{ .Release.Name }}-flex-lidarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-lidarr-data-pvc
-          {{- end }}
-          {{- if $overseerr }}
-        - name: {{ .Release.Name }}-flex-overseerr-data
-          persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-overseerr-data-pvc
+            claimName: {{ include "flex.lidarrDataClaimName" . }}
           {{- end }}
           {{- if $plex }}
         - name: {{ .Release.Name }}-flex-plex-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-plex-data-pvc
+            claimName: {{ include "flex.plexDataClaimName" . }}
           {{- end }}
           {{- if $qbt }}
         - name: {{ .Release.Name }}-flex-qbt-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-qbt-data-pvc
+            claimName: {{ include "flex.qbtDataClaimName" . }}
           {{- end }}
           {{- if $radarr }}
         - name: {{ .Release.Name }}-flex-radarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-radarr-data-pvc
+            claimName: {{ include "flex.radarrDataClaimName" . }}
           {{- end }}
           {{- if $sonarr }}
         - name: {{ .Release.Name }}-flex-sonarr-data
           persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-flex-sonarr-data-pvc
+            claimName: {{ include "flex.sonarrDataClaimName" . }}
           {{- end }}
         {{- end }}
         {{- if and $downloadsPersistence (not $downloadsSmb) }}
@@ -791,14 +1055,13 @@ spec:
           persistentVolumeClaim:
             claimName: {{ .Release.Name }}-flex-smb-pvc
         {{- end }}
-        {{- if or $bazarrConfigs $ersatztvConfigs $fsConfigs $jackettConfigs $jellyfinConfigs $jpwConfigs $jellyseerrConfigs $lidarrConfigs $overseerrConfigs $plexConfigs $qbtConfigs $radarrConfigs $sonarrConfigs }}
+        {{- if or $bazarrConfigs $ersatztvConfigs $fsConfigs $jackettConfigs $jellyfinConfigs $jpwConfigs $seerrConfigs $lidarrConfigs $plexConfigs $qbtConfigs $radarrConfigs $sonarrConfigs }}
         - name: {{ .Release.Name }}-flex-custom-configs
           secret:
             secretName: {{ .Release.Name }}-flex-custom-configs
         {{- end }}
-      {{- end }}
-      {{- if or $bazarr $ersatztv $jackett $jellyfin $lidarr $overseerr $qbt $radarr $sonarr }}
-      securityContext:
-        fsGroup: {{ $gid }}
+        {{- with .Values.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
       {{- end }}
 {{- end }}

@@ -1,7 +1,7 @@
 {{- $httpRoute := .Values.httpRoute.enabled }}
-{{- $gatewayName := .Values.httpRoute.gatewayName | default "envoy-gateway" | toString | quote }}
-{{- $gatewayNamespace := .Values.httpRoute.gatewayNamespace | default "envoy-gateway-system" | toString | quote }}
-{{- $sectionName := .Values.httpRoute.sectionName | default "" | toString }}
+{{- $gatewayName := include "flex.httpRouteGatewayName" . | quote }}
+{{- $gatewayNamespace := include "flex.httpRouteGatewayNamespace" . | quote }}
+{{- $sectionName := include "flex.httpRouteSectionName" . }}
 {{- $defaultBackendTrafficPolicy := .Values.httpRoute.backendTrafficPolicy | default dict }}
 {{- $defaultSecurityPolicy := .Values.httpRoute.securityPolicy | default dict }}
 {{- $releaseName := .Release.Name | toString }}
@@ -11,9 +11,8 @@
     (dict "port" (.Values.service.ersatztv.port | default "8409") "enabled" .Values.ersatztv.enabled "httpRoute" .Values.ersatztv.httpRoute "domains" .Values.ersatztv.domains)
     (dict "port" (.Values.service.jackett.port | default "9117") "enabled" .Values.jackett.enabled "httpRoute" .Values.jackett.httpRoute "domains" .Values.jackett.domains)
     (dict "port" (.Values.service.jellyfin.web.port | default "8096") "enabled" .Values.jellyfin.enabled "httpRoute" .Values.jellyfin.httpRoute "domains" .Values.jellyfin.domains)
-    (dict "port" (.Values.service.jellyseerr.port | default "5550") "enabled" .Values.jellyseerr.enabled "httpRoute" .Values.jellyseerr.httpRoute "domains" .Values.jellyseerr.domains)
+    (dict "port" (.Values.service.seerr.port | default "5550") "enabled" .Values.seerr.enabled "httpRoute" .Values.seerr.httpRoute "domains" .Values.seerr.domains)
     (dict "port" (.Values.service.lidarr.port | default "8686") "enabled" .Values.lidarr.enabled "httpRoute" .Values.lidarr.httpRoute "domains" .Values.lidarr.domains)
-    (dict "port" (.Values.service.overseerr.port | default "5055") "enabled" .Values.overseerr.enabled "httpRoute" .Values.overseerr.httpRoute "domains" .Values.overseerr.domains)
     (dict "port" (.Values.service.plex.port | default "32400") "enabled" .Values.plex.enabled "httpRoute" .Values.plex.httpRoute "domains" .Values.plex.domains)
     (dict "port" (.Values.service.qbt.web.port | default "8080") "enabled" .Values.qbt.enabled "httpRoute" .Values.qbt.httpRoute "domains" .Values.qbt.domains)
     (dict "port" (.Values.service.radarr.port | default "7878") "enabled" .Values.radarr.enabled "httpRoute" .Values.radarr.httpRoute "domains" .Values.radarr.domains)

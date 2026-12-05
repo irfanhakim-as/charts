@@ -6,14 +6,14 @@
 {{- $globalSmb := and $globalPersistence $smb .Values.storage.global.smb }}
 {{- $mediaSmb := and $mediaPersistence $smb .Values.storage.media.smb }}
 {{- $smbMountOptions := .Values.smb.mountOptions }}
-{{- $smbSecretName := .Values.smb.secretName | default "smbcreds" | toString | quote }}
-{{- $smbSecretNamespace := .Values.smb.secretNamespace | default "default" | toString | quote }}
-{{- $smbShare := .Values.smb.share | toString | quote }}
-{{- $smbAccessMode := .Values.smb.accessMode | default "ReadWriteMany" | toString | quote }}
-{{- $smbStorage := .Values.smb.pvStorage | default "100Gi" | toString | quote }}
-{{- $smbStorageClassName := .Values.smb.storageClassName | default "smb" | toString | quote }}
-{{- $uid := .Values.global.uid | default "1000" | toString }}
-{{- $gid := .Values.global.gid | default "1000" | toString }}
+{{- $smbSecretName := include "flex.smbSecretName" . | quote }}
+{{- $smbSecretNamespace := include "flex.smbSecretNamespace" . | quote }}
+{{- $smbShare := include "flex.smbShare" . | quote }}
+{{- $smbAccessMode := include "flex.smbAccessMode" . | quote }}
+{{- $smbStorage := include "flex.smbPvStorage" . | quote }}
+{{- $smbStorageClassName := include "flex.smbStorageClassName" . | quote }}
+{{- $uid := include "flex.globalUid" . }}
+{{- $gid := include "flex.globalGid" . }}
 {{- if or $downloadsSmb $globalSmb $mediaSmb }}
 ---
 apiVersion: v1

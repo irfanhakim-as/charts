@@ -2,7 +2,7 @@ apiVersion: v2
 name: flex
 description: Flex is a collection of curated services that aims to provide a complete home media server solution.
 type: application
-version: 0.6.0
+version: 0.7.0
 keywords:
   - "flex"
   - "plex"
@@ -15,9 +15,8 @@ keywords:
   - "jackett"
   - "jellyfin"
   - "jellyplex-watched"
-  - "jellyseerr"
+  - "seerr"
   - "lidarr"
-  - "overseerr"
   - "qbittorrent"
   - "radarr"
   - "sonarr"
@@ -31,9 +30,8 @@ sources:
   - "https://github.com/linuxserver/docker-jackett"
   - "https://github.com/linuxserver/docker-jellyfin"
   - "https://github.com/luigi311/JellyPlex-Watched"
-  - "https://github.com/fallenbagel/jellyseerr"
+  - "https://github.com/seerr-team/seerr"
   - "https://github.com/linuxserver/docker-lidarr"
-  - "https://github.com/linuxserver/docker-overseerr"
   - "https://github.com/linuxserver/docker-qbittorrent"
   - "https://github.com/linuxserver/docker-radarr"
   - "https://github.com/linuxserver/docker-sonarr"

@@ -1,5 +1,6 @@
 {{- $ingress := .Values.ingress.enabled }}
-{{- $clusterIssuer := .Values.ingress.clusterIssuer | default "letsencrypt-dns-prod" | toString | quote }}
+{{- $ingressClassName := include "flex.ingressClassName" . | quote }}
+{{- $clusterIssuer := include "flex.ingressClusterIssuer" . | quote }}
 {{- $customAnnotations := .Values.ingress.customAnnotations }}
 {{- $releaseName := .Release.Name | toString }}
 {{- if $ingress }}
@@ -8,9 +9,8 @@
     (dict "port" "ersatztv" "enabled" .Values.ersatztv.enabled "ingress" .Values.ersatztv.ingress "domains" .Values.ersatztv.domains)
     (dict "port" "jackett" "enabled" .Values.jackett.enabled "ingress" .Values.jackett.ingress "domains" .Values.jackett.domains)
     (dict "port" "jellyfin-web" "enabled" .Values.jellyfin.enabled "ingress" .Values.jellyfin.ingress "domains" .Values.jellyfin.domains)
-    (dict "port" "jellyseerr" "enabled" .Values.jellyseerr.enabled "ingress" .Values.jellyseerr.ingress "domains" .Values.jellyseerr.domains)
+    (dict "port" "seerr" "enabled" .Values.seerr.enabled "ingress" .Values.seerr.ingress "domains" .Values.seerr.domains)
     (dict "port" "lidarr" "enabled" .Values.lidarr.enabled "ingress" .Values.lidarr.ingress "domains" .Values.lidarr.domains)
-    (dict "port" "overseerr" "enabled" .Values.overseerr.enabled "ingress" .Values.overseerr.ingress "domains" .Values.overseerr.domains)
     (dict "port" "plex" "enabled" .Values.plex.enabled "ingress" .Values.plex.ingress "domains" .Values.plex.domains)
     (dict "port" "qbt-web" "enabled" .Values.qbt.enabled "ingress" .Values.qbt.ingress "domains" .Values.qbt.domains)
     (dict "port" "radarr" "enabled" .Values.radarr.enabled "ingress" .Values.radarr.ingress "domains" .Values.radarr.domains)
@@ -48,7 +48,7 @@ metadata:
     {{ printf "%s/%s" (.prefix | default "nginx.ingress.kubernetes.io") .name }}: {{ .value | quote }}
   {{- end }}
 spec:
-  ingressClassName: "nginx"
+  ingressClassName: {{ $ingressClassName }}
   rules:
     - host: {{ .name | quote }}
       http:
@@ -64,7 +64,7 @@ spec:
   tls:
     - hosts:
         - {{ .name | quote }}
-      secretName: {{ $releaseName }}-{{ .name | replace "." "-" }}-flex-tls-cert
+      secretName: {{ .tlsSecretName | default (printf "%s-%s-flex-tls-cert" $releaseName (.name | replace "." "-")) }}
   {{- end }}
       {{- end }}
     {{- end }}

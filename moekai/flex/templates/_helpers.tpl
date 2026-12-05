@@ -51,13 +51,104 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
-Create the name of the service account to use
+Whether the Seerr Secret has any data to render
 */}}
-{{- define "flex.serviceAccountName" -}}
-{{- if .Values.serviceAccount.create }}
-{{- default (include "flex.fullname" .) .Values.serviceAccount.name }}
-{{- else }}
-{{- default "default" .Values.serviceAccount.name }}
+{{- define "flex.seerrSecretEnabled" -}}
+{{- $values := list
+  (include "flex.seerrApiKey" .)
+  (include "flex.seerrDbPassword" .)
+-}}
+{{- and .Values.seerr.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
+Whether the qBittorrent ConfigMap has any data to render
+*/}}
+{{- define "flex.jellyfinConfigEnabled" -}}
+{{- $values := list
+  (include "flex.jellyfinPublishedServerUrl" .)
+-}}
+{{- and .Values.jellyfin.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
+Whether the Plex ConfigMap has any data to render
+*/}}
+{{- define "flex.ersatztvConfigEnabled" -}}
+{{- $values := list
+  (include "flex.ersatztvAllowSharedPlexServers" .)
+  (include "flex.ersatztvBaseUrl" .)
+  (include "flex.ersatztvDisableVulkan" .)
+  (include "flex.ersatztvJellyfinEnableStats" .)
+  (include "flex.ersatztvJellyfinPageSize" .)
+  (include "flex.ersatztvMaximumUploadMb" .)
+-}}
+{{- and .Values.ersatztv.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
+Whether the FlareSolverr Secret has any data to render
+*/}}
+{{- define "flex.flaresolverrSecretEnabled" -}}
+{{- $values := list
+  (include "flex.flaresolverrProxyPassword" .)
+  (include "flex.flaresolverrProxyUsername" .)
+-}}
+{{- and .Values.flaresolverr.enabled (gt (len (compact $values)) 0) }}
+{{- end }}
+
+{{/*
+Startup probe for a Flex container
+*/}}
+{{- define "flex.startupProbe" -}}
+{{- $probe := index .context.Values.probes .name "startup" -}}
+{{- if and $probe.enabled $probe.spec -}}
+startupProbe:
+  {{- toYaml $probe.spec | nindent 2 }}
+{{- end }}
+{{- end }}
+
+{{/*
+Liveness probe for a Flex container
+*/}}
+{{- define "flex.livenessProbe" -}}
+{{- $probe := index .context.Values.probes .name "liveness" -}}
+{{- if $probe.enabled -}}
+livenessProbe:
+  {{- if $probe.spec }}
+  {{- toYaml $probe.spec | nindent 2 }}
+  {{- else }}
+  httpGet:
+    path: {{ .path }}
+    port: {{ .port }}
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+  successThreshold: 1
+  {{- end }}
+{{- end }}
+{{- end }}
+
+{{/*
+Readiness probe for a Flex container
+*/}}
+{{- define "flex.readinessProbe" -}}
+{{- $probe := index .context.Values.probes .name "readiness" -}}
+{{- if $probe.enabled -}}
+readinessProbe:
+  {{- if $probe.spec }}
+  {{- toYaml $probe.spec | nindent 2 }}
+  {{- else }}
+  httpGet:
+    path: {{ .path }}
+    port: {{ .port }}
+  initialDelaySeconds: 10
+  periodSeconds: 5
+  timeoutSeconds: 5
+  failureThreshold: 6
+  successThreshold: 1
+  {{- end }}
 {{- end }}
 {{- end }}
 
